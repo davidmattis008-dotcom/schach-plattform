@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState, type TouchEvent, type TransitionEvent, type WheelEvent } from "react";
 import { HomeProfileFriends } from "@/components/home-profile-friends";
 import { LearningPathHomeCard } from "@/components/learning-path-home-card";
@@ -98,14 +97,12 @@ function LearningCardView({
   progress,
   total,
   index,
-  interactive,
   active,
 }: {
   card: LearningCard;
   progress: number | null;
   total: number;
   index: number;
-  interactive: boolean;
   active: boolean;
 }) {
   const planned = !card.href;
@@ -128,23 +125,8 @@ function LearningCardView({
       </span>
     </div>
   );
-  const className = `dashboard-enter dashboard-card flex h-44 w-full items-center rounded-lg border border-[#d4af37]/15 bg-gradient-to-br from-neutral-900 to-neutral-950 p-4 text-left shadow-lg shadow-black/20 transition duration-300 hover:border-[#d4af37]/35 hover:shadow-xl sm:h-48 sm:px-6 ${planned ? "cursor-default" : "cursor-pointer hover:-translate-y-0.5"}`;
+  const className = `dashboard-enter dashboard-card flex h-44 w-full items-center rounded-lg border border-[#d4af37]/15 bg-gradient-to-br from-neutral-900 to-neutral-950 p-4 text-left shadow-lg shadow-black/20 sm:h-48 sm:px-6 ${planned ? "cursor-default" : "cursor-default"}`;
   const style = { animationDelay: `${index * 70}ms` };
-
-  if (card.href && interactive) {
-    return (
-      <Link
-        href={card.href}
-        aria-label={`${card.title}: ${progress === null ? "Fortschritt nicht verfügbar" : `${progress} von ${total}`}`}
-        aria-hidden={!active}
-        tabIndex={active ? undefined : -1}
-        className={className}
-        style={style}
-      >
-        {contents}
-      </Link>
-    );
-  }
 
   return (
     <div aria-hidden={!active} aria-disabled={planned || undefined} className={`${className} ${planned ? "opacity-90" : ""}`} style={style}>
@@ -287,7 +269,6 @@ export function HomeDashboard({
                       index={index}
                       progress={card.progressKey && progress ? progress.counts[card.progressKey] : null}
                       total={card.progressKey ? progressTotals[card.progressKey] : 0}
-                      interactive={!clone}
                       active={index === carouselIndex}
                     />
                   </div>
