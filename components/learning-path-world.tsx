@@ -16,6 +16,8 @@ import {
   getLearningPathStatus,
   type SavedLearningLevelProgress,
 } from "@/lib/learning-path-progress";
+import { readLearningCompanion, type LearningCompanion } from "@/lib/learning-companion";
+import { LearningCompanionAvatar } from "@/components/learning-companion";
 
 const skillLevelDescriptions: Record<LearningSkillLevel, string> = {
   beginner: "Regeln, Figurenentwicklung und erste einfache Endspiele.",
@@ -24,15 +26,6 @@ const skillLevelDescriptions: Record<LearningSkillLevel, string> = {
   advanced: "Tiefe Berechnung, Prophylaxe und praktische Verwertung.",
   expert: "Komplexe Varianten, dynamisches Gleichgewicht und Präzision.",
 };
-
-const trainingLinks = [
-  { label: "Schachregeln", href: "/lernen/regeln" },
-  { label: "Eröffnungen", href: "/repertoire" },
-  { label: "Taktik", href: "/taktik" },
-  { label: "Endspiele", href: "/lernen/endspiele" },
-  { label: "Mattsetzen", href: "/lernen/mattsetzen" },
-  { label: "Partien analysieren", href: "/analyse" },
-];
 
 const firstLevelBySkill: Record<LearningSkillLevel, string> = {
   beginner: "beginner-center",
@@ -72,6 +65,14 @@ export function LearningPathWorld() {
   const [savingLevel, setSavingLevel] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [retry, setRetry] = useState(0);
+  const [companion, setCompanion] = useState<LearningCompanion | null>(null);
+
+  useEffect(() => {
+    setCompanion(readLearningCompanion());
+    function refreshCompanion() { setCompanion(readLearningCompanion()); }
+    window.addEventListener("learning-companion-updated", refreshCompanion);
+    return () => window.removeEventListener("learning-companion-updated", refreshCompanion);
+  }, []);
 
   const loadProgress = useCallback(async (level: LearningSkillLevel) => {
     const supabase = createClient();
@@ -325,14 +326,6 @@ export function LearningPathWorld() {
             </p>
           )}
 
-          <section aria-label="Alle Trainingsbereiche" className="flex flex-wrap gap-2">
-            {trainingLinks.map((item) => (
-              <Link key={item.href} href={item.href} className="island-hover-lift rounded-full border border-white/10 bg-white/[0.025] px-3 py-2 text-xs font-medium text-neutral-300 hover:border-[#d4af37]/30 hover:text-white">
-                {item.label} <span aria-hidden="true" className="ml-1 text-[#d4af37]">↗</span>
-              </Link>
-            ))}
-          </section>
-
           {path && status && (
             <section aria-label="Interaktive Inselwelt" className="island-world-scene rounded-[2rem] border border-[#d4af37]/20 p-4 shadow-[0_26px_90px_rgba(0,0,0,0.42)] sm:p-7">
               <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -342,10 +335,18 @@ export function LearningPathWorld() {
               </div>
 
               <header className="relative z-10 grid gap-5 border-b border-white/[0.08] pb-5 sm:grid-cols-[1fr_auto] sm:items-end">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e7c95c]">Dein Lernpfad · {LEARNING_SKILL_LEVEL_LABELS[skillLevel]}</p>
-                  <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">{path.title}</h2>
-                  <p className="mt-2 max-w-xl text-sm leading-6 text-neutral-300">{path.tagline}</p>
+                <div className="flex items-center gap-4">
+                  {companion && (
+                    <div className="learning-world-companion">
+                      <LearningCompanionAvatar kind={companion.kind} name={companion.name} compact />
+                      <span>{companion.name}</span>
+                    </div>
+                  )}
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e7c95c]">Dein Lernpfad · {LEARNING_SKILL_LEVEL_LABELS[skillLevel]}</p>
+                    <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">{path.title}</h2>
+                    <p className="mt-2 max-w-xl text-sm leading-6 text-neutral-300">{path.tagline}</p>
+                  </div>
                 </div>
                 <div className="sm:min-w-48 sm:text-right">
                   <p className="text-sm font-semibold text-white">{status.completedLessons} von {status.totalLessons} Leveln</p>
@@ -376,6 +377,12 @@ export function LearningPathWorld() {
                             <div className={`island-landmass-float relative flex h-16 w-16 shrink-0 items-center justify-center rounded-[42%_58%_61%_39%/48%_44%_56%_52%] border bg-gradient-to-br from-[#4a3912]/80 via-[#1c1b18] to-[#141618] shadow-[inset_0_0_18px_rgba(212,175,55,0.12),0_10px_28px_rgba(0,0,0,0.4)] ${isCurrentIsland ? "border-[#e7c95c]/55 island-current-pulse" : "border-[#d4af37]/20"}`}>
                               <span aria-hidden="true" className="absolute inset-2 rounded-[inherit] border border-[#d4af37]/20" />
                               <span className="relative text-2xl font-bold text-[#f1d978]">{String(islandIndex + 1).padStart(2, "0")}</span>
+                              {isCurrentIsland && (
+                                <span className="island-position-flag" aria-label="Du befindest dich hier">
+                                  <span aria-hidden="true" />
+                                  {islandIndex + 1}
+                                </span>
+                              )}
                             </div>
                             <div className="min-w-0">
                               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#c5aa50]">Hauptinsel {islandIndex + 1}{islandStatus.completed ? " · abgeschlossen" : ""}</p>

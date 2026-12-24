@@ -32,7 +32,6 @@ const progressStorageKeys: Record<ProgressKey, string> = {
 const learningCards: LearningCard[] = [
   { title: "Eröffnung", href: "/repertoire", icon: "opening", accent: "#d4af37", progressKey: "opening" },
   { title: "Endspiele", href: "/lernen/endspiele", icon: "endgame", accent: "#cfcfcf", progressKey: "endgame" },
-  { title: "Mittelspiel", icon: "middlegame", accent: "#bda24f" },
   { title: "Basics", href: "/lernen/regeln", icon: "basics", accent: "#e5e5e5", progressKey: "basics" },
   { title: "Mattsetzen", href: "/lernen/mattsetzen", icon: "mate", accent: "#d4af37", progressKey: "mate" },
 ];

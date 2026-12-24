@@ -3,6 +3,12 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { getProfileAvatarSrc } from "@/lib/profile-avatar";
+import {
+  readLearningCompanion,
+  writeLearningCompanion,
+  type LearningCompanionKind,
+} from "@/lib/learning-companion";
+import { LearningCompanionAvatar } from "@/components/learning-companion";
 
 type SocialProfile = { username: string; bio: string; avatar_url: string | null };
 type ProfileEditorProps = { onProfileSaved?: (profile: SocialProfile & { id: string }) => void };
@@ -28,6 +34,8 @@ export function ProfileEditor({ onProfileSaved }: ProfileEditorProps) {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
+  const [companionKind, setCompanionKind] = useState<LearningCompanionKind>("boy");
+  const [companionName, setCompanionName] = useState("Max");
 
   useEffect(() => {
     let active = true;
@@ -41,6 +49,9 @@ export function ProfileEditor({ onProfileSaved }: ProfileEditorProps) {
           return;
         }
         setUserId(user.id);
+        const companion = readLearningCompanion();
+        setCompanionKind(companion.kind);
+        setCompanionName(companion.name);
         const { data, error } = await supabase.rpc("get_my_social_profile");
         if (error) throw error;
         const ownProfile = Array.isArray(data) ? data[0] as SocialProfile | undefined : undefined;
@@ -105,6 +116,7 @@ export function ProfileEditor({ onProfileSaved }: ProfileEditorProps) {
       setFile(null);
       setPreviewUrl(null);
       if (fileInputRef.current) fileInputRef.current.value = "";
+      writeLearningCompanion({ kind: companionKind, name: companionName });
       setMessage("Profil gespeichert.");
     } catch (saveError) {
       const errorMessage = backendErrorText(saveError);
@@ -178,6 +190,25 @@ export function ProfileEditor({ onProfileSaved }: ProfileEditorProps) {
         <textarea id="profile-bio" value={profile.bio} onChange={(event) => setProfile((current) => ({ ...current, bio: event.target.value }))} maxLength={500} rows={4} placeholder="Erzähl anderen kurz etwas über dich und dein Schach." className="w-full resize-y rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm outline-none focus:border-emerald-400" />
         <p className="mt-1 text-right text-xs text-slate-500">{profile.bio.length}/500</p>
       </div>
+      <fieldset className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4">
+        <legend className="px-2 text-sm font-semibold text-slate-200">Lernbegleiter</legend>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {(["boy", "girl"] as LearningCompanionKind[]).map((kind) => (
+            <label key={kind} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 ${companionKind === kind ? "border-[#d4af37]/60 bg-[#d4af37]/[0.08]" : "border-slate-800 hover:border-slate-600"}`}>
+              <input type="radio" name="profile-companion-kind" value={kind} checked={companionKind === kind} onChange={() => {
+                setCompanionKind(kind);
+                setCompanionName((current) => current === "Max" || current === "Lina" ? (kind === "girl" ? "Lina" : "Max") : current);
+              }} className="accent-[#d4af37]" />
+              <LearningCompanionAvatar kind={kind} name={kind === "girl" ? "Lina" : "Max"} compact />
+              <span className="text-sm font-medium">{kind === "girl" ? "Mädchen" : "Junge"}</span>
+            </label>
+          ))}
+        </div>
+        <div className="mt-3">
+          <label htmlFor="profile-companion-name" className="mb-2 block text-sm font-medium">Name des Begleiters</label>
+          <input id="profile-companion-name" value={companionName} onChange={(event) => setCompanionName(event.target.value)} maxLength={24} required className="w-full rounded-lg px-3 py-2 text-sm" />
+        </div>
+      </fieldset>
       {message && <p role="status" className="text-sm text-slate-300">{message}</p>}
       <button type="submit" disabled={saving} className="rounded-lg bg-emerald-400 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-emerald-300 disabled:opacity-50">{saving ? "Wird gespeichert …" : "Profil speichern"}</button>
     </form>
