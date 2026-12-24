@@ -16,8 +16,6 @@ import {
   getLearningPathStatus,
   type SavedLearningLevelProgress,
 } from "@/lib/learning-path-progress";
-import { readLearningCompanion, type LearningCompanion } from "@/lib/learning-companion";
-import { LearningCompanionAvatar } from "@/components/learning-companion";
 
 const skillLevelDescriptions: Record<LearningSkillLevel, string> = {
   beginner: "Regeln, Figurenentwicklung und erste einfache Endspiele.",
@@ -65,15 +63,6 @@ export function LearningPathWorld() {
   const [savingLevel, setSavingLevel] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [retry, setRetry] = useState(0);
-  const [companion, setCompanion] = useState<LearningCompanion | null>(null);
-
-  useEffect(() => {
-    setCompanion(readLearningCompanion());
-    function refreshCompanion() { setCompanion(readLearningCompanion()); }
-    window.addEventListener("learning-companion-updated", refreshCompanion);
-    return () => window.removeEventListener("learning-companion-updated", refreshCompanion);
-  }, []);
-
   const loadProgress = useCallback(async (level: LearningSkillLevel) => {
     const supabase = createClient();
     const { data, error } = await supabase
@@ -336,12 +325,6 @@ export function LearningPathWorld() {
 
               <header className="relative z-10 grid gap-5 border-b border-white/[0.08] pb-5 sm:grid-cols-[1fr_auto] sm:items-end">
                 <div className="flex items-center gap-4">
-                  {companion && (
-                    <div className="learning-world-companion">
-                      <LearningCompanionAvatar kind={companion.kind} name={companion.name} compact />
-                      <span>{companion.name}</span>
-                    </div>
-                  )}
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e7c95c]">Dein Lernpfad · {LEARNING_SKILL_LEVEL_LABELS[skillLevel]}</p>
                     <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">{path.title}</h2>

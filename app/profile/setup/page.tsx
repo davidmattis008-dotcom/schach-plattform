@@ -5,8 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { toLearningSkillLevel, type RatingSkillLevel } from "@/lib/learning-paths";
-import { writeLearningCompanion, type LearningCompanionKind } from "@/lib/learning-companion";
-import { LearningCompanionAvatar } from "@/components/learning-companion";
 
 const levels = [
   { id: "beginner", label: "Anfänger", elo: 800, detail: "Ich lerne die Regeln oder kenne sie gerade erst." },
@@ -24,8 +22,6 @@ function isRatingSkillLevel(value: string): value is RatingSkillLevel {
 export default function ProfileSetupPage() {
   const [username, setUsername] = useState("");
   const [skillLevel, setSkillLevel] = useState("");
-  const [companionKind, setCompanionKind] = useState<LearningCompanionKind>("boy");
-  const [companionName, setCompanionName] = useState("Max");
   const [userId, setUserId] = useState<string | null>(null);
   const [checking, setChecking] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -64,7 +60,6 @@ export default function ProfileSetupPage() {
       const { error: placementError } = await supabase.rpc("set_online_rating_placement", { p_skill_level: skillLevel });
       if (placementError) { setMessage("Der Name wurde gespeichert, aber die Einstufung konnte nicht gesichert werden. Bitte versuche es erneut."); return; }
       window.dispatchEvent(new CustomEvent("online-rating-placement-complete"));
-      writeLearningCompanion({ kind: companionKind, name: companionName });
       router.replace("/"); router.refresh();
     } catch { setMessage("Der Server ist gerade nicht erreichbar. Bitte versuche es erneut."); }
     finally { setLoading(false); }
@@ -91,25 +86,6 @@ export default function ProfileSetupPage() {
               <input id="username" value={username} onChange={(event) => setUsername(event.target.value)} minLength={3} maxLength={20} required autoComplete="nickname" className="min-h-12 w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition placeholder:text-slate-600 focus:border-emerald-400" placeholder="z. B. DavidChess" />
               <p className="mt-2 text-sm text-slate-500">3–20 Zeichen, Buchstaben, Zahlen und Unterstriche.</p>
             </div>
-            <fieldset>
-              <legend className="mb-2 text-sm font-medium text-slate-200">Wähle deinen Lernbegleiter</legend>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {(["boy", "girl"] as LearningCompanionKind[]).map((kind) => (
-                  <label key={kind} className={`relative flex cursor-pointer items-center gap-3 rounded-2xl border p-3 transition ${companionKind === kind ? "border-[#d4af37]/60 bg-[#d4af37]/[0.08]" : "border-slate-700 bg-slate-950/50 hover:border-slate-500"}`}>
-                    <input type="radio" name="companion-kind" value={kind} checked={companionKind === kind} onChange={() => {
-                      setCompanionKind(kind);
-                      setCompanionName((current) => current === "Max" || current === "Lina" ? (kind === "girl" ? "Lina" : "Max") : current);
-                    }} className="absolute right-3 top-3 accent-[#d4af37]" />
-                    <LearningCompanionAvatar kind={kind} name={kind === "girl" ? "Lina" : "Max"} compact />
-                    <span className="text-sm font-semibold">{kind === "girl" ? "Mädchen mit langen blonden Haaren" : "Junge mit braunen Haaren"}</span>
-                  </label>
-                ))}
-              </div>
-              <div className="mt-3">
-                <label htmlFor="companion-name" className="mb-2 block text-sm font-medium text-slate-200">Name des Begleiters</label>
-                <input id="companion-name" value={companionName} onChange={(event) => setCompanionName(event.target.value)} maxLength={24} required className="min-h-11 w-full rounded-lg px-4 py-2" placeholder="Zum Beispiel Lina" />
-              </div>
-            </fieldset>
             <fieldset>
               <legend className="mb-2 text-sm font-medium text-slate-200">Wie schätzt du dich ein?</legend>
               <p className="mb-3 text-sm text-slate-400">Der Startwert gilt für Bullet, Blitz, Rapid und Klassisch.</p>

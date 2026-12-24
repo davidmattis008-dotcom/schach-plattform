@@ -53,26 +53,19 @@ function TrainingArtwork({ symbol }: { symbol: string }) {
 
 export default function LearningPage() {
   return (
-    <main className="min-h-screen px-4 py-8 text-white sm:px-8 sm:py-12">
+    <main className="min-h-screen px-4 py-5 text-white sm:px-8 sm:py-8">
       <div className="mx-auto max-w-5xl">
         <section aria-labelledby="training-title">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#d4af37]">ChessCage Akademie</p>
-          <h1 id="training-title" className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Training</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-400">Wähle einen Bereich. Die Lernmodule werden Schritt für Schritt freigeschaltet.</p>
-          <nav aria-label="Trainingsbereiche" className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <h1 id="training-title" className="sr-only">Training</h1>
+          <nav aria-label="Trainingsbereiche" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {trainingItems.map((item) => (
               <Link
                 key={item.title}
                 href={`${item.href}?bereich=${encodeURIComponent(item.title)}`}
-                className="training-card group relative min-h-56 overflow-hidden rounded-[1.75rem] border border-white/[0.08] p-5 text-left"
+                className="training-card group relative h-32 overflow-hidden rounded-xl border border-white/[0.08] px-5 py-4 text-left sm:h-36"
               >
-                <span className="absolute inset-x-5 bottom-0 h-px bg-gradient-to-r from-transparent via-[#d4af37]/35 to-transparent" />
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c7ad5e]">{item.eyebrow}</p>
-                <h2 className="mt-2 text-2xl font-bold">{item.title}</h2>
-                <div className="mt-3 flex items-end justify-between gap-3">
-                  <span className="training-card__status">Bald verfügbar</span>
-                  <TrainingArtwork symbol={item.symbol} />
-                </div>
+                <h2 className="relative z-10 text-xl font-bold">{item.title}</h2>
+                <TrainingArtwork symbol={item.symbol} />
               </Link>
             ))}
           </nav>
