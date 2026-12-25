@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { useDirectMessageNotifications } from "@/components/direct-message-notifications";
 import { ONLINE_TIME_CONTROLS } from "@/app/online/protocol";
 import { SelectMenu } from "@/components/select-menu";
 import { getProfileAvatarSrc } from "@/lib/profile-avatar";
@@ -13,7 +12,6 @@ import { formatLastSeen } from "@/lib/format-last-seen";
 type SocialTab = "friends" | "challenges";
 type Person = { id: string; username: string; bio?: string; avatar_url?: string | null; last_seen_at?: string | null };
 type FriendRequest = { request_id: string; user_id: string; username: string; avatar_url: string | null; status: string; direction: "incoming" | "outgoing"; created_at: string };
-type ChatMessage = { id: string; sender_id: string; username: string; avatar_url: string | null; body: string; created_at: string };
 type BlockedUser = { user_id: string; username: string; created_at: string };
 type ChessChallenge = {
   challenge_id: string;
@@ -41,16 +39,7 @@ function Avatar({ person, userId, size = "h-10 w-10" }: { person: Pick<Person, "
     : <span aria-hidden="true" className={`${size} flex shrink-0 items-center justify-center rounded-full bg-slate-800 font-semibold text-emerald-300`}>{person.username.slice(0, 1).toUpperCase()}</span>;
 }
 
-function messageText(error: { message: string } | null, fallback: string) {
-  if (!error) return fallback;
-  if (error.message.includes("Private Nachrichten")) return "Private Nachrichten sind nur zwischen bestätigten Freunden möglich.";
-  if (error.message.includes("Blockierung") || error.message.includes("blockiert")) return "Für diesen Spieler besteht eine Blockierung.";
-  if (error.message.includes("viele Nachrichten")) return "Du hast gerade viele Nachrichten gesendet. Bitte warte kurz.";
-  return fallback;
-}
-
 export function SocialHub() {
-  const { unreadByFriend, refreshUnread } = useDirectMessageNotifications();
   const [tab, setTab] = useState<SocialTab>("friends");
   const [userId, setUserId] = useState<string | null>(null);
   const [friends, setFriends] = useState<Person[]>([]);
@@ -61,12 +50,7 @@ export function SocialHub() {
   const [search, setSearch] = useState("");
   const [results, setResults] = useState<Person[]>([]);
   const [searching, setSearching] = useState(false);
-  const [activeFriend, setActiveFriend] = useState<Person | null>(null);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [messageScope, setMessageScope] = useState("");
-  const [draft, setDraft] = useState("");
   const [loading, setLoading] = useState(true);
-  const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const router = useRouter();
   const supabaseRef = useRef<ReturnType<typeof createClient> | null>(null);
@@ -98,21 +82,6 @@ export function SocialHub() {
     if (challengeError) throw challengeError;
     setChallenges((data ?? []) as ChessChallenge[]);
   }, [getSupabase]);
-
-  const loadMessages = useCallback(async () => {
-    if (activeFriend) {
-      const { data, error: queryError } = await getSupabase().rpc("get_direct_messages", { p_other_user_id: activeFriend.id });
-      if (queryError) throw queryError;
-      setMessages((data ?? []) as ChatMessage[]);
-      setMessageScope(activeFriend.id);
-      const { error: readError } = await getSupabase().rpc("mark_direct_messages_read", { p_other_user_id: activeFriend.id });
-      if (readError) {
-        console.error("Private Nachrichten konnten nicht als gelesen markiert werden:", readError);
-      } else {
-        await refreshUnread();
-      }
-    }
-  }, [activeFriend, getSupabase, refreshUnread]);
 
   useEffect(() => {
     let active = true;
@@ -249,11 +218,10 @@ export function SocialHub() {
   }
 
   async function blockUser(person: Pick<Person, "id" | "username">) {
-    if (!window.confirm(`${person.username} blockieren? Die Freundschaft wird entfernt und private Nachrichten werden für beide Konten gesperrt.`)) return;
+    if (!window.confirm(`${person.username} blockieren? Die Freundschaft wird entfernt.`)) return;
     try {
       const { error: blockError } = await getSupabase().rpc("block_user", { p_user_id: person.id });
       if (blockError) throw blockError;
-      if (activeFriend?.id === person.id) setActiveFriend(null);
       setError(`${person.username} wurde blockiert.`);
       await Promise.all([loadFriends(), loadBlockedUsers()]);
     } catch (blockError) {
@@ -273,26 +241,6 @@ export function SocialHub() {
       setError("Blockierung konnte nicht aufgehoben werden.");
     }
   }
-
-  useEffect(() => {
-    if (!userId || !activeFriend || tab !== "friends") {
-      return;
-    }
-    let active = true;
-    const refresh = async () => {
-      try {
-        await loadMessages();
-        if (active) setError("");
-      } catch (loadError) {
-        if (active) setError(needsSocialMigrations(loadError)
-          ? "Die Chatfunktion ist in der Datenbank noch nicht eingerichtet. Bitte wende die Supabase-Migrationen an."
-          : "Nachrichten konnten nicht geladen werden. Bitte versuche es erneut.");
-      }
-    };
-    void refresh();
-    const interval = window.setInterval(() => void refresh(), 5000);
-    return () => { active = false; window.clearInterval(interval); };
-  }, [activeFriend, loadMessages, tab, userId]);
 
   async function searchProfiles(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -347,45 +295,14 @@ export function SocialHub() {
       setError("Freund konnte nicht entfernt werden.");
       return;
     }
-    if (activeFriend?.id === friend.id) setActiveFriend(null);
     await loadFriends();
   }
 
-  async function sendMessage(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const body = draft.trim();
-    if (!body || sending || !userId) return;
-    setSending(true);
-    setError("");
-    try {
-      const supabase = getSupabase();
-      const { error: sendError } = activeFriend
-        ? await supabase.rpc("send_direct_message", { p_recipient_id: activeFriend.id, p_body: body })
-        : { error: { message: "Wähle zuerst einen Freund aus." } };
-      if (sendError) {
-        setError(messageText(sendError, needsSocialMigrations(sendError)
-          ? "Die Chatfunktion ist in der Datenbank noch nicht eingerichtet. Bitte wende die Supabase-Migrationen an."
-          : "Nachricht konnte nicht gesendet werden."));
-        return;
-      }
-      setDraft("");
-      await loadMessages();
-    } catch (sendError) {
-      setError(needsSocialMigrations(sendError)
-        ? "Die Chatfunktion ist in der Datenbank noch nicht eingerichtet. Bitte wende die Supabase-Migrationen an."
-        : "Nachricht konnte nicht gesendet oder der Chat nicht aktualisiert werden. Bitte versuche es erneut.");
-    } finally {
-      setSending(false);
-    }
-  }
-
   if (loading) return <p className="rounded-2xl border border-slate-800 bg-slate-900 p-6 text-slate-300" role="status">Freunde werden geladen …</p>;
-  if (!userId) return <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6"><h2 className="text-xl font-semibold">Melde dich an, um Freunde zu nutzen</h2><p className="mt-2 text-sm text-slate-400">Freundesliste und private Nachrichten sind an dein Konto gebunden.</p><Link href="/login" className="mt-4 inline-flex rounded-lg bg-emerald-400 px-4 py-2 font-semibold text-slate-950">Zum Login</Link></section>;
+  if (!userId) return <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6"><h2 className="text-xl font-semibold">Melde dich an, um Freunde zu nutzen</h2><p className="mt-2 text-sm text-slate-400">Freundesliste und Herausforderungen sind an dein Konto gebunden.</p><Link href="/login" className="mt-4 inline-flex rounded-lg bg-emerald-400 px-4 py-2 font-semibold text-slate-950">Zum Login</Link></section>;
 
   const incomingRequests = requests.filter((request) => request.direction === "incoming");
   const incomingChallenges = challenges.filter((challenge) => challenge.challenged_id === userId && challenge.status === "pending").length;
-  const currentMessageScope = activeFriend?.id ?? "";
-  const visibleMessages = messageScope === currentMessageScope ? messages : [];
 
   return (
     <div className="min-w-0 space-y-4">
@@ -397,8 +314,8 @@ export function SocialHub() {
       {error && <p role="status" className="rounded-xl border border-slate-700 bg-slate-900 p-3 text-sm text-slate-300">{error}</p>}
 
       {tab === "friends" && (
-        <div className={`grid min-w-0 gap-4 ${activeFriend ? "lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" : ""}`}>
-          <section className={`min-w-0 space-y-4 ${activeFriend ? "order-2 lg:order-1" : "order-1"}`}>
+        <div className="grid min-w-0 gap-4">
+          <section className="min-w-0 space-y-4">
             <form onSubmit={searchProfiles} className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5">
               <h2 className="font-semibold">Spieler finden</h2>
               <label htmlFor="player-search" className="sr-only">Nach Spielernamen suchen</label>
@@ -425,8 +342,6 @@ export function SocialHub() {
                     <span className="mt-0.5 block text-[11px] text-slate-400">{formatLastSeen(friend.last_seen_at)}</span>
                   </span>
                 </Link>
-                {unreadByFriend[friend.id] && <span aria-label={`${unreadByFriend[friend.id].unread_count} ungelesene Nachrichten`} className="rounded-full bg-emerald-400 px-2 py-0.5 text-[10px] font-bold text-slate-950">{unreadByFriend[friend.id].unread_count}</span>}
-                <button type="button" onClick={() => { setActiveFriend(friend); setTab("friends"); }} className={`rounded-md px-2 py-1 text-xs font-medium ${activeFriend?.id === friend.id ? "bg-emerald-400 text-slate-950" : "border border-slate-700 text-slate-300 hover:bg-slate-800"}`}>Chat</button>
                 <button type="button" onClick={() => void removeFriend(friend)} aria-label={`${friend.username} als Freund entfernen`} className="px-2 text-xs text-slate-500 hover:text-rose-300">Entfernen</button>
                 <button type="button" onClick={() => void blockUser(friend)} aria-label={`${friend.username} blockieren`} className="px-2 text-xs text-rose-300 hover:text-rose-200">Blockieren</button>
               </li>)}</ul>}
@@ -437,20 +352,6 @@ export function SocialHub() {
             </section>
           </section>
 
-          {activeFriend && <div className="order-1 min-w-0 lg:order-2">
-            <ChatPanel
-              title={`Chat mit ${activeFriend.username}`}
-              messages={visibleMessages}
-              userId={userId}
-              draft={draft}
-              onDraft={setDraft}
-              onSubmit={sendMessage}
-              sending={sending}
-              maxLength={2000}
-              emptyText="Schreib deinem Freund eine Nachricht."
-              onBack={() => setActiveFriend(null)}
-            />
-          </div>}
         </div>
       )}
 
@@ -487,80 +388,5 @@ export function SocialHub() {
         </section>
       )}
     </div>
-  );
-}
-
-function ChatPanel({
-  title, messages, userId, draft, onDraft, onSubmit, sending, maxLength, emptyText, onBack,
-}: {
-  title: string;
-  messages: ChatMessage[];
-  userId: string;
-  draft: string;
-  onDraft: (value: string) => void;
-  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
-  sending: boolean;
-  maxLength: number;
-  emptyText: string;
-  onBack: () => void;
-}) {
-  const [reportingMessageId, setReportingMessageId] = useState<string | null>(null);
-  const [reportReason, setReportReason] = useState("");
-  const [reportFeedback, setReportFeedback] = useState("");
-  const [reportedIds, setReportedIds] = useState<string[]>([]);
-  async function reportMessage(messageId: string) {
-    const reason = reportReason.trim();
-    if (reason.length < 5) {
-      setReportFeedback("Bitte beschreibe den Grund mit mindestens fünf Zeichen.");
-      return;
-    }
-    const { error } = await createClient().rpc("report_chat_message", {
-      p_chat_type: "direct",
-      p_message_id: messageId,
-      p_reason: reason,
-    });
-    if (error) {
-      setReportFeedback(error.message.includes("bereits gemeldet") ? "Diese Nachricht wurde bereits gemeldet." : "Die Meldung konnte nicht gesendet werden.");
-      return;
-    }
-    setReportedIds((current) => [...current, messageId]);
-    setReportingMessageId(null);
-    setReportReason("");
-    setReportFeedback("Danke. Deine Meldung wurde an die Moderation weitergeleitet.");
-  }
-
-  return (
-    <section className="flex min-h-[32rem] flex-col rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5">
-      <div className="flex items-center justify-between gap-3 border-b border-slate-800 pb-3">
-        <h2 className="font-semibold">{title}</h2>
-        <button type="button" onClick={onBack} className="text-xs text-slate-400 underline underline-offset-4">Alle Freunde</button>
-        <span className="text-xs text-slate-500">Private Nachrichten</span>
-      </div>
-      <div className="flex-1 space-y-3 overflow-y-auto py-4" aria-live="polite">
-        {messages.length === 0 ? <p className="py-8 text-center text-sm text-slate-500">{emptyText}</p> : messages.map((message) => (
-          <article key={message.id} className={`flex gap-2 ${message.sender_id === userId ? "flex-row-reverse" : ""}`}>
-            <Link href={`/profile/${encodeURIComponent(message.username)}`} aria-label={`Profil von ${message.username}`}>
-              <Avatar person={{ username: message.username, avatar_url: message.avatar_url }} userId={message.sender_id} size="h-8 w-8" />
-            </Link>
-            <div className={`max-w-[85%] rounded-xl px-3 py-2 ${message.sender_id === userId ? "bg-emerald-950/60 text-emerald-50" : "bg-slate-800 text-slate-200"}`}>
-              <div className="mb-1 flex items-baseline gap-2"><Link href={`/profile/${encodeURIComponent(message.username)}`} className="text-xs font-semibold hover:underline">{message.username}</Link><time dateTime={message.created_at} className="text-[10px] text-slate-500">{new Date(message.created_at).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</time></div>
-              <p className="whitespace-pre-wrap break-words text-sm">{message.body}</p>
-              {message.sender_id !== userId && !reportedIds.includes(message.id) && <button type="button" onClick={() => { setReportingMessageId(reportingMessageId === message.id ? null : message.id); setReportFeedback(""); }} className="mt-2 text-[10px] text-slate-400 underline underline-offset-2 hover:text-amber-300">Melden</button>}
-              {reportingMessageId === message.id && <form onSubmit={(event) => { event.preventDefault(); void reportMessage(message.id); }} className="mt-2 space-y-2">
-                <label className="sr-only" htmlFor={`report-${message.id}`}>Grund der Meldung</label>
-                <textarea id={`report-${message.id}`} value={reportReason} onChange={(event) => setReportReason(event.target.value)} minLength={5} maxLength={500} rows={2} placeholder="Warum meldest du diese Nachricht?" className="w-full rounded-md border border-slate-700 bg-slate-950 p-2 text-xs" />
-                <div className="flex gap-2"><button type="submit" className="rounded bg-amber-400 px-2 py-1 text-xs font-semibold text-slate-950">Meldung senden</button><button type="button" onClick={() => setReportingMessageId(null)} className="text-xs text-slate-400 underline">Abbrechen</button></div>
-              </form>}
-            </div>
-          </article>
-        ))}
-      </div>
-      {reportFeedback && <p role="status" className="border-t border-slate-800 py-2 text-xs text-slate-300">{reportFeedback}</p>}
-      <form onSubmit={onSubmit} className="border-t border-slate-800 pt-3">
-        <label htmlFor={`message-${title}`} className="sr-only">Nachricht schreiben</label>
-        <textarea id={`message-${title}`} value={draft} onChange={(event) => onDraft(event.target.value)} maxLength={maxLength} rows={2} placeholder="Nachricht schreiben …" className="w-full resize-y rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm outline-none focus:border-emerald-400" />
-        <div className="mt-2 flex items-center justify-between gap-3"><span className="text-xs text-slate-500">Max. {maxLength} Zeichen</span><button type="submit" disabled={sending || !draft.trim()} className="rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-300 disabled:opacity-50">{sending ? "Wird gesendet …" : "Senden"}</button></div>
-      </form>
-    </section>
   );
 }

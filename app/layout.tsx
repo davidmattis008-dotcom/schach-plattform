@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import OfflineRegistration from "./offline-registration";
 import AppNavigation from "./navigation";
 import RatingPlacementGate from "./rating-placement-gate";
-import { DirectMessageNotifications } from "@/components/direct-message-notifications";
 import { AdminCenterProvider } from "@/components/admin-center-provider";
 import { PrivacyNoticeGate } from "@/components/privacy-notice-gate";
 import { AccountProgressSync } from "@/components/account-progress-sync";
@@ -27,16 +26,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="de" className={geistSans.variable + " " + geistMono.variable + " h-full antialiased"}>
       <body className="min-h-full flex flex-col">
         <OfflineRegistration />
-        <DirectMessageNotifications>
-          <AdminCenterProvider>
-            <AppNavigation />
-            <RatingPlacementGate />
-            <PrivacyNoticeGate />
-            <AccountProgressSync />
-            <LastSeenHeartbeat />
-            <div className="app-content min-h-screen pt-14 md:pt-0 md:pl-72">{children}</div>
-          </AdminCenterProvider>
-        </DirectMessageNotifications>
+        <AdminCenterProvider>
+          <AppNavigation />
+          <RatingPlacementGate />
+          <PrivacyNoticeGate />
+          <AccountProgressSync />
+          <LastSeenHeartbeat />
+          <div className="app-content min-h-screen pt-14 md:pt-0 md:pl-72">{children}</div>
+        </AdminCenterProvider>
       </body>
     </html>
   );
