@@ -1,11 +1,10 @@
 import Link from "next/link";
 
 const trainingItems = [
-  { title: "Eröffnungen", eyebrow: "POSITION & PLAN", symbol: "board", href: "/lernen/ausbau" },
-  { title: "Mattsetzen", eyebrow: "TECHNIK & PRÄZISION", symbol: "crown", href: "/lernen/ausbau" },
-  { title: "Endspiele", eyebrow: "UMSETZUNG", symbol: "king", href: "/lernen/ausbau" },
-  { title: "Basics", eyebrow: "REGELN & GRUNDLAGEN", symbol: "book", href: "/lernen/ausbau" },
-  { title: "Taktik", eyebrow: "MUSTER ERKENNEN", symbol: "spark", href: "/lernen/ausbau" },
+  { title: "ERÖFFNUNGEN", symbol: "board", href: "/repertoire" },
+  { title: "ENDSPIELE", symbol: "king", href: "/lernen/endspiele" },
+  { title: "BASICS", symbol: "book", href: "/lernen/regeln" },
+  { title: "MATTSETZEN", symbol: "crown", href: "/lernen/mattsetzen" },
 ];
 
 function TrainingArtwork({ symbol }: { symbol: string }) {
@@ -61,7 +60,7 @@ export default function LearningPage() {
             {trainingItems.map((item) => (
               <Link
                 key={item.title}
-                href={`${item.href}?bereich=${encodeURIComponent(item.title)}`}
+                href={item.href}
                 className="training-card group relative h-32 overflow-hidden rounded-xl border border-white/[0.08] px-5 py-4 text-left sm:h-36"
               >
                 <h2 className="relative z-10 text-xl font-bold">{item.title}</h2>

@@ -30,9 +30,9 @@ const progressStorageKeys: Record<ProgressKey, string> = {
 
 const learningCards: LearningCard[] = [
   { title: "ERÖFFNUNGEN", href: "/repertoire", icon: "opening", accent: "#d4af37", progressKey: "opening" },
-  { title: "Endspiele", href: "/lernen/endspiele", icon: "endgame", accent: "#cfcfcf", progressKey: "endgame" },
-  { title: "Basics", href: "/lernen/regeln", icon: "basics", accent: "#e5e5e5", progressKey: "basics" },
-  { title: "Mattsetzen", href: "/lernen/mattsetzen", icon: "mate", accent: "#d4af37", progressKey: "mate" },
+  { title: "ENDSPIELE", href: "/lernen/endspiele", icon: "endgame", accent: "#cfcfcf", progressKey: "endgame" },
+  { title: "BASICS", href: "/lernen/regeln", icon: "basics", accent: "#e5e5e5", progressKey: "basics" },
+  { title: "MATTSETZEN", href: "/lernen/mattsetzen", icon: "mate", accent: "#d4af37", progressKey: "mate" },
 ];
 
 function CourseArtwork({ kind }: { kind: LearningCard["icon"] }) {
@@ -219,32 +219,92 @@ function CourseArtwork({ kind }: { kind: LearningCard["icon"] }) {
     );
   }
 
+  const matePoint = (row: number, column: number): [number, number] => {
+    const depth = row / 4;
+    return [44 - 28 * depth + (132 + 56 * depth) * column / 5, 34 + 96 * depth];
+  };
+  const mateCenter = (row: number, column: number): [number, number] => {
+    const [topLeftX, topY] = matePoint(row, column);
+    const [topRightX] = matePoint(row, column + 1);
+    const [bottomLeftX, bottomY] = matePoint(row + 1, column);
+    const [bottomRightX] = matePoint(row + 1, column + 1);
+    return [(topLeftX + topRightX + bottomLeftX + bottomRightX) / 4, (topY + bottomY) / 2];
+  };
+  const mateSquares = Array.from({ length: 20 }, (_, index) => {
+    const row = Math.floor(index / 5);
+    const column = index % 5;
+    if ((row + column) % 2 === 0) return null;
+    const [topLeftX, topY] = matePoint(row, column);
+    const [topRightX] = matePoint(row, column + 1);
+    const [bottomRightX, bottomRightY] = matePoint(row + 1, column + 1);
+    const [bottomLeftX] = matePoint(row + 1, column);
+    return (
+      <path
+        key={index}
+        d={`M${topLeftX} ${topY}L${topRightX} ${topY}L${bottomRightX} ${bottomRightY}L${bottomLeftX} ${bottomRightY}Z`}
+        fill="#805b3f"
+      />
+    );
+  });
+  const mateGrid = [
+    ...Array.from({ length: 4 }, (_, index) => {
+      const [topX, topY] = matePoint(0, index + 1);
+      const [bottomX, bottomY] = matePoint(4, index + 1);
+      return `M${topX} ${topY}L${bottomX} ${bottomY}`;
+    }),
+    ...Array.from({ length: 3 }, (_, index) => {
+      const row = index + 1;
+      const [leftX, y] = matePoint(row, 0);
+      const [rightX] = matePoint(row, 5);
+      return `M${leftX} ${y}L${rightX} ${y}`;
+    }),
+  ].join("");
+  const matePieces = [
+    { type: "white-king", row: 0, column: 1 },
+    { type: "queen", row: 0, column: 3 },
+    { type: "black-king", row: 2, column: 1 },
+  ] as const;
+
   return (
     <svg aria-hidden="true" viewBox="0 0 220 160" fill="none" className="h-28 w-32 drop-shadow-[0_5px_6px_rgba(28,31,37,0.3)] sm:h-40 sm:w-44">
       <ellipse cx="110" cy="143" rx="92" ry="8" fill="#252931" fillOpacity=".28" />
-      <path d="m48 58 122 0 26 63H22l26-63Z" fill="#444951" stroke="#d7d9dc" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="m53 62 113 0 23 54H30l23-54Z" fill="#f1f1ee" />
-      <path d="m53 62 28.25 0-2.9 13.5H47.25L53 62Zm56.5 0h28.25l5.75 13.5h-34v-13.5ZM78.38 75.5h31.12V89H41.5l5.75-13.5Zm62.24 0h31.13L177.5 89h-36.88V75.5ZM41.5 89h34l-2.88 13.5H35.75L41.5 89Zm68 0h34l5.75 13.5H109.5V89Zm34 13.5h34l5.75 13.5h-39.75v-13.5Zm-73.75 0H109.5V116H30l5.75-13.5Z" fill="#737983" fillOpacity=".8" />
-      <path d="m53 62 113 0 23 54H30l23-54Zm-5.75 13.5h124.5m-130.25 13.5h136m-141.75 13.5h147.5M81.25 62 49.88 116m59.62-54 .5 54m28.25-54L171.63 116" stroke="#666b73" strokeWidth=".8" />
-      <path d="M96 73 157 92" stroke="#a33d49" strokeOpacity=".7" strokeWidth="1.5" strokeDasharray="3 3" />
-      <path d="m153 88 5 4-6 1" stroke="#a33d49" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      <g stroke="#bd5960" strokeWidth="1.5" strokeLinecap="round">
-        <path d="m159 78 5 5m0-5-5 5m-22 9 5 5m0-5-5 5m23 9 5 5m0-5-5 5" />
+      <path d="m40 30 140 0 30 104H10l30-104Z" fill="#795138" stroke="#47301f" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="m44 34 132 0 28 96H16l28-96Z" fill="#fffdf6" />
+      {mateSquares}
+      <path d={mateGrid} stroke="#795138" strokeWidth=".9" />
+      <path d="m44 34 132 0 28 96M16 130h188" stroke="#d0a783" strokeWidth="1.1" />
+      <path d="M130 52 82 88" stroke="#a33d49" strokeOpacity=".72" strokeWidth="1.8" strokeDasharray="3 3" />
+      <path d="m84 82-3 7 7-2" stroke="#a33d49" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <g stroke="#bd5960" strokeWidth="1.6" strokeLinecap="round">
+        <path d="m76 64 5 5m0-5-5 5m-34 21 5 5m0-5-5 5m34 23 5 5m0-5-5 5" />
       </g>
-      <g transform="translate(94 68)">
-        <path d="m-8 4 1-5 3-2 2-8 2 6 3-6 2 8 3 2 1 5-2 3h-13l-2-3Z" fill="#f8f5ec" stroke="#6b6256" strokeWidth="1.5" strokeLinejoin="round" />
-        <circle cx="-5" cy="-8" r="1.3" fill="#d6b35b" />
-        <circle cx="0" cy="-11" r="1.5" fill="#d6b35b" />
-        <circle cx="5" cy="-8" r="1.3" fill="#d6b35b" />
-        <path d="M-7 1h14M-9 5h18l2 2h-22l2-2Zm2 4h14l2 2h-18l2-2Z" fill="#e5e0d6" stroke="#6b6256" strokeWidth="1.2" strokeLinejoin="round" />
-        <path d="M-4-1h8" stroke="#c4a64e" strokeWidth="1" />
-      </g>
-      <g transform="translate(162 93)">
-        <path d="M-.8-21v5h-4v2.5h4v4h-2.5c-2 0-3.5 1.5-3.5 3.5v2h14v-2c0-2-1.5-3.5-3.5-3.5H1.2v-4h4v-2.5h-4v-5h-2Z" fill="#27303b" stroke="#e8eaec" strokeWidth="1.4" strokeLinejoin="round" />
-        <path d="M-6-3h12l-1.5 4 3 7 3 3-1.5 2h-18l-1.5-2 3-3 3-7L-6-3Z" fill="#333b46" stroke="#e8eaec" strokeWidth="1.5" strokeLinejoin="round" />
-        <path d="M-12 13h24l2 2H-14l2-2Zm3 4H9l2 2H-11l2-2Z" fill="#262e38" stroke="#e8eaec" strokeWidth="1.2" strokeLinejoin="round" />
-        <path d="M-4 0h8m-7 10h6" stroke="#aeb5bd" strokeWidth="1" strokeLinecap="round" />
-      </g>
+      {matePieces.map((piece) => {
+        const [x, y] = mateCenter(piece.row, piece.column);
+        const light = piece.type === "white-king";
+        const fill = light ? "#f8f5ec" : "#28303a";
+        const outline = light ? "#62594e" : "#e8eaec";
+        return (
+          <g key={piece.type} transform={`translate(${x} ${y})`} stroke={outline} strokeLinejoin="round">
+            {piece.type === "queen" ? (
+              <g strokeWidth="1.35">
+                <path d="m-9 4 1-6 3 2 2-8 3 6 3-6 2 8 3-2 1 6-2 3h-14l-2-3Z" fill={fill} />
+                <circle cx="-5" cy="-8" r="1.4" fill={fill} />
+                <circle cx="0" cy="-11" r="1.6" fill={fill} />
+                <circle cx="5" cy="-8" r="1.4" fill={fill} />
+                <path d="M-7 1h14M-10 5h20l2 3h-24l2-3Zm3 5h14l2 3h-18l2-3Z" fill={fill} />
+                <path d="M-5-1h10" stroke={outline} strokeWidth="1" />
+              </g>
+            ) : (
+              <g strokeWidth="1.4">
+                <path d="M-.8-22v5h-4v2.5h4v4h-2.5c-2 0-3.5 1.5-3.5 3.5v2h14v-2c0-2-1.5-3.5-3.5-3.5H1.2v-4h4v-2.5h-4v-5h-2Z" fill={fill} />
+                <path d="M-6-3h12l-1.5 4 3 7 3 3-1.5 2h-18l-1.5-2 3-3 3-7L-6-3Z" fill={fill} />
+                <path d="M-12 13h24l2 2H-14l2-2Zm3 4H9l2 2H-11l2-2Z" fill={fill} />
+                <path d="M-4 0h8m-7 10h6" stroke={outline} strokeWidth="1" strokeLinecap="round" />
+              </g>
+            )}
+          </g>
+        );
+      })}
     </svg>
   );
 }
