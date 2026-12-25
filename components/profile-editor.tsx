@@ -1,11 +1,39 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ProfileAvatarImage } from "@/components/profile-avatar-placeholder";
 import { createClient } from "@/lib/supabase/client";
-import { getProfileAvatarSrc } from "@/lib/profile-avatar";
+import { getCountryFlag, getCountryName, PROFILE_COUNTRIES } from "@/lib/profile-countries";
 
-type SocialProfile = { username: string; bio: string; avatar_url: string | null };
-type ProfileEditorProps = { onProfileSaved?: (profile: SocialProfile & { id: string }) => void };
+export type SocialProfile = {
+  id: string;
+  username: string;
+  bio: string;
+  avatar_url: string | null;
+  first_name: string;
+  last_name: string;
+  country_code: string | null;
+  dwz: number | null;
+  fide_elo: number | null;
+};
+
+type ProfileField = "avatar_url" | "bio" | "username" | "first_name" | "last_name" | "country_code" | "dwz" | "fide_elo";
+type ProfileEditorProps = {
+  profile: SocialProfile;
+  editable: boolean;
+  onProfileSaved: (profile: SocialProfile) => void;
+};
+
+const fields: { key: ProfileField; label: string }[] = [
+  { key: "avatar_url", label: "Profilbild" },
+  { key: "bio", label: "Bio" },
+  { key: "username", label: "Benutzername" },
+  { key: "first_name", label: "Vorname" },
+  { key: "last_name", label: "Nachname" },
+  { key: "country_code", label: "Land" },
+  { key: "dwz", label: "DWZ" },
+  { key: "fide_elo", label: "FIDE-Elo" },
+];
 
 function backendErrorText(error: unknown) {
   if (!error || typeof error !== "object") return "";
@@ -14,51 +42,53 @@ function backendErrorText(error: unknown) {
   return `${code} ${message}`;
 }
 
-export function ProfileEditor({ onProfileSaved }: ProfileEditorProps) {
-  const supabaseRef = useRef<ReturnType<typeof createClient> | null>(null);
-  const getSupabase = useCallback(() => {
-    if (!supabaseRef.current) supabaseRef.current = createClient();
-    return supabaseRef.current;
-  }, []);
-  const [userId, setUserId] = useState<string | null>(null);
-  const [profile, setProfile] = useState<SocialProfile>({ username: "", bio: "", avatar_url: null });
-  const [file, setFile] = useState<File | null>(null);
+function initialFieldValue(profile: SocialProfile, field: ProfileField) {
+  if (field === "dwz" || field === "fide_elo") return profile[field]?.toString() ?? "";
+  if (field === "country_code") return profile.country_code ?? "";
+  if (field === "avatar_url") return "";
+  return profile[field];
+}
+
+function fieldSummary(profile: SocialProfile, field: ProfileField) {
+  switch (field) {
+    case "avatar_url":
+      return profile.avatar_url ? "Profilbild ausgewählt" : "Profilbild hinzufügen";
+    case "bio":
+      return profile.bio || "Nicht angegeben";
+    case "username":
+      return profile.username || "Nicht angegeben";
+    case "first_name":
+      return profile.first_name || "Nicht angegeben";
+    case "last_name":
+      return profile.last_name || "Nicht angegeben";
+    case "country_code":
+      return profile.country_code
+        ? `${getCountryFlag(profile.country_code)} ${getCountryName(profile.country_code)}`
+        : "Nicht angegeben";
+    case "dwz":
+      return profile.dwz?.toString() ?? "Nicht angegeben";
+    case "fide_elo":
+      return profile.fide_elo?.toString() ?? "Nicht angegeben";
+  }
+}
+
+export function ProfileEditor({ profile, editable, onProfileSaved }: ProfileEditorProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [activeField, setActiveField] = useState<ProfileField | null>(null);
+  const [draft, setDraft] = useState("");
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [countrySearch, setCountrySearch] = useState("");
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    let active = true;
-    async function load() {
-      try {
-        const supabase = getSupabase();
-        const { data: { user } } = await supabase.auth.getUser();
-        if (!active) return;
-        if (!user) {
-          setMessage("Melde dich an, um dein Profil zu bearbeiten.");
-          return;
-        }
-        setUserId(user.id);
-        const { data, error } = await supabase.rpc("get_my_social_profile");
-        if (error) throw error;
-        const ownProfile = Array.isArray(data) ? data[0] as SocialProfile | undefined : undefined;
-        if (!ownProfile) throw new Error("Eigenes Profil nicht gefunden");
-        if (active) {
-          const loadedProfile = { id: user.id, username: ownProfile.username, bio: ownProfile.bio ?? "", avatar_url: ownProfile.avatar_url ?? null };
-          setProfile(loadedProfile);
-          onProfileSaved?.(loadedProfile);
-        }
-      } catch {
-        if (active) setMessage("Dein Profil konnte nicht geladen werden. Prüfe, ob die aktuellen Supabase-Migrationen angewendet wurden.");
-      } finally {
-        if (active) setLoading(false);
-      }
-    }
-    void load();
-    return () => { active = false; };
-  }, [getSupabase, onProfileSaved]);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (activeField && !dialog.open) dialog.showModal();
+    if (!activeField && dialog.open) dialog.close();
+  }, [activeField]);
 
   useEffect(() => {
     return () => {
@@ -66,46 +96,108 @@ export function ProfileEditor({ onProfileSaved }: ProfileEditorProps) {
     };
   }, [previewUrl]);
 
+  function openField(field: ProfileField) {
+    setDraft(initialFieldValue(profile, field));
+    setSelectedFile(null);
+    setPreviewUrl(null);
+    setCountrySearch("");
+    setMessage("");
+    setActiveField(field);
+  }
+
+  function closeField() {
+    if (saving) return;
+    setActiveField(null);
+    setSelectedFile(null);
+    setPreviewUrl(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }
+
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!userId || saving) return;
+    if (!activeField || saving) return;
+
+    const updatedProfile = { ...profile };
+    if (activeField === "username") {
+      const username = draft.trim();
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+        setMessage("Der Benutzername muss 3 bis 20 Zeichen haben und darf nur Buchstaben, Zahlen und Unterstriche enthalten.");
+        return;
+      }
+      updatedProfile.username = username;
+    } else if (activeField === "bio") {
+      if (draft.trim().length > 500) {
+        setMessage("Die Bio darf höchstens 500 Zeichen haben.");
+        return;
+      }
+      updatedProfile.bio = draft.trim();
+    } else if (activeField === "first_name") {
+      if (draft.trim().length > 50) {
+        setMessage("Der Vorname darf höchstens 50 Zeichen haben.");
+        return;
+      }
+      updatedProfile.first_name = draft.trim();
+    } else if (activeField === "last_name") {
+      if (draft.trim().length > 50) {
+        setMessage("Der Nachname darf höchstens 50 Zeichen haben.");
+        return;
+      }
+      updatedProfile.last_name = draft.trim();
+    } else if (activeField === "country_code") {
+      updatedProfile.country_code = draft || null;
+    } else if (activeField === "dwz" || activeField === "fide_elo") {
+      const rating = draft.trim() ? Number(draft) : null;
+      if (rating !== null && (!Number.isInteger(rating) || rating < 0 || rating > 4000)) {
+        setMessage("Der Wert muss eine ganze Zahl zwischen 0 und 4000 sein.");
+        return;
+      }
+      updatedProfile[activeField] = rating;
+    }
+
     setSaving(true);
     setMessage("");
     try {
-      const supabase = getSupabase();
+      const supabase = createClient();
       let avatarUrl = profile.avatar_url;
-      if (file) {
-        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      if (activeField === "avatar_url" && selectedFile) {
+        if (!["image/jpeg", "image/png", "image/webp"].includes(selectedFile.type)) {
           setMessage("Bitte wähle ein JPG-, PNG- oder WebP-Bild aus.");
           return;
         }
-        if (file.size > 2 * 1024 * 1024) {
+        if (selectedFile.size > 2 * 1024 * 1024) {
           setMessage("Das Bild darf höchstens 2 MB groß sein.");
           return;
         }
-        const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
-        const path = `${userId}/${crypto.randomUUID()}.${extension}`;
-        const { error: uploadError } = await supabase.storage.from("profile-avatars").upload(path, file, {
+        const extension = selectedFile.type === "image/png" ? "png" : selectedFile.type === "image/webp" ? "webp" : "jpg";
+        const path = `${profile.id}/${crypto.randomUUID()}.${extension}`;
+        const { error: uploadError } = await supabase.storage.from("profile-avatars").upload(path, selectedFile, {
           cacheControl: "3600",
-          contentType: file.type,
+          contentType: selectedFile.type,
           upsert: false,
         });
         if (uploadError) throw uploadError;
         avatarUrl = supabase.storage.from("profile-avatars").getPublicUrl(path).data.publicUrl;
       }
+      updatedProfile.avatar_url = avatarUrl;
+
       const { error: saveError } = await supabase.rpc("update_my_social_profile", {
-        p_username: profile.username.trim(),
-        p_bio: profile.bio.trim(),
-        p_avatar_url: avatarUrl,
+        p_username: updatedProfile.username,
+        p_bio: updatedProfile.bio,
+        p_avatar_url: updatedProfile.avatar_url,
+        p_first_name: updatedProfile.first_name,
+        p_last_name: updatedProfile.last_name,
+        p_country_code: updatedProfile.country_code,
+        p_dwz: updatedProfile.dwz,
+        p_fide_elo: updatedProfile.fide_elo,
       });
       if (saveError) throw saveError;
-      const savedProfile = { ...profile, id: userId, username: profile.username.trim(), bio: profile.bio.trim(), avatar_url: avatarUrl };
-      setProfile(savedProfile);
-      onProfileSaved?.(savedProfile);
-      setFile(null);
+
+      onProfileSaved(updatedProfile);
+      setMessage("Profil gespeichert.");
+      setActiveField(null);
+      setSelectedFile(null);
       setPreviewUrl(null);
       if (fileInputRef.current) fileInputRef.current.value = "";
-      setMessage("Profil gespeichert.");
     } catch (saveError) {
       const errorMessage = backendErrorText(saveError);
       if (/bereits vergeben|Benutzername/i.test(errorMessage)) {
@@ -115,25 +207,28 @@ export function ProfileEditor({ onProfileSaved }: ProfileEditorProps) {
       } else if (/PGRST202|PGRST204|42501|row-level security|permission denied/i.test(errorMessage)) {
         setMessage("Die Profilfunktionen sind in der Datenbank noch nicht eingerichtet. Bitte wende die aktuellen Supabase-Migrationen an.");
       } else {
-        setMessage("Profil konnte nicht gespeichert werden. Prüfe die Bilddatei und versuche es erneut.");
+        setMessage("Profil konnte nicht gespeichert werden. Bitte prüfe deine Eingabe und versuche es erneut.");
       }
     } finally {
       setSaving(false);
     }
   }
 
-  if (loading) return <p role="status" className="text-sm text-slate-400">Profil wird geladen …</p>;
-  if (!userId) return <p className="text-sm text-slate-400">{message}</p>;
+  function renderFieldControl() {
+    if (!activeField) return null;
+    const inputClass = "w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-sm text-white outline-none transition focus:border-amber-300/60";
 
-  const preview = previewUrl ?? getProfileAvatarSrc(userId, profile.avatar_url);
-  return (
-    <form onSubmit={save} className="space-y-5">
-      <div className="flex flex-wrap items-center gap-4">
-        {preview
-          ? <img src={preview} alt="Vorschau des Profilbilds" className="h-20 w-20 rounded-full border border-slate-700 bg-slate-950 object-cover" />
-          : <span aria-hidden="true" className="flex h-20 w-20 items-center justify-center rounded-full bg-slate-800 text-3xl text-emerald-300">♟</span>}
-        <div className="min-w-[15rem] flex-1">
-          <label htmlFor="profile-avatar" className="inline-flex cursor-pointer rounded-lg border border-slate-700 px-4 py-2 text-sm hover:bg-slate-800">Profilbild auswählen</label>
+    if (activeField === "avatar_url") {
+      return (
+        <div className="flex flex-col items-center gap-4">
+          <ProfileAvatarImage
+            userId={profile.id}
+            avatarUrl={profile.avatar_url}
+            previewSrc={previewUrl}
+            alt="Vorschau des Profilbilds"
+            className="h-24 w-24 rounded-full border border-white/10 bg-black/40 object-cover"
+          />
+          <label htmlFor="profile-avatar" className="cursor-pointer rounded-lg border border-white/10 px-4 py-2 text-sm font-semibold text-neutral-100 transition hover:border-amber-300/40 hover:bg-white/[0.04]">Bild auswählen</label>
           <input
             ref={fileInputRef}
             id="profile-avatar"
@@ -141,45 +236,165 @@ export function ProfileEditor({ onProfileSaved }: ProfileEditorProps) {
             accept="image/jpeg,image/png,image/webp"
             className="sr-only"
             onChange={(event) => {
-              const selected = event.target.files?.[0] ?? null;
-              if (previewUrl) URL.revokeObjectURL(previewUrl);
-              if (selected && selected.size > 2 * 1024 * 1024) {
+              const file = event.target.files?.[0] ?? null;
+              if (file && file.size > 2 * 1024 * 1024) {
                 setMessage("Das Bild darf höchstens 2 MB groß sein.");
-                setFile(null);
+                setSelectedFile(null);
                 setPreviewUrl(null);
                 event.target.value = "";
                 return;
               }
               setMessage("");
-              setFile(selected);
-              setPreviewUrl(selected ? URL.createObjectURL(selected) : null);
+              setSelectedFile(file);
+              setPreviewUrl(file ? URL.createObjectURL(file) : null);
             }}
           />
-          <p className="mt-2 text-xs text-slate-500">JPG, PNG oder WebP · maximal 2 MB</p>
+          <p className="text-xs text-neutral-500">JPG, PNG oder WebP · maximal 2 MB</p>
         </div>
-        <div className="min-w-[15rem] flex-1">
-          <label htmlFor="profile-username" className="mb-2 block text-sm font-medium">Benutzername</label>
+      );
+    }
+
+    if (activeField === "country_code") {
+      const matches = PROFILE_COUNTRIES.filter((country) => country.name.toLocaleLowerCase("de").includes(countrySearch.trim().toLocaleLowerCase("de")));
+      return (
+        <div>
+          <label htmlFor="profile-country-search" className="sr-only">Land suchen</label>
           <input
-            id="profile-username"
-            value={profile.username}
-            onChange={(event) => setProfile((current) => ({ ...current, username: event.target.value }))}
-            minLength={3}
-            maxLength={20}
-            pattern="[a-zA-Z0-9_]{3,20}"
-            required
-            autoComplete="nickname"
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm outline-none focus:border-emerald-400"
+            id="profile-country-search"
+            type="search"
+            value={countrySearch}
+            onChange={(event) => setCountrySearch(event.target.value)}
+            placeholder="Land suchen"
+            autoComplete="off"
+            className={inputClass}
           />
-          <p className="mt-1 text-xs text-slate-500">3–20 Zeichen, Buchstaben, Zahlen und Unterstriche. Der Name ist öffentlich sichtbar.</p>
+          <div className="mt-3 max-h-64 overflow-y-auto rounded-lg border border-white/10">
+            <button type="button" onClick={() => setDraft("")} className="w-full px-4 py-3 text-left text-sm text-neutral-400 transition hover:bg-white/[0.05]">Kein Land</button>
+            {matches.map((country) => (
+              <button
+                key={country.code}
+                type="button"
+                onClick={() => setDraft(country.code)}
+                aria-pressed={draft === country.code}
+                className={`flex w-full items-center gap-3 border-t border-white/[0.06] px-4 py-3 text-left text-sm transition hover:bg-white/[0.05] ${draft === country.code ? "bg-amber-300/10 text-amber-100" : "text-neutral-200"}`}
+              >
+                <span aria-hidden="true" className="text-lg">{getCountryFlag(country.code)}</span>
+                <span>{country.name}</span>
+              </button>
+            ))}
+            {matches.length === 0 && <p className="border-t border-white/[0.06] px-4 py-3 text-sm text-neutral-500">Kein Land gefunden.</p>}
+          </div>
+          {draft && <p className="mt-3 text-sm text-neutral-400">Ausgewählt: {getCountryFlag(draft)} {getCountryName(draft)}</p>}
         </div>
-      </div>
+      );
+    }
+
+    if (activeField === "bio") {
+      return (
+        <div>
+          <textarea
+            id="profile-bio"
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            maxLength={500}
+            rows={5}
+            autoFocus
+            placeholder="Erzähl kurz etwas über dich und dein Schach."
+            className={`${inputClass} resize-y`}
+          />
+          <p className="mt-1 text-right text-xs text-neutral-500">{draft.length}/500</p>
+        </div>
+      );
+    }
+
+    const label = fields.find((field) => field.key === activeField)?.label ?? "";
+    const isRating = activeField === "dwz" || activeField === "fide_elo";
+    const id = `profile-${activeField}`;
+    return (
       <div>
-        <label htmlFor="profile-bio" className="mb-2 block text-sm font-medium">Biografie</label>
-        <textarea id="profile-bio" value={profile.bio} onChange={(event) => setProfile((current) => ({ ...current, bio: event.target.value }))} maxLength={500} rows={4} placeholder="Erzähl anderen kurz etwas über dich und dein Schach." className="w-full resize-y rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm outline-none focus:border-emerald-400" />
-        <p className="mt-1 text-right text-xs text-slate-500">{profile.bio.length}/500</p>
+        <label htmlFor={id} className="mb-2 block text-sm font-medium text-neutral-300">{label}</label>
+        <input
+          id={id}
+          type={isRating ? "number" : "text"}
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+          min={isRating ? 0 : undefined}
+          max={isRating ? 4000 : undefined}
+          maxLength={isRating ? undefined : activeField === "username" ? 20 : 50}
+          minLength={activeField === "username" ? 3 : undefined}
+          pattern={activeField === "username" ? "[a-zA-Z0-9_]{3,20}" : undefined}
+          required={activeField === "username"}
+          autoComplete={activeField === "username" ? "nickname" : activeField === "first_name" ? "given-name" : activeField === "last_name" ? "family-name" : "off"}
+          autoFocus
+          placeholder={isRating ? "z. B. 1500" : ""}
+          className={inputClass}
+        />
+        {activeField === "username" && <p className="mt-2 text-xs text-neutral-500">3–20 Zeichen, Buchstaben, Zahlen und Unterstriche.</p>}
+        {isRating && <p className="mt-2 text-xs text-neutral-500">Optional · ganze Zahl von 0 bis 4000</p>}
       </div>
-      {message && <p role="status" className="text-sm text-slate-300">{message}</p>}
-      <button type="submit" disabled={saving} className="rounded-lg bg-emerald-400 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-emerald-300 disabled:opacity-50">{saving ? "Wird gespeichert …" : "Profil speichern"}</button>
-    </form>
+    );
+  }
+
+  return (
+    <>
+      <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]" aria-label="Profilangaben">
+        {fields.map(({ key, label }, index) => {
+          const row = (
+            <>
+              {key === "avatar_url" && (
+                <ProfileAvatarImage
+                  userId={profile.id}
+                  avatarUrl={profile.avatar_url}
+                  alt={`Profilbild von ${profile.username}`}
+                  className="h-11 w-11 shrink-0 rounded-full border border-white/10 object-cover"
+                />
+              )}
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-medium text-neutral-100">{label}</span>
+                <span className="mt-1 block line-clamp-2 break-words text-sm text-neutral-400">
+                  {fieldSummary(profile, key)}
+                </span>
+              </span>
+              {editable && <span aria-hidden="true" className="text-xl text-neutral-500 transition group-hover:translate-x-1 group-hover:text-amber-200">›</span>}
+            </>
+          );
+
+          return (
+            <li key={key} className="dashboard-enter" style={{ animationDelay: `${index * 35}ms` }}>
+              {editable
+                ? <button type="button" onClick={() => openField(key)} className="group flex w-full items-center gap-4 px-3 py-4 text-left transition-colors hover:bg-white/[0.035] focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300/70">{row}</button>
+                : <div className="flex items-center gap-4 px-3 py-4">{row}</div>}
+            </li>
+          );
+        })}
+      </ul>
+      {message && !activeField && <p role="status" className="mt-3 text-sm text-neutral-300">{message}</p>}
+
+      {editable && (
+        <dialog
+          ref={dialogRef}
+          onCancel={(event) => { event.preventDefault(); closeField(); }}
+          onClose={() => setActiveField(null)}
+          onClick={(event) => { if (event.target === event.currentTarget) closeField(); }}
+          className="dashboard-enter m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-white/10 bg-[#101317] p-0 text-white shadow-2xl shadow-black/50 backdrop:bg-black/75"
+          aria-labelledby="profile-field-heading"
+        >
+          {activeField && (
+            <form onSubmit={save} className="p-5 sm:p-6">
+              <div className="mb-5 flex items-center justify-between gap-4">
+                <h2 id="profile-field-heading" className="text-xl font-semibold">{fields.find((field) => field.key === activeField)?.label}</h2>
+                <button type="button" onClick={closeField} disabled={saving} aria-label="Menü schließen" className="rounded-lg px-2 py-1 text-xl leading-none text-neutral-400 transition hover:bg-white/10 hover:text-white disabled:opacity-50">×</button>
+              </div>
+              {renderFieldControl()}
+              {message && <p role="alert" className="mt-4 text-sm text-amber-100">{message}</p>}
+              <div className="mt-6 flex justify-end gap-3">
+                <button type="button" onClick={closeField} disabled={saving} className="rounded-lg border border-white/10 px-4 py-2.5 text-sm font-medium text-neutral-300 transition hover:bg-white/[0.04] disabled:opacity-50">Abbrechen</button>
+                <button type="submit" disabled={saving} className="rounded-lg bg-amber-300 px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-amber-200 disabled:opacity-50">{saving ? "Wird gespeichert …" : "Speichern"}</button>
+              </div>
+            </form>
+          )}
+        </dialog>
+      )}
+    </>
   );
 }

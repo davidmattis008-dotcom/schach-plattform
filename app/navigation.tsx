@@ -8,6 +8,7 @@ import { HomeHeaderActionButton, HomeHeaderPanelView, type HomeHeaderPanel } fro
 import { InstallAppLink } from "@/components/install-app-link";
 import { createClient } from "@/lib/supabase/client";
 import { getProfileAvatarSrc } from "@/lib/profile-avatar";
+import { ProfileAvatarPlaceholder } from "@/components/profile-avatar-placeholder";
 
 type SupplementalIconKind = "friends" | "profile" | "settings" | "imprint";
 type MenuItem = { label: string; href: string; icon?: SupplementalIconKind };
@@ -122,13 +123,7 @@ function ProfileNavIcon() {
     );
   }
 
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-      <circle cx="12" cy="12" r="11" fill="#555c60" />
-      <circle cx="12" cy="8.5" r="3.5" fill="#aeb4b6" />
-      <path d="M5 20c.5-4 2.8-6 7-6s6.5 2 7 6H5Z" fill="#aeb4b6" />
-    </svg>
-  );
+  return <ProfileAvatarPlaceholder className="h-5 w-5" />;
 }
 
 function SupplementalNavIcon({ kind }: { kind: SupplementalIconKind }) {
@@ -238,7 +233,7 @@ export default function AppNavigation() {
           setOpen(false);
         }}
         aria-current={active ? "page" : undefined}
-        className={`group flex items-center justify-between rounded-lg px-4 py-2.5 text-sm transition-all duration-200 hover:translate-x-1 ${nested ? "ml-3 border-l border-white/10 pl-4" : ""} ${active ? "font-bold text-[#e7c95c]" : "font-medium text-neutral-300 hover:bg-white/[0.04] hover:text-white"}`}
+        className={`group flex items-center justify-between rounded-lg px-4 py-2.5 text-sm transition-all duration-200 hover:translate-x-1 ${nested ? "ml-3 border-l border-white/10 pl-4" : ""} ${active ? "font-bold text-[#fffef9]" : "font-medium text-neutral-300 hover:bg-white/[0.04] hover:text-white"}`}
       >
         <span className="flex min-w-0 items-center gap-3">
           {item.icon && (

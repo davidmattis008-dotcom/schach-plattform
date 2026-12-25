@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { formatLastSeen } from "@/lib/format-last-seen";
 import { getProfileAvatarSrc } from "@/lib/profile-avatar";
+import { ProfileAvatarPlaceholder } from "@/components/profile-avatar-placeholder";
 import { createClient } from "@/lib/supabase/client";
 import {
   ACCOUNT_PROGRESS_LOCAL_CHANGE_EVENT,
@@ -32,10 +33,6 @@ function isDashboardFriend(value: unknown): value is DashboardFriend {
   const friend = value as Partial<DashboardFriend>;
   return typeof friend.id === "string"
     && typeof friend.username === "string";
-}
-
-function initials(value: string) {
-  return Array.from(value.trim())[0]?.toLocaleUpperCase("de-DE") ?? "?";
 }
 
 function AvatarImage({ src, alt, className }: { src: string; alt: string; className: string }) {
@@ -225,7 +222,7 @@ export function HomeProfileFriends({
                   <Link href={`/profile/${encodeURIComponent(friend.username)}`} className="group flex items-center gap-3 py-3">
                     {image
                       ? <AvatarImage src={image} alt="" className="h-10 w-10 shrink-0 rounded-full border border-white/10 bg-neutral-900 object-cover" />
-                      : <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-sm font-bold text-neutral-200">{initials(friend.username)}</span>}
+                      : <ProfileAvatarPlaceholder className="h-10 w-10 shrink-0 rounded-full border border-white/10" />}
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-semibold text-neutral-100 group-hover:text-white">{friend.username}</span>
                       <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-neutral-500">
