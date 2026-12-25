@@ -107,7 +107,14 @@ function CourseArtwork({ kind }: { kind: LearningCard["icon"] }) {
   if (kind === "basics") {
     const boardPoint = (row: number, column: number): [number, number] => {
       const depth = row / 8;
-      return [70 - 22 * depth + (78 + 46 * depth) * column / 8, 83 + 19 * depth];
+      return [64 - 26 * depth + (92 + 52 * depth) * column / 8, 80 + 51 * depth];
+    };
+    const squareCenter = (row: number, column: number): [number, number] => {
+      const [topLeftX, topY] = boardPoint(row, column);
+      const [topRightX] = boardPoint(row, column + 1);
+      const [bottomLeftX, bottomY] = boardPoint(row + 1, column);
+      const [bottomRightX] = boardPoint(row + 1, column + 1);
+      return [(topLeftX + topRightX + bottomLeftX + bottomRightX) / 4, (topY + bottomY) / 2];
     };
     const boardSquares = Array.from({ length: 64 }, (_, index) => {
       const row = Math.floor(index / 8);
@@ -125,6 +132,11 @@ function CourseArtwork({ kind }: { kind: LearningCard["icon"] }) {
         />
       );
     });
+    const forkPieces = [
+      { type: "knight", row: 4, column: 3, side: "white" },
+      { type: "king", row: 2, column: 2, side: "black" },
+      { type: "queen", row: 2, column: 4, side: "black" },
+    ] as const;
     const boardGrid = [
       ...Array.from({ length: 7 }, (_, index) => {
         const [, topY] = boardPoint(0, index + 1);
@@ -141,7 +153,7 @@ function CourseArtwork({ kind }: { kind: LearningCard["icon"] }) {
     ].join("");
 
     return (
-      <svg aria-hidden="true" viewBox="0 0 220 160" fill="none" className="h-28 w-36 drop-shadow-[0_5px_6px_rgba(9,34,66,0.3)] sm:h-40 sm:w-44">
+      <svg aria-hidden="true" viewBox="0 0 220 160" fill="none" className="h-32 w-40 drop-shadow-[0_5px_6px_rgba(9,34,66,0.3)] sm:h-40 sm:w-44">
         <ellipse cx="110" cy="145" rx="91" ry="8" fill="#08294c" fillOpacity=".3" />
 
         <path d="M29 82c1-18 13-29 31-29 17 0 29 11 31 30l-2 17H32l-3-18Z" fill="#e98c64" stroke="#a94f43" strokeWidth="1.5" />
@@ -164,25 +176,45 @@ function CourseArtwork({ kind }: { kind: LearningCard["icon"] }) {
         <path d="M31 114h158l-4 26H36l-5-26Z" fill="#64442f" stroke="#47301f" strokeWidth="1.5" />
         <path d="M43 114v23m134-23v23M49 119h122" stroke="#a9784f" strokeOpacity=".7" strokeWidth="2" />
 
-        <path d="m66 79 85 0 30 26H37l29-26Z" fill="#795138" stroke="#47301f" strokeWidth="1.5" strokeLinejoin="round" />
-        <path d="m70 83 78 0 24 19H48l22-19Z" fill="#fffdf6" />
+        <path d="m60 76 100 0 30 59H30l30-59Z" fill="#795138" stroke="#47301f" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="m64 80 92 0 26 51H38l26-51Z" fill="#fffdf6" />
         {boardSquares}
         <path d={boardGrid} stroke="#795138" strokeOpacity=".72" strokeWidth=".55" />
-        <path d="m70 83 78 0 24 19M48 102h124" stroke="#fffdf6" strokeOpacity=".8" strokeWidth="1" />
-
-        <ellipse cx="84" cy="75" rx="5" ry="5.5" fill="#f8f2e8" stroke="#63452f" strokeWidth="1.2" />
-        <path d="M81 80c-1 3-4 5-5 8l-2 5h20l-2-5c-1-3-4-5-5-8h-6Z" fill="#f5efe4" stroke="#63452f" strokeWidth="1.3" strokeLinejoin="round" />
-        <path d="M72 93h22l3 3H69l3-3Zm2 4h18l2 2H72l2-2Z" fill="#e8dcc8" stroke="#63452f" strokeWidth="1" strokeLinejoin="round" />
-        <path d="M81 73c1-2 3-3 5-2" stroke="#fff" strokeOpacity=".85" strokeWidth="1.2" strokeLinecap="round" />
-
-        <path d="M112 60v5h-5v3h5v5h-3c-2 0-4 2-4 4v3h23v-3c0-2-2-4-4-4h-3v-5h5v-3h-5v-5h-3v5h-3v-5h-3Z" fill="#283b4d" stroke="#f4ead7" strokeWidth="1.2" strokeLinejoin="round" />
-        <path d="M108 80h15l-2 5 4 10 4 3-2 3h-23l-2-3 4-3 4-10-2-5Z" fill="#30475a" stroke="#f4ead7" strokeWidth="1.3" strokeLinejoin="round" />
-        <path d="M101 101h29l3 3h-35l3-3Zm4 4h21l2 2h-25l2-2Z" fill="#22364a" stroke="#f4ead7" strokeWidth="1" strokeLinejoin="round" />
-        <path d="M110 84h11m-13 13h15" stroke="#b8d0de" strokeOpacity=".8" strokeWidth="1" strokeLinecap="round" />
-
-        <path d="M143 78h11v4h-11v-4Zm2-4 2-3h3l2 3m-10 9v10l-3 5h15l-3-5V83" fill="#f8f2e8" stroke="#63452f" strokeWidth="1.2" strokeLinejoin="round" />
-        <path d="M138 97h21l3 3h-27l3-3Zm2 4h17l2 2h-21l2-2Z" fill="#e8dcc8" stroke="#63452f" strokeWidth="1" strokeLinejoin="round" />
-        <path d="M146 82v10m3-10v10" stroke="#c4aa89" strokeWidth=".8" />
+        <path d="m64 80 92 0 26 51M38 131h144" stroke="#fffdf6" strokeOpacity=".8" strokeWidth="1" />
+        {forkPieces.map((piece) => {
+          const [x, y] = squareCenter(piece.row, piece.column);
+          const fill = piece.side === "white" ? "#fff8e9" : "#263d52";
+          const outline = piece.side === "white" ? "#76543c" : "#e4eef5";
+          return (
+            <g key={piece.type} transform={`translate(${x} ${y})`}>
+              <g transform="scale(.82)" stroke={outline} strokeWidth=".65" strokeLinejoin="round">
+                {piece.type === "knight" ? (
+                  <>
+                    <path d="M-3.1 2.35h6.2l-.45-.85-1.45-.55.1-.9-1.05-.9.65-1.15-1.35-1.05-1.85.95-.65 1.2-1.1.45.55 1.15Z" fill={fill} />
+                    <circle cx="1.05" cy="-1.25" r=".32" fill={outline} stroke="none" />
+                    <path d="M-1.8 1.05h3.9" stroke={outline} strokeWidth=".45" />
+                  </>
+                ) : piece.type === "king" ? (
+                  <>
+                    <path d="M-.35-2.8v.7h-.8v.55h.8v.65h-1.25c-.65 0-1.05.45-1.05 1v.45h5.3v-.45c0-.55-.4-1-1.05-1H.35v-.65h.8v-.55h-.8v-.7H-.35Z" fill={fill} />
+                    <path d="M-1.8.6h3.6l-.35.65.55.8.6.9-.45.65h-4.35l-.45-.65.6-.9.55-.8-.3-.65Z" fill={fill} />
+                    <path d="M-2.5 3.5h5l.45.65h-5.9l.45-.65Zm.6.8h3.8l.35.55h-4.5l.35-.55Z" fill={fill} />
+                    <path d="M-1.1 1.05h2.2M-1.65 3.05h3.3" stroke={outline} strokeWidth=".4" />
+                  </>
+                ) : (
+                  <>
+                    <path d="m-2.5-1.85.6-1.05.7.75 1.2-.8 1.1.8.7-.75.7 1.05-.45.75v.7l1.25 1.55-.4.55h-6.2l-.4-.55 1.25-1.55v-.7l-.45-.75Z" fill={fill} />
+                    <circle cx="-1.9" cy="-2.7" r=".38" fill={fill} />
+                    <circle cx="0" cy="-3.05" r=".38" fill={fill} />
+                    <circle cx="1.9" cy="-2.7" r=".38" fill={fill} />
+                    <path d="M-2.4 2.45h4.8l.45.65h-5.7l.45-.65Zm.5.8h3.8l.35.55h-4.5l.35-.55Z" fill={fill} />
+                    <path d="M-1.4.65h2.8" stroke={outline} strokeWidth=".4" />
+                  </>
+                )}
+              </g>
+            </g>
+          );
+        })}
       </svg>
     );
   }
@@ -234,7 +266,7 @@ function LearningCardView({
           : endgame
             ? "flex h-28 w-36 shrink-0 items-center justify-center sm:h-40 sm:w-44"
             : basics
-              ? "flex h-28 w-36 shrink-0 items-center justify-center sm:h-40 sm:w-44"
+              ? "flex h-32 w-40 shrink-0 items-center justify-center sm:h-40 sm:w-44"
               : "dashboard-card-art flex h-32 w-32 shrink-0 items-center justify-center rounded-xl border border-[#d4af37]/15 bg-[#d4af37]/[0.025]"}
         style={opening || endgame || basics ? undefined : { color: card.accent }}
       >
