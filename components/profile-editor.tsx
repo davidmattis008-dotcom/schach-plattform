@@ -193,7 +193,7 @@ export function ProfileEditor({ profile, editable, onProfileSaved }: ProfileEdit
       if (saveError) throw saveError;
 
       onProfileSaved(updatedProfile);
-      setMessage("Profil gespeichert.");
+      setMessage("");
       setActiveField(null);
       setSelectedFile(null);
       setPreviewUrl(null);
@@ -299,7 +299,7 @@ export function ProfileEditor({ profile, editable, onProfileSaved }: ProfileEdit
             maxLength={500}
             rows={5}
             autoFocus
-            placeholder="Erzähl kurz etwas über dich und dein Schach."
+            placeholder="Erzähl kurz etwas über dich."
             className={`${inputClass} resize-y`}
           />
           <p className="mt-1 text-right text-xs text-neutral-500">{draft.length}/500</p>
@@ -315,14 +315,13 @@ export function ProfileEditor({ profile, editable, onProfileSaved }: ProfileEdit
         <label htmlFor={id} className="mb-2 block text-sm font-medium text-neutral-300">{label}</label>
         <input
           id={id}
-          type={isRating ? "number" : "text"}
+          type="text"
+          inputMode={isRating ? "numeric" : undefined}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          min={isRating ? 0 : undefined}
-          max={isRating ? 4000 : undefined}
-          maxLength={isRating ? undefined : activeField === "username" ? 20 : 50}
+          maxLength={isRating ? 4 : activeField === "username" ? 20 : 50}
           minLength={activeField === "username" ? 3 : undefined}
-          pattern={activeField === "username" ? "[a-zA-Z0-9_]{3,20}" : undefined}
+          pattern={isRating ? "[0-9]*" : activeField === "username" ? "[a-zA-Z0-9_]{3,20}" : undefined}
           required={activeField === "username"}
           autoComplete={activeField === "username" ? "nickname" : activeField === "first_name" ? "given-name" : activeField === "last_name" ? "family-name" : "off"}
           autoFocus
@@ -330,7 +329,6 @@ export function ProfileEditor({ profile, editable, onProfileSaved }: ProfileEdit
           className={inputClass}
         />
         {activeField === "username" && <p className="mt-2 text-xs text-neutral-500">3–20 Zeichen, Buchstaben, Zahlen und Unterstriche.</p>}
-        {isRating && <p className="mt-2 text-xs text-neutral-500">Optional · ganze Zahl von 0 bis 4000</p>}
       </div>
     );
   }

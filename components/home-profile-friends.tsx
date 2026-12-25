@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { formatLastSeen } from "@/lib/format-last-seen";
 import { getProfileAvatarSrc } from "@/lib/profile-avatar";
 import { ProfileAvatarPlaceholder } from "@/components/profile-avatar-placeholder";
+import { getCountryFlag, getCountryName } from "@/lib/profile-countries";
 import { createClient } from "@/lib/supabase/client";
 import {
   ACCOUNT_PROGRESS_LOCAL_CHANGE_EVENT,
@@ -21,6 +22,9 @@ type DashboardFriend = {
   username: string;
   avatar_url?: string | null;
   last_seen_at?: string | null;
+  country_code?: string | null;
+  dwz?: number | null;
+  fide_elo?: number | null;
 };
 
 type LoadState = {
@@ -32,7 +36,10 @@ function isDashboardFriend(value: unknown): value is DashboardFriend {
   if (!value || typeof value !== "object") return false;
   const friend = value as Partial<DashboardFriend>;
   return typeof friend.id === "string"
-    && typeof friend.username === "string";
+    && typeof friend.username === "string"
+    && (friend.country_code === undefined || friend.country_code === null || typeof friend.country_code === "string")
+    && (friend.dwz === undefined || friend.dwz === null || (typeof friend.dwz === "number" && Number.isInteger(friend.dwz)))
+    && (friend.fide_elo === undefined || friend.fide_elo === null || (typeof friend.fide_elo === "number" && Number.isInteger(friend.fide_elo)));
 }
 
 function AvatarImage({ src, alt, className }: { src: string; alt: string; className: string }) {
@@ -195,10 +202,10 @@ export function HomeProfileFriends({
 
       {children}
 
-      <section aria-labelledby="friends-heading" className="rounded-2xl border border-white/[0.08] bg-gradient-to-br from-neutral-900/85 to-neutral-950 p-4 sm:p-5">
+      <section aria-labelledby="friends-heading" className="rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <h2 id="friends-heading" className="text-lg font-bold tracking-tight text-white">Freunde</h2>
-          <Link href="/freunde" className="shrink-0 rounded-lg px-2 py-1 text-xs font-semibold text-neutral-300 transition hover:bg-white/[0.06] hover:text-white">
+          <Link href="/freunde" className="shrink-0 rounded-xl px-3 py-2 text-xs font-semibold text-neutral-300 transition hover:bg-white/[0.05] hover:text-[#e7c95c]">
             Alle ansehen <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -207,7 +214,7 @@ export function HomeProfileFriends({
         ) : friendsState.error ? (
           <p role="status" className="mt-4 text-sm text-amber-100/80">{friendsState.error}</p>
         ) : friends.length === 0 ? (
-          <div className="mt-4 rounded-xl border border-dashed border-white/10 bg-black/20 p-4">
+          <div className="mt-4 rounded-xl border border-dashed border-[#d4af37]/20 bg-white/[0.02] p-4">
             <p className="text-sm text-neutral-300">Noch keine Freunde in deiner Liste.</p>
             <Link href="/freunde" className="mt-2 inline-flex text-xs font-semibold text-[#e7c95c] underline underline-offset-4">Freunde finden</Link>
           </div>
@@ -217,20 +224,36 @@ export function HomeProfileFriends({
               const image = getProfileAvatarSrc(friend.id, friend.avatar_url ?? null);
               const lastSeen = formatLastSeen(friend.last_seen_at);
               const isOnline = lastSeen === "Gerade online";
+              const profileDetails = [
+                friend.country_code
+                  ? { key: "country", value: `${getCountryFlag(friend.country_code)} ${getCountryName(friend.country_code)}` }
+                  : null,
+                typeof friend.dwz === "number" ? { key: "dwz", value: `DWZ ${friend.dwz}` } : null,
+                typeof friend.fide_elo === "number" ? { key: "fide-elo", value: `FIDE-Elo ${friend.fide_elo}` } : null,
+              ].filter((detail): detail is { key: string; value: string } => detail !== null);
               return (
                 <li key={friend.id}>
-                  <Link href={`/profile/${encodeURIComponent(friend.username)}`} className="group flex items-center gap-3 py-3">
+                  <Link href={`/profile/${encodeURIComponent(friend.username)}`} className="group -mx-2 flex items-center gap-3 rounded-xl border border-transparent px-2 py-3 transition-colors hover:border-[#d4af37]/15 hover:bg-white/[0.035]">
                     {image
-                      ? <AvatarImage src={image} alt="" className="h-10 w-10 shrink-0 rounded-full border border-white/10 bg-neutral-900 object-cover" />
-                      : <ProfileAvatarPlaceholder className="h-10 w-10 shrink-0 rounded-full border border-white/10" />}
+                      ? <AvatarImage src={image} alt="" className="h-11 w-11 shrink-0 rounded-full border border-[#d4af37]/15 bg-neutral-900 object-cover" />
+                      : <ProfileAvatarPlaceholder className="h-11 w-11 shrink-0 rounded-full border border-[#d4af37]/15" />}
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold text-neutral-100 group-hover:text-white">{friend.username}</span>
-                      <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-neutral-500">
+                      <span className="block truncate text-sm font-semibold text-neutral-100 transition-colors group-hover:text-white">{friend.username}</span>
+                      <span className="mt-1 flex items-center gap-1.5 text-[11px] text-neutral-500">
                         <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${isOnline ? "bg-emerald-400" : "bg-neutral-600"}`} />
-                        {lastSeen}
+                        <span>{lastSeen}</span>
                       </span>
+                      {profileDetails.length > 0 && (
+                        <span className="mt-2 flex flex-wrap gap-1.5">
+                          {profileDetails.map((detail) => (
+                            <span key={detail.key} className="rounded-full border border-[#d4af37]/15 bg-[#d4af37]/[0.05] px-2 py-0.5 text-[10px] font-medium text-neutral-300">
+                              {detail.value}
+                            </span>
+                          ))}
+                        </span>
+                      )}
                     </span>
-                    <span aria-hidden="true" className="text-lg text-neutral-600 transition-transform group-hover:translate-x-1 group-hover:text-neutral-200">›</span>
+                    <span aria-hidden="true" className="text-lg text-neutral-600 transition-transform group-hover:translate-x-1 group-hover:text-[#e7c95c]">›</span>
                   </Link>
                 </li>
               );
