@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description: "Analysiere deine Partien, trainiere gezielt und organisiere Schachtraining für deinen Verein.",
   icons: {
     icon: "/favicon.ico?v=10",
-    apple: [{ url: "/chess-logo-180.png?v=10", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/chess-logo-180.png?v=11", sizes: "180x180", type: "image/png" }],
   },
 };
 
