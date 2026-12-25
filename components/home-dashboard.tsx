@@ -29,7 +29,7 @@ const progressStorageKeys: Record<ProgressKey, string> = {
 };
 
 const learningCards: LearningCard[] = [
-  { title: "Eröffnung", href: "/repertoire", icon: "opening", accent: "#d4af37", progressKey: "opening" },
+  { title: "ERÖFFNUNGEN", href: "/repertoire", icon: "opening", accent: "#d4af37", progressKey: "opening" },
   { title: "Endspiele", href: "/lernen/endspiele", icon: "endgame", accent: "#cfcfcf", progressKey: "endgame" },
   { title: "Basics", href: "/lernen/regeln", icon: "basics", accent: "#e5e5e5", progressKey: "basics" },
   { title: "Mattsetzen", href: "/lernen/mattsetzen", icon: "mate", accent: "#d4af37", progressKey: "mate" },
@@ -38,11 +38,32 @@ const learningCards: LearningCard[] = [
 function CourseArtwork({ kind }: { kind: LearningCard["icon"] }) {
   if (kind === "opening") {
     return (
-      <svg aria-hidden="true" viewBox="0 0 64 64" fill="none" className="h-28 w-28">
-        <g transform="rotate(-8 32 32)">
-          <rect x="7" y="7" width="50" height="50" rx="4" stroke="currentColor" strokeWidth="2.5" />
-          <path d="M19.5 7v50M32 7v50M44.5 7v50M7 19.5h50M7 32h50M7 44.5h50" stroke="currentColor" strokeOpacity=".7" strokeWidth="1.5" />
-          <path d="M8 8h11v11H8zM33 8h11v11H33zM20 20h12v12H20zM45 20h11v12H45zM8 33h11v11H8zM33 33h11v11H33zM20 45h12v11H20zM45 45h11v11H45z" fill="currentColor" fillOpacity=".45" />
+      <svg aria-hidden="true" viewBox="0 0 220 180" fill="none" className="h-32 w-36 drop-shadow-[0_8px_7px_rgba(0,0,0,0.28)] sm:h-40 sm:w-44">
+        <g transform="rotate(4 110 90)">
+          <ellipse cx="110" cy="151" rx="83" ry="12" fill="#151311" fillOpacity=".18" />
+          <path d="M21 45c29-4 61 3 89 20 28-17 60-24 89-20v101c-30-2-61 3-89 18-28-15-59-20-89-18V45Z" fill="#65462f" stroke="#493322" strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M28 42c28-3 55 4 79 20v87c-24-15-51-21-79-18V42Z" fill="#fffefa" stroke="#d6d0c4" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M192 42c-28-3-55 4-79 20v87c24-15 51-21 79-18V42Z" fill="#f8f7f2" stroke="#d6d0c4" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M32 47c25-2 49 4 72 18m12 0c23-14 47-20 72-18M32 134c25-2 49 4 72 18m12 0c23-14 47-20 72-18" stroke="#c9c5bc" strokeOpacity=".65" strokeWidth="1" />
+          <path d="M107 63c1 23 1 53 0 86m6-86c-1 23-1 53 0 86" stroke="#b8a28c" strokeOpacity=".6" strokeWidth="1.5" />
+          <g fill="#a8aaa8" fontFamily="Georgia, serif" fontSize="6" fillOpacity=".55">
+            <text x="42" y="66">1. e4 e5</text>
+            <text x="42" y="129">2. d4 d5</text>
+            <text x="131" y="129">3. Sf3 Sc6</text>
+          </g>
+          <g stroke="#b9b8b3" strokeLinecap="round" strokeOpacity=".72" strokeWidth="1.3">
+            <path d="M42 70c9-3 14 3 23 0s15 3 25 0" />
+            <path d="M42 81c11-3 16 3 25 0s13 2 21-1" />
+            <path d="M42 92c8-2 13 2 21 0s16 2 25-1" />
+            <path d="M42 103c11-3 15 2 24 0s14 2 22-1" />
+            <path d="M42 114c8-2 13 2 21 0s16 2 25-1" />
+            <path d="M129 70c8-3 13 3 22 0s15 3 25 0" />
+            <path d="M129 81c10-3 15 3 24 0s13 2 22-1" />
+            <path d="M129 92c8-2 13 2 21 0s16 2 25-1" />
+            <path d="M129 103c10-3 15 2 24 0s14 2 22-1" />
+            <path d="M129 114c8-2 13 2 21 0s16 2 25-1" />
+          </g>
+          <path d="M25 146c29-2 59 3 85 17 26-14 56-19 85-17" stroke="#493322" strokeWidth="2" strokeLinecap="round" />
         </g>
       </svg>
     );
@@ -106,30 +127,48 @@ function LearningCardView({
   active: boolean;
 }) {
   const planned = !card.href;
+  const opening = card.icon === "opening";
   const contents = (
-    <div className="flex h-full items-center justify-between gap-2">
+    <div className="relative z-10 flex h-full w-full items-center justify-between gap-2">
       <div className="min-w-0">
-        <h3 className="text-xl font-bold tracking-tight text-white sm:text-2xl">{card.title}</h3>
-        <p className={`mt-2 text-sm font-medium ${planned ? "text-neutral-500" : "text-[#e7c95c]/80"}`}>
-          {planned
-            ? "Geplant"
-            : `${progress === null ? "–" : progress.toLocaleString("de-DE")}/${total.toLocaleString("de-DE")}`}
-        </p>
+        <h3 className="text-xl font-bold tracking-tight text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.7)] sm:text-2xl">{card.title}</h3>
+        {!opening && (
+          <p className={`mt-2 text-sm font-medium ${planned ? "text-neutral-500" : "text-[#e7c95c]/80"}`}>
+            {planned
+              ? "Geplant"
+              : `${progress === null ? "–" : progress.toLocaleString("de-DE")}/${total.toLocaleString("de-DE")}`}
+          </p>
+        )}
       </div>
       <span
         aria-hidden="true"
-        className="dashboard-card-art flex h-32 w-32 shrink-0 items-center justify-center rounded-xl border border-[#d4af37]/15 bg-[#d4af37]/[0.025]"
-        style={{ color: card.accent }}
+        className={opening
+          ? "flex h-32 w-36 shrink-0 items-center justify-center sm:h-40 sm:w-44"
+          : "dashboard-card-art flex h-32 w-32 shrink-0 items-center justify-center rounded-xl border border-[#d4af37]/15 bg-[#d4af37]/[0.025]"}
+        style={opening ? undefined : { color: card.accent }}
       >
         <CourseArtwork kind={card.icon} />
       </span>
     </div>
   );
-  const className = `dashboard-enter dashboard-card flex h-44 w-full items-center rounded-lg border border-[#d4af37]/15 bg-gradient-to-br from-neutral-900 to-neutral-950 p-4 text-left shadow-lg shadow-black/20 sm:h-48 sm:px-6 ${planned ? "cursor-default" : "cursor-default"}`;
+  const className = opening
+    ? "dashboard-enter dashboard-card relative isolate flex h-44 w-full items-center overflow-hidden rounded-lg border border-[#b5aaa0] bg-[#e7e7e3] p-4 text-left shadow-lg shadow-black/20 sm:h-48 sm:px-6"
+    : `dashboard-enter dashboard-card flex h-44 w-full items-center rounded-lg border border-[#d4af37]/15 bg-gradient-to-br from-neutral-900 to-neutral-950 p-4 text-left shadow-lg shadow-black/20 sm:h-48 sm:px-6 ${planned ? "cursor-default" : "cursor-default"}`;
+  const openingNotation = opening && (
+    <>
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-neutral-950/85 via-neutral-900/65 to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <span className="absolute left-[8%] top-[15%] -rotate-6 font-serif text-base text-white/20 sm:text-lg">1. e4 e5</span>
+        <span className="absolute left-[12%] bottom-[14%] rotate-3 font-serif text-sm text-white/20 sm:text-base">2. d4 d5</span>
+        <span className="absolute left-[38%] top-[18%] -rotate-3 font-serif text-sm text-white/20 sm:text-base">3. Sf3 Sc6</span>
+      </div>
+    </>
+  );
   const style = { animationDelay: `${index * 70}ms` };
 
   return (
     <div aria-hidden={!active} aria-disabled={planned || undefined} className={`${className} ${planned ? "opacity-90" : ""}`} style={style}>
+      {openingNotation}
       {contents}
     </div>
   );
