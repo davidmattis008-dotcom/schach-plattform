@@ -15,9 +15,9 @@ function MobileNavIcon({ kind, compact = false }: { kind: MobileIconKind; compac
   if (kind === "start") {
     return (
       <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" className={iconSize}>
-        <path d="M4.5 14.4c4.5-.4 10.9-.2 18.2.1" stroke="#8c9296" strokeWidth="4.6" strokeLinecap="round" />
-        <path d="M13.5 6.5c2.6 2.5 5.2 5 9.2 7.8-3.8 2.4-6.5 4.8-9 7.4" stroke="#b8bec1" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M4.3 8.2v12.1" stroke="#a5abae" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M4.5 14.4c4.5-.4 10.9-.2 18.2.1" stroke="#a94f45" strokeWidth="4.6" strokeLinecap="round" />
+        <path d="M13.5 6.5c2.6 2.5 5.2 5 9.2 7.8-3.8 2.4-6.5 4.8-9 7.4" stroke="#c66a5d" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M4.3 8.2v12.1" stroke="#d8dcde" strokeWidth="3.5" strokeLinecap="round" />
       </svg>
     );
   }
@@ -26,8 +26,8 @@ function MobileNavIcon({ kind, compact = false }: { kind: MobileIconKind; compac
       <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" className={iconSize}>
         <path d="M18.5 16.6a8.1 8.1 0 1 1-1.7-11.3 8.1 8.1 0 0 1 1.7 11.3Z" fill="#c9ced0" />
         <path d="M7.2 13.2a5.7 5.7 0 0 1 7.2-6.8" stroke="#f4f5f5" strokeWidth="1.5" strokeLinecap="round" />
-        <path d="m17.5 17.4 6.1 6.2c1.2 1.3 3.2-.6 2-1.9l-6.1-6.2-2 1.9Z" fill="#858c90" />
-        <path d="m19 18.8 4.6 4.7" stroke="#dce0e1" strokeWidth="1.3" strokeLinecap="round" />
+        <path d="m17.5 17.4 6.1 6.2c1.2 1.3 3.2-.6 2-1.9l-6.1-6.2-2 1.9Z" fill="#805b43" />
+        <path d="m19 18.8 4.6 4.7" stroke="#b38a67" strokeWidth="1.3" strokeLinecap="round" />
       </svg>
     );
   }
@@ -57,8 +57,8 @@ function MobileNavIcon({ kind, compact = false }: { kind: MobileIconKind; compac
   }
   return (
     <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" className={iconSize}>
-      <path d="M5 7.2c4.9-.5 10.6.4 17.8-.1M5 14c5.7.3 10.5-.4 17.9.2M5.2 20.9c5.2-.4 11.4.3 17.5-.1" stroke="#a6abad" strokeWidth="3.2" strokeLinecap="round" />
-      <path d="M6 6.4c4.2-.3 8.2.3 11.4.1M6.1 13.3c4.4.5 7.1-.2 10.1.1" stroke="#d9ddde" strokeOpacity=".72" strokeWidth=".9" strokeLinecap="round" />
+      <path d="M5 7.2c4.9-.5 10.6.4 17.8-.1M5 14c5.7.3 10.5-.4 17.9.2M5.2 20.9c5.2-.4 11.4.3 17.5-.1" stroke="#805b43" strokeWidth="3.2" strokeLinecap="round" />
+      <path d="M6 6.4c4.2-.3 8.2.3 11.4.1M6.1 13.3c4.4.5 7.1-.2 10.1.1" stroke="#b38a67" strokeOpacity=".72" strokeWidth=".9" strokeLinecap="round" />
     </svg>
   );
 }
@@ -68,11 +68,11 @@ function MobileNavLink({ href, label, kind, active }: { href: string; label: str
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 transition duration-200 ${active ? "bg-white/[0.05] text-[#e7c95c]" : "text-neutral-300 hover:bg-white/[0.04] hover:text-white"}`}
+      className={`group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 transition duration-200 ${active ? "bg-white/[0.05] text-[#fffef9]" : "text-white/80 hover:bg-white/[0.04] hover:text-white"}`}
     >
       {active && <span aria-hidden="true" className="absolute top-1 h-0.5 w-5 rounded-full bg-[#d4af37]/70" />}
       <span><MobileNavIcon kind={kind} /></span>
-      <span className={`text-[9px] font-bold tracking-[0.12em] ${active ? "text-[#e7c95c]" : "text-neutral-500"}`}>{label}</span>
+      <span className={`text-[9px] font-bold tracking-[0.12em] ${active ? "text-[#fffef9]" : "text-white/80"}`}>{label}</span>
     </Link>
   );
 }
@@ -82,7 +82,7 @@ function DesktopNavLink({ href, label, kind, active }: { href: string; label: st
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`group flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition-colors duration-200 ${active ? "bg-white/[0.05] font-bold text-[#e7c95c]" : "font-medium text-neutral-300 hover:bg-white/[0.04] hover:text-white"}`}
+      className={`group flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition-colors duration-200 ${active ? "bg-white/[0.05] font-bold text-[#fffef9]" : "font-medium text-white/80 hover:bg-white/[0.04] hover:text-white"}`}
     >
       <span className="shrink-0">
         <MobileNavIcon kind={kind} compact />
@@ -228,11 +228,11 @@ export default function AppNavigation() {
           onClick={() => setOpen((value) => !value)}
           aria-label={open ? "Mehr-Menü schließen" : "Weitere Bereiche öffnen"}
           aria-expanded={open}
-          className={`group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 transition duration-200 ${moreActive ? "bg-white/[0.05] text-[#e7c95c]" : "text-neutral-300 hover:bg-white/[0.04] hover:text-white"}`}
+          className={`group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 transition duration-200 ${moreActive ? "bg-white/[0.05] text-[#fffef9]" : "text-white/80 hover:bg-white/[0.04] hover:text-white"}`}
         >
           {moreActive && <span aria-hidden="true" className="absolute top-1 h-0.5 w-5 rounded-full bg-[#d4af37]/70" />}
           <span className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110"><MobileNavIcon kind="more" /></span>
-          <span className={`text-[9px] font-bold tracking-[0.12em] ${moreActive ? "text-[#e7c95c]" : "text-neutral-500"}`}>MEHR</span>
+          <span className={`text-[9px] font-bold tracking-[0.12em] ${moreActive ? "text-[#fffef9]" : "text-white/80"}`}>MEHR</span>
         </button>
       </nav>
       <HomeHeaderPanelView panel={homePanel} onClose={() => setHomePanel(null)} />
