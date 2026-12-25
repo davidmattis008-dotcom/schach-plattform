@@ -137,7 +137,17 @@ function SupplementalNavIcon({ kind }: { kind: SupplementalIconKind }) {
   if (kind === "settings") {
     return (
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-        <path d="m10 2 4-.1.7 2.5c.7.2 1.3.5 1.9.8l2.3-1.1 2.8 2.8-1.1 2.3c.4.6.7 1.2.9 1.9l2.5.7v4l-2.5.7c-.2.7-.5 1.3-.9 1.9l1.1 2.3-2.8 2.8-2.3-1.1c-.6.4-1.2.7-1.9.9L14 23h-4l-.7-2.5c-.7-.2-1.3-.5-1.9-.9l-2.3 1.1-2.8-2.8 1.1-2.3c-.4-.6-.7-1.2-.9-1.9L1 13v-4l2.5-.7c.2-.7.5-1.3.9-1.9L3.3 4.1l2.8-2.8 2.3 1.1c.6-.4 1.2-.7 1.9-.9L10 2Z" fill="#c5cacc" transform="translate(1 0) scale(.92)" />
+        <g fill="#c5cacc">
+          <circle cx="12" cy="12" r="7.5" />
+          <rect x="10.4" y="1.1" width="3.2" height="8" rx="1" />
+          <rect x="10.4" y="1.1" width="3.2" height="8" rx="1" transform="rotate(45 12 12)" />
+          <rect x="10.4" y="1.1" width="3.2" height="8" rx="1" transform="rotate(90 12 12)" />
+          <rect x="10.4" y="1.1" width="3.2" height="8" rx="1" transform="rotate(135 12 12)" />
+          <rect x="10.4" y="1.1" width="3.2" height="8" rx="1" transform="rotate(180 12 12)" />
+          <rect x="10.4" y="1.1" width="3.2" height="8" rx="1" transform="rotate(225 12 12)" />
+          <rect x="10.4" y="1.1" width="3.2" height="8" rx="1" transform="rotate(270 12 12)" />
+          <rect x="10.4" y="1.1" width="3.2" height="8" rx="1" transform="rotate(315 12 12)" />
+        </g>
         <circle cx="12" cy="12" r="3.4" fill="#262a2c" />
       </svg>
     );
@@ -175,7 +185,6 @@ function DesktopNavLink({ href, label, kind, active }: { href: string; label: st
         <MobileNavIcon kind={kind} compact />
       </span>
       <span className="tracking-[0.12em]">{label}</span>
-      {active && <span aria-hidden="true" className="ml-auto h-2 w-2 rounded-full bg-[#d4af37]/70" />}
     </Link>
   );
 }
@@ -239,7 +248,6 @@ export default function AppNavigation() {
           )}
           <span>{item.label}</span>
         </span>
-        {active && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#d4af37]/70" />}
       </Link>
     );
   }
