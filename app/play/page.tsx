@@ -366,7 +366,7 @@ export default function Home() {
                 const square = isFlipped
                   ? String.fromCharCode(104 - colIndex) + (rowIndex + 1)
                   : String.fromCharCode(97 + colIndex) + (8 - rowIndex);
-                const isLight = (rowIndex + colIndex) % 2 === 1;
+                const isLight = (rowIndex + colIndex) % 2 === 0;
                 const fileDelta = animatedMove ? animatedMove.to.charCodeAt(0) - animatedMove.from.charCodeAt(0) : 0;
                 const rankDelta = animatedMove ? Number(animatedMove.to[1]) - Number(animatedMove.from[1]) : 0;
                 const moveFromX = (isFlipped ? fileDelta : -fileDelta) * 100;
