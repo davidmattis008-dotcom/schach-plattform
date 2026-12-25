@@ -15,9 +15,12 @@ function MobileNavIcon({ kind, compact = false }: { kind: MobileIconKind; compac
   if (kind === "start") {
     return (
       <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" className={iconSize}>
-        <path d="M4.5 14.4c4.5-.4 10.9-.2 18.2.1" stroke="#a94f45" strokeWidth="4.6" strokeLinecap="round" />
-        <path d="M13.5 6.5c2.6 2.5 5.2 5 9.2 7.8-3.8 2.4-6.5 4.8-9 7.4" stroke="#c66a5d" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M4.3 8.2v12.1" stroke="#d8dcde" strokeWidth="3.5" strokeLinecap="round" />
+        <circle cx="14" cy="14" r="11.2" fill="#858c90" />
+        <circle cx="14" cy="14" r="8.7" fill="#f4f5f5" />
+        <circle cx="14" cy="14" r="10.7" stroke="#c4c9cb" strokeWidth=".8" />
+        <path d="M14 6.2 16.7 14 14 13l-2.7 1L14 6.2Z" fill="#b64f45" />
+        <path d="M14 21.8 11.3 14l2.7 1 2.7-1L14 21.8Z" fill="#a4aaad" />
+        <circle cx="14" cy="14" r="1.4" fill="#777e82" />
       </svg>
     );
   }
@@ -57,8 +60,9 @@ function MobileNavIcon({ kind, compact = false }: { kind: MobileIconKind; compac
   }
   return (
     <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" className={iconSize}>
-      <path d="M5 7.2c4.9-.5 10.6.4 17.8-.1M5 14c5.7.3 10.5-.4 17.9.2M5.2 20.9c5.2-.4 11.4.3 17.5-.1" stroke="#805b43" strokeWidth="3.2" strokeLinecap="round" />
-      <path d="M6 6.4c4.2-.3 8.2.3 11.4.1M6.1 13.3c4.4.5 7.1-.2 10.1.1" stroke="#b38a67" strokeOpacity=".72" strokeWidth=".9" strokeLinecap="round" />
+      <circle cx="6.5" cy="14" r="2.1" fill="#f4f5f5" />
+      <circle cx="14" cy="14" r="2.1" fill="#f4f5f5" />
+      <circle cx="21.5" cy="14" r="2.1" fill="#f4f5f5" />
     </svg>
   );
 }
