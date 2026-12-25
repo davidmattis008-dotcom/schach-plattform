@@ -15,29 +15,29 @@ function MobileNavIcon({ kind, compact = false }: { kind: MobileIconKind; compac
   if (kind === "start") {
     return (
       <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" className={iconSize}>
-        <path d="M4.5 14.4c4.5-.4 10.9-.2 18.2.1" stroke="#a9852c" strokeWidth="3.2" strokeLinecap="round" />
-        <path d="M13.5 6.5c2.6 2.5 5.2 5 9.2 7.8-3.8 2.4-6.5 4.8-9 7.4" stroke="#e0bd4e" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M4.3 8.2v12.1" stroke="#d1b45b" strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M4.5 14.4c4.5-.4 10.9-.2 18.2.1" stroke="#8c9296" strokeWidth="4.6" strokeLinecap="round" />
+        <path d="M13.5 6.5c2.6 2.5 5.2 5 9.2 7.8-3.8 2.4-6.5 4.8-9 7.4" stroke="#b8bec1" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M4.3 8.2v12.1" stroke="#a5abae" strokeWidth="3.5" strokeLinecap="round" />
       </svg>
     );
   }
   if (kind === "analysis") {
     return (
       <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" className={iconSize}>
-        <path d="M18.5 16.6a8.1 8.1 0 1 1-1.7-11.3 8.1 8.1 0 0 1 1.7 11.3Z" fill="#d6b44e" />
-        <path d="M7.2 13.2a5.7 5.7 0 0 1 7.2-6.8" stroke="#fff0b7" strokeWidth="1.4" strokeLinecap="round" />
-        <path d="m17.5 17.4 6.1 6.2c1.2 1.3 3.2-.6 2-1.9l-6.1-6.2-2 1.9Z" fill="#99752a" />
-        <path d="m19 18.8 4.6 4.7" stroke="#e7c95c" strokeWidth="1.2" strokeLinecap="round" />
+        <path d="M18.5 16.6a8.1 8.1 0 1 1-1.7-11.3 8.1 8.1 0 0 1 1.7 11.3Z" fill="#c9ced0" />
+        <path d="M7.2 13.2a5.7 5.7 0 0 1 7.2-6.8" stroke="#f4f5f5" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="m17.5 17.4 6.1 6.2c1.2 1.3 3.2-.6 2-1.9l-6.1-6.2-2 1.9Z" fill="#858c90" />
+        <path d="m19 18.8 4.6 4.7" stroke="#dce0e1" strokeWidth="1.3" strokeLinecap="round" />
       </svg>
     );
   }
   if (kind === "tactics") {
     return (
       <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" className={iconSize}>
-        <path d="m5 6.2 15.6-2.1 2.8 17.4-15.6 2.2L5 6.2Z" fill="#c4a64b" />
-        <path d="m7.1 7.8 3.4-.5.5 3.5-3.4.5-.5-3.5Zm6.8-1 3.4-.5.5 3.5-3.4.5-.5-3.5Zm3.4 3 3.4-.5.5 3.5-3.4.5-.5-3.5Zm-6.8 1 3.4-.5.5 3.5-3.4.5-.5-3.5Zm-2.4 4 3.4-.5.5 3.5-3.4.5-.5-3.5Zm6.8-1 3.4-.5.5 3.5-3.4.5-.5-3.5Zm-2.4 4 3.4-.5.5 3.5-3.4.5-.5-3.5Z" fill="#25251f" />
-        <path d="m5 6.2 15.6-2.1 2.8 17.4-15.6 2.2L5 6.2Z" stroke="#edcf72" strokeWidth="1.1" strokeLinejoin="round" />
-        <path d="m7.1 7.8 15.6-2.1M7.7 11.3l15.6-2.1M8.3 14.8 23.9 12M8.8 18.3l15.6-2.1M9.4 21.8 25 19.7M10.5 5.5l2.8 17.4m1.1-17.9 2.8 17.4m1.1-17.9 2.8 17.4" stroke="#f4e4ae" strokeOpacity=".45" strokeWidth=".55" />
+        <path d="m5 6.2 15.6-2.1 2.8 17.4-15.6 2.2L5 6.2Z" fill="#f1eee5" />
+        <path d="m7.1 7.8 3.4-.5.5 3.5-3.4.5-.5-3.5Zm6.8-1 3.4-.5.5 3.5-3.4.5-.5-3.5Zm3.4 3 3.4-.5.5 3.5-3.4.5-.5-3.5Zm-6.8 1 3.4-.5.5 3.5-3.4.5-.5-3.5Zm-2.4 4 3.4-.5.5 3.5-3.4.5-.5-3.5Zm6.8-1 3.4-.5.5 3.5-3.4.5-.5-3.5Zm-2.4 4 3.4-.5.5 3.5-3.4.5-.5-3.5Z" fill="#805b43" />
+        <path d="m5 6.2 15.6-2.1 2.8 17.4-15.6 2.2L5 6.2Z" stroke="#d9cbb9" strokeWidth="1.1" strokeLinejoin="round" />
+        <path d="m7.1 7.8 15.6-2.1M7.7 11.3l15.6-2.1M8.3 14.8 23.9 12M8.8 18.3l15.6-2.1M9.4 21.8 25 19.7M10.5 5.5l2.8 17.4m1.1-17.9 2.8 17.4m1.1-17.9 2.8 17.4" stroke="#79563f" strokeOpacity=".45" strokeWidth=".55" />
       </svg>
     );
   }
@@ -57,8 +57,8 @@ function MobileNavIcon({ kind, compact = false }: { kind: MobileIconKind; compac
   }
   return (
     <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" className={iconSize}>
-      <path d="M5 7.2c4.9-.5 10.6.4 17.8-.1M5 14c5.7.3 10.5-.4 17.9.2M5.2 20.9c5.2-.4 11.4.3 17.5-.1" stroke="#d8b650" strokeWidth="3" strokeLinecap="round" />
-      <path d="M6 6.4c4.2-.3 8.2.3 11.4.1M6.1 13.3c4.4.5 7.1-.2 10.1.1" stroke="#f2dc91" strokeOpacity=".72" strokeWidth=".8" strokeLinecap="round" />
+      <path d="M5 7.2c4.9-.5 10.6.4 17.8-.1M5 14c5.7.3 10.5-.4 17.9.2M5.2 20.9c5.2-.4 11.4.3 17.5-.1" stroke="#a6abad" strokeWidth="3.2" strokeLinecap="round" />
+      <path d="M6 6.4c4.2-.3 8.2.3 11.4.1M6.1 13.3c4.4.5 7.1-.2 10.1.1" stroke="#d9ddde" strokeOpacity=".72" strokeWidth=".9" strokeLinecap="round" />
     </svg>
   );
 }
