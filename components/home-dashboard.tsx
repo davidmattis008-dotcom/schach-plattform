@@ -105,6 +105,41 @@ function CourseArtwork({ kind }: { kind: LearningCard["icon"] }) {
   }
 
   if (kind === "basics") {
+    const boardPoint = (row: number, column: number): [number, number] => {
+      const depth = row / 8;
+      return [70 - 22 * depth + (78 + 46 * depth) * column / 8, 83 + 19 * depth];
+    };
+    const boardSquares = Array.from({ length: 64 }, (_, index) => {
+      const row = Math.floor(index / 8);
+      const column = index % 8;
+      if ((row + column) % 2 === 0) return null;
+      const [topLeftX, topLeftY] = boardPoint(row, column);
+      const [topRightX] = boardPoint(row, column + 1);
+      const [bottomRightX, bottomRightY] = boardPoint(row + 1, column + 1);
+      const [bottomLeftX] = boardPoint(row + 1, column);
+      return (
+        <path
+          key={index}
+          d={`M${topLeftX} ${topLeftY}L${topRightX} ${topLeftY}L${bottomRightX} ${bottomRightY}L${bottomLeftX} ${bottomRightY}Z`}
+          fill="#8a6448"
+        />
+      );
+    });
+    const boardGrid = [
+      ...Array.from({ length: 7 }, (_, index) => {
+        const [, topY] = boardPoint(0, index + 1);
+        const [topX] = boardPoint(0, index + 1);
+        const [bottomX, bottomY] = boardPoint(8, index + 1);
+        return `M${topX} ${topY}L${bottomX} ${bottomY}`;
+      }),
+      ...Array.from({ length: 7 }, (_, index) => {
+        const row = index + 1;
+        const [leftX, y] = boardPoint(row, 0);
+        const [rightX] = boardPoint(row, 8);
+        return `M${leftX} ${y}L${rightX} ${y}`;
+      }),
+    ].join("");
+
     return (
       <svg aria-hidden="true" viewBox="0 0 220 160" fill="none" className="h-28 w-36 drop-shadow-[0_5px_6px_rgba(9,34,66,0.3)] sm:h-40 sm:w-44">
         <ellipse cx="110" cy="145" rx="91" ry="8" fill="#08294c" fillOpacity=".3" />
@@ -131,12 +166,23 @@ function CourseArtwork({ kind }: { kind: LearningCard["icon"] }) {
 
         <path d="m66 79 85 0 30 26H37l29-26Z" fill="#795138" stroke="#47301f" strokeWidth="1.5" strokeLinejoin="round" />
         <path d="m70 83 78 0 24 19H48l22-19Z" fill="#fffdf6" />
-        <path d="m70 83 19.5 0-3 5H64.5l5.5-5Zm39 0h19.5l6 5H109v-5Zm-24.5 10h25v5H59l25.5-5Zm50 0h25l6 5h-31v-5Zm-46 9h25v-5H69l-5.5 5Zm50-5h25l6 5h-31v-5Z" fill="#8a6448" />
-        <path d="m70 83 78 0 24 19H48l22-19Zm-5.5 5h89M59 93h101m-110 5h121M89.5 83 79 102m29.5-19 .5 19m19.5-19 13 19" stroke="#795138" strokeWidth="1" />
+        {boardSquares}
+        <path d={boardGrid} stroke="#795138" strokeOpacity=".72" strokeWidth=".55" />
+        <path d="m70 83 78 0 24 19M48 102h124" stroke="#fffdf6" strokeOpacity=".8" strokeWidth="1" />
 
-        <path d="M79 78c0-4 3-6 6-6s6 2 6 6v4H79v-4Zm-2 24h18l-2 3H79l-2-3Z" fill="#f5f0e5" stroke="#3b4a56" strokeWidth="1" />
-        <path d="M111 73c0-5 3-8 7-8s7 3 7 8v9h-14v-9Zm-2 29h18l-2 3h-14l-2-3Z" fill="#283b4d" stroke="#f0e8d8" strokeWidth="1" />
-        <path d="M139 80c0-3 2-5 5-5s5 2 5 5v4h-10v-4Zm-2 18h14l-2 3h-10l-2-3Z" fill="#f5f0e5" stroke="#3b4a56" strokeWidth="1" />
+        <ellipse cx="84" cy="75" rx="5" ry="5.5" fill="#f8f2e8" stroke="#63452f" strokeWidth="1.2" />
+        <path d="M81 80c-1 3-4 5-5 8l-2 5h20l-2-5c-1-3-4-5-5-8h-6Z" fill="#f5efe4" stroke="#63452f" strokeWidth="1.3" strokeLinejoin="round" />
+        <path d="M72 93h22l3 3H69l3-3Zm2 4h18l2 2H72l2-2Z" fill="#e8dcc8" stroke="#63452f" strokeWidth="1" strokeLinejoin="round" />
+        <path d="M81 73c1-2 3-3 5-2" stroke="#fff" strokeOpacity=".85" strokeWidth="1.2" strokeLinecap="round" />
+
+        <path d="M112 60v5h-5v3h5v5h-3c-2 0-4 2-4 4v3h23v-3c0-2-2-4-4-4h-3v-5h5v-3h-5v-5h-3v5h-3v-5h-3Z" fill="#283b4d" stroke="#f4ead7" strokeWidth="1.2" strokeLinejoin="round" />
+        <path d="M108 80h15l-2 5 4 10 4 3-2 3h-23l-2-3 4-3 4-10-2-5Z" fill="#30475a" stroke="#f4ead7" strokeWidth="1.3" strokeLinejoin="round" />
+        <path d="M101 101h29l3 3h-35l3-3Zm4 4h21l2 2h-25l2-2Z" fill="#22364a" stroke="#f4ead7" strokeWidth="1" strokeLinejoin="round" />
+        <path d="M110 84h11m-13 13h15" stroke="#b8d0de" strokeOpacity=".8" strokeWidth="1" strokeLinecap="round" />
+
+        <path d="M143 78h11v4h-11v-4Zm2-4 2-3h3l2 3m-10 9v10l-3 5h15l-3-5V83" fill="#f8f2e8" stroke="#63452f" strokeWidth="1.2" strokeLinejoin="round" />
+        <path d="M138 97h21l3 3h-27l3-3Zm2 4h17l2 2h-21l2-2Z" fill="#e8dcc8" stroke="#63452f" strokeWidth="1" strokeLinejoin="round" />
+        <path d="M146 82v10m3-10v10" stroke="#c4aa89" strokeWidth=".8" />
       </svg>
     );
   }
