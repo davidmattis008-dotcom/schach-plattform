@@ -19,17 +19,32 @@ function PreviewPalm() {
 
 function PreviewTreasure() {
   return (
-    <svg className="learning-preview-treasure" viewBox="0 0 48 36" aria-hidden="true">
-      <ellipse cx="24" cy="32" rx="19" ry="3" fill="#543a2a" opacity=".35" />
-      <circle cx="16" cy="13" r="5" fill="#f3cf68" stroke="#a8782b" strokeWidth="1.5" />
-      <circle cx="24" cy="11" r="5" fill="#f7d979" stroke="#a8782b" strokeWidth="1.5" />
-      <circle cx="32" cy="13" r="5" fill="#e8bd4e" stroke="#a8782b" strokeWidth="1.5" />
-      <path d="M7 15v-3c0-5 6-8 17-8s17 3 17 8v3Z" fill="#9a5c30" stroke="#efc65c" strokeWidth="2" />
-      <path d="M7 15h34l-3 16H10Z" fill="#754126" stroke="#efc65c" strokeWidth="2" />
-      <path d="M15 17v13m9-13v14m9-14v13" stroke="#4f2c20" strokeWidth="2" opacity=".72" />
-      <path d="M20 15v16m8-16v16" stroke="#e9bd4f" strokeWidth="2.5" />
-      <rect x="21" y="17" width="6" height="8" rx="1.5" fill="#f3cf68" stroke="#9a6c25" strokeWidth="1" />
-      <circle cx="24" cy="20" r="1" fill="#73491f" />
+    <svg className="learning-preview-treasure" viewBox="0 0 64 48" aria-hidden="true">
+      <defs>
+        <linearGradient id="learning-treasure-wood" x1="0" x2="1" y1="0" y2="1">
+          <stop stopColor="#b9783c" />
+          <stop offset=".5" stopColor="#754326" />
+          <stop offset="1" stopColor="#4f2d20" />
+        </linearGradient>
+        <linearGradient id="learning-treasure-gold" x1="0" x2="1" y1="0" y2="1">
+          <stop stopColor="#fff0a3" />
+          <stop offset=".45" stopColor="#e6b842" />
+          <stop offset="1" stopColor="#996422" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="43" rx="25" ry="4" fill="#403024" opacity=".38" />
+      <circle cx="17" cy="16" r="7" fill="url(#learning-treasure-gold)" stroke="#9a6c25" strokeWidth="1.5" />
+      <circle cx="29" cy="12" r="8" fill="url(#learning-treasure-gold)" stroke="#9a6c25" strokeWidth="1.5" />
+      <circle cx="43" cy="16" r="7" fill="url(#learning-treasure-gold)" stroke="#9a6c25" strokeWidth="1.5" />
+      <path d="M9 21v-6c0-7 9-11 23-11s23 4 23 11v6Z" fill="url(#learning-treasure-wood)" stroke="#f1c85c" strokeWidth="2" />
+      <path d="M9 21h46l-4 20H13Z" fill="url(#learning-treasure-wood)" stroke="#f1c85c" strokeWidth="2" />
+      <path d="M16 24v15m11-15v16m11-16v16m10-16v15" stroke="#43261b" strokeWidth="1.5" opacity=".72" />
+      <path d="M18 21v20m12-20v20m13-20v20" stroke="url(#learning-treasure-gold)" strokeWidth="3" />
+      <path d="M11 21h42" stroke="#ffe895" strokeWidth="2" />
+      <path d="M15 9c9-7 25-7 34 0" fill="none" stroke="#d99a52" strokeWidth="1.2" opacity=".8" />
+      <rect x="27" y="23" width="10" height="12" rx="2" fill="url(#learning-treasure-gold)" stroke="#875b23" strokeWidth="1.2" />
+      <circle cx="32" cy="27" r="1.6" fill="#55341d" />
+      <path d="M32 28v3" stroke="#55341d" strokeWidth="1.5" />
     </svg>
   );
 }
@@ -41,7 +56,7 @@ export function LearningPathHomeCard() {
       aria-label="Vorschau des Lernpfads"
       className="learning-path-preview relative mb-7 h-[8.5rem] overflow-hidden rounded-2xl border border-sky-100/20 shadow-[0_18px_50px_rgba(0,0,0,.26)] sm:h-[10rem]"
     >
-      <p className="absolute left-1/2 top-2 z-10 -translate-x-1/2 text-[10px] font-bold uppercase tracking-[0.18em] text-white sm:top-3 sm:text-xs">
+      <p className="absolute left-1/2 top-2 z-10 -translate-x-1/2 text-xs font-bold uppercase tracking-[0.18em] text-white sm:top-3 sm:text-sm">
         DEIN LERNPFAD
       </p>
 
@@ -52,30 +67,31 @@ export function LearningPathHomeCard() {
             <path d="M-10 84c65-16 104-14 166 1s106 18 169 0 105-17 169 0 105 18 168 0 106-16 171 1 103 17 177-1" />
             <path d="M244 12c35-9 64-8 94 1m250 4c34-9 65-8 94 1m-77 65c30-7 57-6 83 2" className="learning-preview-wind" />
           </g>
-          <path className="learning-preview-route-path" d="M82 61c52-1 108-31 168-36 54-4 77 19 119 27 43 8 74 6 123 3 46-3 66-22 117-20 49 2 68 14 113 9 51-6 72 11 114 9 28-2 57-5 97-3" />
+          <path className="learning-preview-route-path" d="M82 61c52-1 108-31 168-36 54-4 77 19 119 27 43 8 74 6 123 3 46-3 66-22 117-20 49 2 68 14 113 9 51-6 72 11 114 9 22 0 45-2 80-1" />
         </svg>
         <span className="learning-preview-main learning-preview-main--left">
           <span className="learning-preview-grass" />
           <PreviewPalm />
-          <span className="learning-preview-sign"><strong>1</strong><small>Regeln</small></span>
+          <span className="learning-preview-label"><strong>1</strong><small>Regeln</small></span>
         </span>
         <span className="learning-preview-main learning-preview-main--right">
           <span className="learning-preview-grass" />
           <PreviewPalm />
-          <span className="learning-preview-sign"><strong>2</strong><small>Mittelspiel</small></span>
+          <span className="learning-preview-label"><strong>2</strong><small>Mittelspiel</small></span>
           <PreviewTreasure />
         </span>
         <span className="learning-preview-small learning-preview-small--one" />
-        <span className="learning-preview-small learning-preview-small--two" />
+        <span className="learning-preview-small learning-preview-small--two">
+          <span className="learning-preview-flag"><span /></span>
+          <span className="learning-preview-character">
+            <span className="learning-preview-character__head" />
+            <span className="learning-preview-character__body" />
+            <span className="learning-preview-character__arm learning-preview-character__arm--left" />
+            <span className="learning-preview-character__arm learning-preview-character__arm--right" />
+            <span className="learning-preview-character__legs" />
+          </span>
+        </span>
         <span className="learning-preview-small learning-preview-small--three" />
-        <span className="learning-preview-character">
-          <span className="learning-preview-character__head" />
-          <span className="learning-preview-character__body" />
-          <span className="learning-preview-character__legs" />
-        </span>
-        <span className="learning-preview-flag">
-          <span />
-        </span>
       </div>
     </div>
   );
