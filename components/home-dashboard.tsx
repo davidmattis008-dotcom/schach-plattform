@@ -73,12 +73,37 @@ function CourseArtwork({ kind }: { kind: LearningCard["icon"] }) {
 
   if (kind === "endgame") {
     return (
-      <svg aria-hidden="true" viewBox="0 0 64 64" fill="none" className="h-28 w-28">
-        <path d="M32 5v13M24 11h16" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        <path d="M15 23h34l-5 27H20l-5-27Z" fill="currentColor" fillOpacity=".2" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
-        <path d="M17 57h30M23 50l-4 7M41 50l4 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-        <circle cx="16" cy="21" r="3.5" fill="currentColor" />
-        <circle cx="48" cy="21" r="3.5" fill="currentColor" />
+      <svg aria-hidden="true" viewBox="0 0 200 160" fill="none" className="h-28 w-36 drop-shadow-[0_5px_6px_rgba(36,24,16,0.3)] sm:h-40 sm:w-44">
+        <ellipse cx="100" cy="145" rx="88" ry="9" fill="#3d291b" fillOpacity=".25" />
+        <path d="M42 121 100 111l58 10-12 20-48 5-48-5-8-20Z" fill="#67472f" fillOpacity=".68" stroke="#d8bb92" strokeOpacity=".5" strokeWidth="1.5" />
+        <path d="m51 122 49 8 49-8M62 139l38-6 38 6M82 118l6 23m30-23-6 23m-12-12v15" stroke="#dfc39b" strokeOpacity=".42" strokeWidth="1" />
+
+        <path d="M20 77c4-15 18-23 34-22 14 1 23 10 25 27l-2 20H24l-4-25Z" fill="#354353" stroke="#21303e" strokeWidth="1.5" />
+        <path d="M37 60c-1-5 0-10 4-13 4-4 11-4 15 0 4 4 4 11 1 16l-6 6-10-2-4-7Z" fill="#d6a47c" />
+        <path d="M37 58c-1-9 4-15 11-15 7 0 12 5 12 12-4-2-7-5-9-8-3 5-8 8-14 9Z" fill="#45352c" />
+        <path d="M47 67c4 2 8 1 11-2m-13-1 2 1" stroke="#634638" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M61 77c7 4 10 10 11 18M35 80c-4 8-5 14-3 20" stroke="#d6a47c" strokeWidth="5" strokeLinecap="round" />
+        <path d="m69 93-5-11" stroke="#d6a47c" strokeWidth="5" strokeLinecap="round" />
+        <circle cx="65" cy="80" r="3" fill="#d6a47c" />
+
+        <path d="M119 80c2-17 12-26 28-27 16-1 29 8 33 24l-1 25h-58l-2-22Z" fill="#56614c" stroke="#354131" strokeWidth="1.5" />
+        <path d="M139 61c-3-6-1-13 4-17 5-4 12-3 16 1 4 4 4 11 0 16l-8 6-9-2-3-4Z" fill="#e0b28d" />
+        <path d="M138 58c0-10 5-16 13-16 8 0 13 6 12 14-5-1-9-4-12-8-2 5-7 9-13 10Z" fill="#302b29" />
+        <path d="M146 64c3 2 7 2 10-1m-10-3 2 1" stroke="#6a4a3d" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M133 79c-6 4-9 9-10 16m34-14c3 6 4 12 2 19" stroke="#e0b28d" strokeWidth="5" strokeLinecap="round" />
+        <path d="m124 94 7-11" stroke="#e0b28d" strokeWidth="5" strokeLinecap="round" />
+        <circle cx="131" cy="81" r="3" fill="#e0b28d" />
+
+        <path d="M84 44c0-2 2-4 4-4h4v-5h-5v-4h5v-5h4v5h5v4h-5v5h4c2 0 4 2 4 4v3H84v-3Z" fill="#211b18" stroke="#e4d3bd" strokeWidth="1.5" />
+        <path d="M84 49h21l-2 12-6 7 6 35 9 9-2 6H79l-2-6 9-9 6-35-6-7-2-12Z" fill="#29221d" stroke="#e4d3bd" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M77 117h36l4 8H73l4-8Zm6 9h24l3 5H80l3-5Z" fill="#211b18" stroke="#e4d3bd" strokeWidth="1.5" strokeLinejoin="round" />
+
+        <g transform="rotate(30 139 100)">
+          <path d="M126 53c0-2 2-4 4-4h3v-5h-5v-4h5v-5h4v5h5v4h-5v5h3c2 0 4 2 4 4v3h-18v-3Z" fill="#f4ead8" stroke="#69523e" strokeWidth="1.5" />
+          <path d="M126 58h18l-2 11-6 7 6 30 8 9-2 6h-36l-2-6 8-9 6-30-6-7-2-11Z" fill="#f2e7d4" stroke="#69523e" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M112 121h46l4 8h-54l4-8Zm6 9h34l3 5h-40l3-5Z" fill="#e6d5bc" stroke="#69523e" strokeWidth="1.5" strokeLinejoin="round" />
+        </g>
+        <path d="m161 67 8-5m-5 14 10-2m-18-18 3-8" stroke="#f1dfc6" strokeOpacity=".7" strokeWidth="2" strokeLinecap="round" />
       </svg>
     );
   }
@@ -130,11 +155,12 @@ function LearningCardView({
 }) {
   const planned = !card.href;
   const opening = card.icon === "opening";
+  const endgame = card.icon === "endgame";
   const contents = (
     <div className="relative z-10 flex h-full w-full items-center justify-between gap-1 sm:gap-2">
       <div className="min-w-0">
         <h3 className={`${opening ? "text-[clamp(1rem,4.9vw,1.125rem)]" : "text-xl"} font-bold tracking-tight text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.7)] sm:text-2xl`}>{card.title}</h3>
-        {!opening && (
+        {!opening && !endgame && (
           <p className={`mt-2 text-sm font-medium ${planned ? "text-neutral-500" : "text-[#e7c95c]/80"}`}>
             {planned
               ? "Geplant"
@@ -146,8 +172,10 @@ function LearningCardView({
         aria-hidden="true"
         className={opening
           ? "flex h-24 w-28 shrink-0 items-center justify-center sm:h-40 sm:w-44"
-          : "dashboard-card-art flex h-32 w-32 shrink-0 items-center justify-center rounded-xl border border-[#d4af37]/15 bg-[#d4af37]/[0.025]"}
-        style={opening ? undefined : { color: card.accent }}
+          : endgame
+            ? "flex h-28 w-36 shrink-0 items-center justify-center sm:h-40 sm:w-44"
+            : "dashboard-card-art flex h-32 w-32 shrink-0 items-center justify-center rounded-xl border border-[#d4af37]/15 bg-[#d4af37]/[0.025]"}
+        style={opening || endgame ? undefined : { color: card.accent }}
       >
         <CourseArtwork kind={card.icon} />
       </span>
@@ -155,7 +183,9 @@ function LearningCardView({
   );
   const className = opening
     ? "dashboard-enter dashboard-card relative isolate flex h-44 w-full items-center overflow-hidden rounded-lg border border-[#b5aaa0] bg-[#e7e7e3] p-3 text-left shadow-lg shadow-black/20 sm:h-48 sm:p-4 md:px-6"
-    : `dashboard-enter dashboard-card flex h-44 w-full items-center rounded-lg border border-[#d4af37]/15 bg-gradient-to-br from-neutral-900 to-neutral-950 p-4 text-left shadow-lg shadow-black/20 sm:h-48 sm:px-6 ${planned ? "cursor-default" : "cursor-default"}`;
+    : endgame
+      ? "dashboard-enter dashboard-card relative isolate flex h-44 w-full items-center overflow-hidden rounded-lg border border-[#b87878] bg-gradient-to-br from-[#98464a] via-[#80383e] to-[#5d2931] p-3 text-left shadow-lg shadow-black/20 sm:h-48 sm:p-4 md:px-6"
+      : `dashboard-enter dashboard-card flex h-44 w-full items-center rounded-lg border border-[#d4af37]/15 bg-gradient-to-br from-neutral-900 to-neutral-950 p-4 text-left shadow-lg shadow-black/20 sm:h-48 sm:px-6 ${planned ? "cursor-default" : "cursor-default"}`;
   const openingNotation = opening && (
     <>
       <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-neutral-950/85 via-neutral-900/65 to-transparent" />
@@ -166,11 +196,37 @@ function LearningCardView({
       </div>
     </>
   );
+  const endgameNotation = endgame && (
+    <>
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-[#3b2024]/55 via-[#4a242a]/25 to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <span className="absolute left-[9%] top-[14%] -rotate-6 font-serif text-sm text-[#ffe5d8]/25 sm:text-base">1. Kf4 Kf6</span>
+        <span className="absolute left-[18%] bottom-[13%] rotate-3 font-serif text-xs text-[#ffe5d8]/20 sm:text-sm">2. Ke4 Ke6</span>
+        <span className="absolute left-[42%] top-[18%] -rotate-3 font-serif text-xs text-[#ffe5d8]/20 sm:text-sm">3. Kd5 Kd7</span>
+      </div>
+    </>
+  );
+  const endgameSwords = endgame && (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 160 160"
+      className="pointer-events-none absolute right-[8%] top-1/2 h-36 w-36 -translate-y-1/2 text-[#ffe1d8] opacity-[0.12] sm:h-44 sm:w-44"
+    >
+      <path d="m29 19 8 1 86 84-8 8L31 35l-2-16Z" fill="currentColor" />
+      <path d="m131 19-8 1-86 84 8 8 84-77 2-16Z" fill="currentColor" />
+      <path d="m36 99 25 25-8 8-25-25 8-8Zm88 0-25 25 8 8 25-25-8-8Z" fill="currentColor" />
+      <path d="m52 124 8 8-12 12-8-8 12-12Zm56 0-8 8 12 12 8-8-12-12Z" fill="currentColor" />
+      <circle cx="36" cy="140" r="5" fill="currentColor" />
+      <circle cx="124" cy="140" r="5" fill="currentColor" />
+    </svg>
+  );
   const style = { animationDelay: `${index * 70}ms` };
 
   return (
     <div aria-hidden={!active} aria-disabled={planned || undefined} className={`${className} ${planned ? "opacity-90" : ""}`} style={style}>
       {openingNotation}
+      {endgameSwords}
+      {endgameNotation}
       {contents}
     </div>
   );
