@@ -273,14 +273,14 @@ export default function AppNavigation() {
 
   return (
     <>
-      <div className="fixed inset-x-0 top-0 z-30 grid h-14 grid-cols-[1fr_auto_1fr] items-center border-b border-white/[0.08] bg-[#08090b]/95 px-3 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 top-0 z-30 grid h-14 grid-cols-[1fr_auto_1fr] items-center border-b border-white/[0.08] bg-[#000000] px-3 md:hidden">
         <HomeHeaderActionButton panel="socials" onClick={() => setHomePanel("socials")} className="justify-self-start" />
         <Link href="/" aria-label="CHESSCAGE Startseite" className="flex items-center gap-2 font-semibold tracking-tight text-white"><img src="/logo.png" alt="" className="h-8 w-8 rounded-lg object-cover" /><span className="text-sm tracking-[0.12em]"><span>CHESS</span><span className="text-[#d4af37]">CAGE</span></span></Link>
         <HomeHeaderActionButton panel="news" onClick={() => setHomePanel("news")} className="justify-self-end" />
       </div>
 
       {open && <button type="button" aria-label="Menü schließen" onClick={() => setOpen(false)} className="fixed inset-0 z-40 bg-black/60 md:hidden" />}
-      <aside className={`${open ? "translate-x-0" : "-translate-x-full"} fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-white/[0.08] bg-[#0c0e11] px-4 py-5 shadow-2xl shadow-black/30 transition-transform duration-300 ease-out md:w-72 md:translate-x-0`}>
+      <aside className={`${open ? "translate-x-0" : "-translate-x-full"} fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-white/[0.08] bg-[#000000] px-4 py-5 shadow-2xl shadow-black/30 transition-transform duration-300 ease-out md:w-72 md:translate-x-0`}>
         <div className="mb-5 flex items-center gap-1 border-b border-white/10 px-2 pb-5 pt-1">
           <HomeHeaderActionButton panel="socials" compact onClick={() => setHomePanel("socials")} className="hidden md:flex" />
           <Link href="/" onClick={() => setOpen(false)} aria-label="CHESSCAGE Startseite" className="flex min-w-0 items-center gap-3 text-sm font-semibold tracking-[0.12em] text-white">
