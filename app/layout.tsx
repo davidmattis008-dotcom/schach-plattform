@@ -8,7 +8,6 @@ import { AdminCenterProvider } from "@/components/admin-center-provider";
 import { PrivacyNoticeGate } from "@/components/privacy-notice-gate";
 import { AccountProgressSync } from "@/components/account-progress-sync";
 import { LastSeenHeartbeat } from "@/components/last-seen-heartbeat";
-import { OfflineStatus } from "@/components/offline-status";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -35,10 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <PrivacyNoticeGate />
             <AccountProgressSync />
             <LastSeenHeartbeat />
-            <div className="app-content min-h-screen pt-14 md:pt-0 md:pl-72">
-              <OfflineStatus />
-              {children}
-            </div>
+            <div className="app-content min-h-screen pt-14 md:pt-0 md:pl-72">{children}</div>
           </AdminCenterProvider>
         </DirectMessageNotifications>
       </body>
