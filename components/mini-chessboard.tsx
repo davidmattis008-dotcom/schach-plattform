@@ -79,7 +79,7 @@ export function MiniChessboard({
       {rows.flatMap((rank, row) => rank.map((piece, col) => {
         const rankNumber = orientation === "black" ? row + 1 : 8 - row;
         const square = columns[col] + rankNumber;
-        const light = (row + col) % 2 === 1;
+        const light = (row + col) % 2 === 0;
         const isTarget = targets.includes(square);
         const isLastMove = animationMove && (animationMove.from === square || animationMove.to === square);
         const squareColor = variant === "tactics"

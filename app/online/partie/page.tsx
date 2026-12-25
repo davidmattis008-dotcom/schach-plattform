@@ -476,7 +476,7 @@ function finishGame(end: MatchEnd, broadcast = false) {
                   const square = (!config.white
                     ? String.fromCharCode(104 - colIndex) + (rowIndex + 1)
                     : String.fromCharCode(97 + colIndex) + (8 - rowIndex)) as Square;
-                  const light = (rowIndex + colIndex) % 2 === 1;
+                  const light = (rowIndex + colIndex) % 2 === 0;
                   const selected = selectedSquare === square;
                   const target = possibleMoves.includes(square);
                   return (

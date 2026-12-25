@@ -673,7 +673,7 @@ export default function AnalysePage() {
               <div className={isDetailView ? "flex shrink-0 items-center justify-center lg:col-start-1 lg:row-start-2 lg:row-span-3" : "flex justify-center"}>
                 <div className={`chessboard-frame relative grid flex-none grid-cols-8 grid-rows-8 overflow-hidden${isDetailView ? " analysis-board-size" : ""}`} style={isDetailView ? undefined : entryBoardSizeStyle}>
                   {board.flatMap((row, rowIndex) => row.map((piece, colIndex) => {
-                    const light = (rowIndex + colIndex) % 2 === 1;
+                    const light = (rowIndex + colIndex) % 2 === 0;
                     const square = `${String.fromCharCode(97 + colIndex)}${8 - rowIndex}` as Square;
                     const isSelected = selectedSquare === square;
                     const isTarget = legalTargets.includes(square);
