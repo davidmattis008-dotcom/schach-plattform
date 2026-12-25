@@ -38,13 +38,15 @@ const learningCards: LearningCard[] = [
 function CourseArtwork({ kind }: { kind: LearningCard["icon"] }) {
   if (kind === "opening") {
     return (
-      <svg aria-hidden="true" viewBox="0 0 220 180" fill="none" className="h-32 w-36 drop-shadow-[0_8px_7px_rgba(0,0,0,0.28)] sm:h-40 sm:w-44">
-        <g transform="rotate(4 110 90)">
+      <svg aria-hidden="true" viewBox="0 0 220 180" fill="none" className="h-24 w-28 drop-shadow-[0_9px_8px_rgba(0,0,0,0.3)] sm:h-40 sm:w-44">
+        <g transform="rotate(7 110 90)">
           <ellipse cx="110" cy="151" rx="83" ry="12" fill="#151311" fillOpacity=".18" />
           <path d="M21 45c29-4 61 3 89 20 28-17 60-24 89-20v101c-30-2-61 3-89 18-28-15-59-20-89-18V45Z" fill="#65462f" stroke="#493322" strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M24 47c29-4 58 4 86 20 28-16 57-24 86-20" stroke="#9a795b" strokeOpacity=".7" strokeWidth="1" />
           <path d="M28 42c28-3 55 4 79 20v87c-24-15-51-21-79-18V42Z" fill="#fffefa" stroke="#d6d0c4" strokeWidth="1.5" strokeLinejoin="round" />
           <path d="M192 42c-28-3-55 4-79 20v87c24-15 51-21 79-18V42Z" fill="#f8f7f2" stroke="#d6d0c4" strokeWidth="1.5" strokeLinejoin="round" />
           <path d="M32 47c25-2 49 4 72 18m12 0c23-14 47-20 72-18M32 134c25-2 49 4 72 18m12 0c23-14 47-20 72-18" stroke="#c9c5bc" strokeOpacity=".65" strokeWidth="1" />
+          <path d="M31 137c25-2 50 4 75 18m8 0c25-14 50-20 75-18" stroke="#eeeae1" strokeOpacity=".75" strokeWidth="1" />
           <path d="M107 63c1 23 1 53 0 86m6-86c-1 23-1 53 0 86" stroke="#b8a28c" strokeOpacity=".6" strokeWidth="1.5" />
           <g fill="#a8aaa8" fontFamily="Georgia, serif" fontSize="6" fillOpacity=".55">
             <text x="42" y="66">1. e4 e5</text>
@@ -129,9 +131,9 @@ function LearningCardView({
   const planned = !card.href;
   const opening = card.icon === "opening";
   const contents = (
-    <div className="relative z-10 flex h-full w-full items-center justify-between gap-2">
+    <div className="relative z-10 flex h-full w-full items-center justify-between gap-1 sm:gap-2">
       <div className="min-w-0">
-        <h3 className="text-xl font-bold tracking-tight text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.7)] sm:text-2xl">{card.title}</h3>
+        <h3 className={`${opening ? "text-[clamp(1rem,4.9vw,1.125rem)]" : "text-xl"} font-bold tracking-tight text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.7)] sm:text-2xl`}>{card.title}</h3>
         {!opening && (
           <p className={`mt-2 text-sm font-medium ${planned ? "text-neutral-500" : "text-[#e7c95c]/80"}`}>
             {planned
@@ -143,7 +145,7 @@ function LearningCardView({
       <span
         aria-hidden="true"
         className={opening
-          ? "flex h-32 w-36 shrink-0 items-center justify-center sm:h-40 sm:w-44"
+          ? "flex h-24 w-28 shrink-0 items-center justify-center sm:h-40 sm:w-44"
           : "dashboard-card-art flex h-32 w-32 shrink-0 items-center justify-center rounded-xl border border-[#d4af37]/15 bg-[#d4af37]/[0.025]"}
         style={opening ? undefined : { color: card.accent }}
       >
@@ -152,7 +154,7 @@ function LearningCardView({
     </div>
   );
   const className = opening
-    ? "dashboard-enter dashboard-card relative isolate flex h-44 w-full items-center overflow-hidden rounded-lg border border-[#b5aaa0] bg-[#e7e7e3] p-4 text-left shadow-lg shadow-black/20 sm:h-48 sm:px-6"
+    ? "dashboard-enter dashboard-card relative isolate flex h-44 w-full items-center overflow-hidden rounded-lg border border-[#b5aaa0] bg-[#e7e7e3] p-3 text-left shadow-lg shadow-black/20 sm:h-48 sm:p-4 md:px-6"
     : `dashboard-enter dashboard-card flex h-44 w-full items-center rounded-lg border border-[#d4af37]/15 bg-gradient-to-br from-neutral-900 to-neutral-950 p-4 text-left shadow-lg shadow-black/20 sm:h-48 sm:px-6 ${planned ? "cursor-default" : "cursor-default"}`;
   const openingNotation = opening && (
     <>
@@ -287,7 +289,7 @@ export function HomeDashboard({
 
           <div className="relative">
             <div
-              className="overflow-hidden px-8 py-2"
+              className="overflow-hidden py-2"
               onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }}
               onTouchEnd={handleTouchEnd}
               onWheel={handleCarouselWheel}
@@ -297,12 +299,13 @@ export function HomeDashboard({
                 onTransitionEnd={finishCarouselTransition}
                 className={`flex ${carouselTransition ? "transition-transform duration-500 ease-[cubic-bezier(.22,.61,.36,1)]" : "transition-none"}`}
                 style={{
-                  width: `${slides.length * 100}%`,
+                  width: `${slides.length * 90}%`,
+                  marginLeft: "5%",
                   transform: `translateX(-${(carouselIndex / slides.length) * 100}%)`,
                 }}
               >
                 {slides.map(({ card, clone }, index) => (
-                  <div key={`${card.title}-${index}`} style={{ flex: `0 0 ${100 / slides.length}%` }}>
+                  <div key={`${card.title}-${index}`} className="px-0.5" style={{ flex: `0 0 ${100 / slides.length}%` }}>
                     <LearningCardView
                       card={card}
                       index={index}
@@ -314,10 +317,10 @@ export function HomeDashboard({
                 ))}
               </div>
             </div>
-            <button type="button" onClick={() => moveCarousel(-1)} aria-label="Vorheriges Lernthema" className="absolute left-0 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-neutral-950/95 text-xl text-white shadow-lg transition hover:scale-110 hover:border-white/40">
+            <button type="button" onClick={() => moveCarousel(-1)} aria-label="Vorheriges Lernthema" className="absolute left-0 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-white/20 text-xl text-neutral-900/90 shadow-lg backdrop-blur-sm transition hover:scale-110 hover:border-white/50 hover:bg-white/35">
               ‹
             </button>
-            <button type="button" onClick={() => moveCarousel(1)} aria-label="Nächstes Lernthema" className="absolute right-0 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-neutral-950/95 text-xl text-white shadow-lg transition hover:scale-110 hover:border-white/40">
+            <button type="button" onClick={() => moveCarousel(1)} aria-label="Nächstes Lernthema" className="absolute right-0 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-white/20 text-xl text-neutral-900/90 shadow-lg backdrop-blur-sm transition hover:scale-110 hover:border-white/50 hover:bg-white/35">
               ›
             </button>
           </div>
