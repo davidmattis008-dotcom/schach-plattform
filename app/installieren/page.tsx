@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { markAppInstalled } from "@/lib/pwa-installation";
 
@@ -103,7 +102,6 @@ export default function InstallierenPage() {
   return (
     <main className="min-h-screen bg-[#000000] px-4 py-8 text-white sm:px-6 sm:py-12">
       <div className="mx-auto max-w-xl">
-        <Link href="/" className="text-sm text-slate-400 underline underline-offset-4 transition hover:text-white">← Zur Startseite</Link>
         <section className="mt-7 rounded-3xl border border-white/10 bg-[#0b0c0e] p-5 sm:p-8">
           <div className="flex flex-col items-center">
             <Image src="/logo.png" alt="ChessCage" width={76} height={76} className="h-16 w-16 rounded-xl object-cover sm:h-[4.5rem] sm:w-[4.5rem]" priority />
