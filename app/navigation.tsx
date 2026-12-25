@@ -295,7 +295,7 @@ export default function AppNavigation() {
             onClick={() => setDesktopMoreState({ pathname, expanded: !desktopMoreExpanded })}
             aria-expanded={desktopMoreExpanded}
             aria-controls="desktop-more-navigation"
-            className={`group hidden w-full items-center gap-3 rounded-lg px-4 py-3 text-sm transition-all duration-200 hover:translate-x-1 md:flex ${desktopMoreExpanded ? "bg-white/[0.05] font-bold text-[#e7c95c]" : "font-medium text-neutral-300 hover:bg-white/[0.04] hover:text-white"}`}
+            className={`group hidden w-full items-center gap-3 rounded-lg px-4 py-3 text-sm transition-all duration-200 hover:translate-x-1 md:flex ${desktopMoreExpanded ? "bg-white/[0.05] font-bold text-[#fffef9]" : "font-medium text-neutral-300 hover:bg-white/[0.04] hover:text-white"}`}
           >
             <span className="shrink-0 transition-transform duration-200 group-hover:scale-110">
               <MobileNavIcon kind="more" compact />
