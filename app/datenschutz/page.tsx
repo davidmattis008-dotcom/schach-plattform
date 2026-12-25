@@ -6,7 +6,6 @@ export const metadata: Metadata = {
   description: "Informationen zur Verarbeitung personenbezogener Daten auf der Schachplattform.",
 };
 
-const sectionClass = "rounded-2xl border border-white/10 bg-slate-900/60 p-5 sm:p-7";
 const sectionHeadingClass = "text-lg font-semibold tracking-tight text-white sm:text-xl";
 const bodyClass = "mt-3 text-sm leading-7 text-slate-300";
 
@@ -14,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <main className="min-h-screen bg-slate-950 px-5 py-10 text-slate-100 sm:px-8 sm:py-14">
       <article className="mx-auto max-w-4xl">
-        <header className="rounded-3xl border border-amber-300/15 bg-gradient-to-br from-amber-300/[0.08] via-slate-900/80 to-slate-950 p-6 shadow-2xl shadow-black/20 sm:p-9">
+        <header className="mb-8">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">CHESSCAGE · Datenschutz</p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Datenschutzhinweise</h1>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-300">
@@ -23,8 +22,8 @@ export default function PrivacyPage() {
           <p className="mt-5 text-xs font-medium text-slate-400">Zuletzt geändert: 25. Dezember 2026</p>
         </header>
 
-        <div className="mt-6 space-y-5">
-          <section className={sectionClass}>
+        <div className="space-y-8">
+          <section>
             <h2 className={sectionHeadingClass}>1. Verantwortlicher und Kontakt</h2>
             <address className={bodyClass + " not-italic"}>
               Verantwortlich: David Mattis Bickle<br />
@@ -39,7 +38,7 @@ export default function PrivacyPage() {
             </address>
           </section>
 
-          <section className={sectionClass}>
+          <section>
             <h2 className={sectionHeadingClass}>2. Verarbeitete Daten und Zwecke</h2>
             <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-slate-300 marker:text-amber-300">
               <li><strong className="text-slate-100">Konto und Anmeldung:</strong> E-Mail-Adresse und Authentifizierungsdaten werden über Supabase Auth verarbeitet, damit du ein Konto erstellen und geschützte Funktionen nutzen kannst.</li>
@@ -55,7 +54,7 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section className={sectionClass}>
+          <section>
             <h2 className={sectionHeadingClass}>3. Cookies, lokaler Speicher und Offline-Funktionen</h2>
             <p className={bodyClass}>
               Für die Anmeldung können technisch erforderliche Sitzungs- oder Authentifizierungs-Cookies von Supabase verwendet werden. Zusätzlich speichert die Website bestimmte Angaben im lokalen Browserspeicher (localStorage), darunter Taktik- und Lernfortschritt, lokale Partieverläufe, den Installationsstatus der App und die Kenntnisnahme dieser Datenschutzhinweise. Konto-Fortschritte und Partien können mit Supabase synchronisiert werden. Browserdaten auf deinem Gerät kannst du über die Einstellungen deines Browsers löschen.
@@ -65,7 +64,7 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section className={sectionClass}>
+          <section>
             <h2 className={sectionHeadingClass}>4. Empfänger und eingesetzte Anbieter</h2>
             <p className={bodyClass}>
               Supabase wird laut Anwendungscode für Authentifizierung, Datenbank, Community-Funktionen und Dateispeicherung verwendet. Im Repository ist außerdem OpenNext mit Cloudflare konfiguriert; die README nennt Vercel. Welcher Anbieter die öffentliche Produktionsseite tatsächlich hostet und ob weitere Anbieter für E-Mail, Monitoring oder Protokolle eingesetzt werden, ist noch offen.
@@ -75,7 +74,7 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section className={sectionClass}>
+          <section>
             <h2 className={sectionHeadingClass}>5. Speicherdauer und Löschung</h2>
             <p className={bodyClass}>
               Browserdaten bleiben auf deinem Gerät gespeichert, bis sie dort gelöscht werden. Konto-, Profil-, Nachrichten-, Support-, Partien- und Wertungsdaten werden in der Datenbank gespeichert, soweit sie für die jeweilige Funktion verarbeitet werden. Konkrete Speicher- und Löschfristen, die Behandlung von Sicherungskopien sowie ein festgelegter Ablauf zur Kontolöschung sind noch nicht bestätigt.
@@ -87,14 +86,14 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section className={sectionClass}>
+          <section>
             <h2 className={sectionHeadingClass}>6. Minderjährige</h2>
             <p className={bodyClass}>
               Eine Altersgrenze oder besondere Regelung für Minderjährige ist derzeit nicht bestätigt. Eine Altersabfrage ist im geprüften Registrierungsformular nicht vorhanden. Die Altersregelung muss vom Verantwortlichen festgelegt und rechtlich geprüft werden.
             </p>
           </section>
 
-          <section className={sectionClass}>
+          <section>
             <h2 className={sectionHeadingClass}>7. Deine Rechte</h2>
             <p className={bodyClass}>
               Im Rahmen der gesetzlichen Voraussetzungen kannst du Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen sowie einer Verarbeitung widersprechen. Eine erteilte Einwilligung kannst du mit Wirkung für die Zukunft widerrufen. Außerdem kannst du dich bei einer Datenschutzaufsichtsbehörde beschweren. Für Datenschutzanfragen erreichst du den Verantwortlichen unter{" "}
@@ -102,7 +101,7 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section className={sectionClass}>
+          <section>
             <h2 className={sectionHeadingClass}>8. Beta-Phase und Rückmeldungen</h2>
             <p className={bodyClass}>
               CHESSCAGE befindet sich in der Beta-Phase. Funktionen, Datenflüsse und Verfügbarkeit können sich ändern. Angemeldete Nutzer können Fehler oder Anmerkungen über den{" "}

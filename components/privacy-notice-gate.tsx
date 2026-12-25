@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -68,22 +69,25 @@ export function PrivacyNoticeGate() {
   if (authenticated || acknowledged) return null;
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto bg-slate-950/95 p-4 backdrop-blur-sm">
-      <section role="dialog" aria-modal="true" aria-labelledby="privacy-notice-title" className="my-auto w-full max-w-lg rounded-2xl border border-amber-400/40 bg-slate-900 p-6 text-slate-100 shadow-2xl sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-300">Datenschutz</p>
-        <h1 id="privacy-notice-title" className="mt-2 text-2xl font-semibold">Bitte lies unsere Datenschutzhinweise</h1>
+    <div className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto bg-black/95 p-4 backdrop-blur-sm">
+      <section role="dialog" aria-modal="true" aria-labelledby="privacy-notice-title" className="my-auto w-full max-w-lg rounded-3xl border border-slate-700 bg-[#000000] p-6 text-slate-100 shadow-2xl sm:p-8">
+        <div className="mb-5 flex items-center gap-3">
+          <Image src="/logo.png" alt="" width={36} height={36} className="h-9 w-9 shrink-0 rounded-lg bg-black object-cover" />
+          <span className="text-sm font-semibold tracking-[0.12em] text-white"><span>CHESS</span><span className="text-[#d4af37]">CAGE</span></span>
+        </div>
+        <h1 id="privacy-notice-title" className="text-2xl font-semibold tracking-tight">Bitte lies unsere Datenschutzhinweise</h1>
         <p className="mt-3 text-sm leading-6 text-slate-300">
           Für nicht angemeldete Besucher ist die Übersicht erst nach der Kenntnisnahme verfügbar. Das ist keine Einwilligung in eine optionale Datenverarbeitung.
         </p>
-        <Link href="/datenschutz" className="mt-5 inline-flex rounded-lg border border-slate-700 px-4 py-2.5 text-sm font-semibold text-amber-200 transition hover:border-amber-300">
+        <Link href="/datenschutz" className="mt-5 inline-flex rounded-lg border border-slate-700 bg-slate-950/50 px-4 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-slate-500 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
           Datenschutzhinweise öffnen
         </Link>
-        {storageWarning && <p role="status" className="mt-4 text-xs leading-5 text-amber-200">{storageWarning}</p>}
+        {storageWarning && <p role="status" className="mt-4 text-xs leading-5 text-slate-300">{storageWarning}</p>}
         <label className="mt-6 flex items-start gap-3 text-sm leading-5 text-slate-300">
-          <input type="checkbox" checked={checked} onChange={(event) => setChecked(event.target.checked)} className="mt-1 accent-amber-400" />
+          <input type="checkbox" checked={checked} onChange={(event) => setChecked(event.target.checked)} className="mt-1 accent-slate-100" />
           <span>Ich habe die Datenschutzhinweise gelesen und zur Kenntnis genommen.</span>
         </label>
-        <button type="button" onClick={acknowledge} disabled={!checked} className="mt-5 w-full rounded-lg bg-amber-400 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-40">
+        <button type="button" onClick={acknowledge} disabled={!checked} className="mt-5 w-full rounded-lg bg-white px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400">
           Gelesen – weiter
         </button>
       </section>
