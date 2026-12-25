@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { formatLastSeen } from "@/lib/format-last-seen";
 import { getProfileAvatarSrc } from "@/lib/profile-avatar";
 import { ProfileAvatarPlaceholder } from "@/components/profile-avatar-placeholder";
+import { FriendsNavIcon } from "@/components/friends-nav-icon";
 import { getCountryFlag, getCountryName } from "@/lib/profile-countries";
 import { createClient } from "@/lib/supabase/client";
 import {
@@ -228,9 +229,12 @@ export function HomeProfileFriends({
 
       {children}
 
-      <section aria-labelledby="friends-heading" className="rounded-2xl border border-[#d4af37]/20 bg-gradient-to-br from-[#101113]/95 to-[#090b0e]/95 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-5">
+      <section aria-labelledby="friends-heading" className="rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-5">
         <div className="flex items-center justify-between gap-3">
-          <h2 id="friends-heading" className="text-lg font-bold tracking-tight text-white">Freunde</h2>
+          <h2 id="friends-heading" className="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
+            <FriendsNavIcon compact />
+            Freunde
+          </h2>
           <Link href="/freunde" className="shrink-0 rounded-xl px-3 py-2 text-xs font-semibold text-neutral-300 transition hover:bg-white/[0.05] hover:text-[#e7c95c]">
             Alle ansehen <span aria-hidden="true">→</span>
           </Link>
@@ -252,29 +256,29 @@ export function HomeProfileFriends({
               const isOnline = lastSeen === "Gerade online";
               const profileDetails = [
                 friend.country_code
-                  ? { key: "country", value: `${getCountryFlag(friend.country_code)} ${getCountryName(friend.country_code)}` }
+                  ? { key: "country", value: getCountryFlag(friend.country_code), label: `Land: ${getCountryName(friend.country_code)}` }
                   : { key: "country", value: "Land —" },
                 { key: "dwz", value: `DWZ ${typeof friend.dwz === "number" ? friend.dwz : "—"}` },
                 { key: "fide-elo", value: `FIDE-Elo ${typeof friend.fide_elo === "number" ? friend.fide_elo : "—"}` },
               ];
               return (
                 <li key={friend.id}>
-                  <Link href={`/profile/${encodeURIComponent(friend.username)}`} className="group -mx-2 flex items-center gap-3 rounded-xl border border-transparent px-2 py-3 transition-colors hover:border-[#d4af37]/15 hover:bg-white/[0.035]">
+                  <Link href={`/profile/${encodeURIComponent(friend.username)}`} className="group -mx-2 flex items-center gap-3 rounded-xl bg-white/[0.05] px-2 py-3 transition-colors hover:bg-white/[0.08]">
                     {image
                       ? <AvatarImage src={image} alt="" className="h-11 w-11 shrink-0 rounded-full border border-[#d4af37]/15 bg-neutral-900 object-cover" />
                       : <ProfileAvatarPlaceholder className="h-11 w-11 shrink-0 rounded-full border border-[#d4af37]/15" />}
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-semibold text-neutral-100 transition-colors group-hover:text-white">{friend.username}</span>
-                      <span className="mt-1 flex items-center gap-1.5 text-[11px] text-neutral-500">
-                        <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${isOnline ? "bg-emerald-400" : "bg-neutral-600"}`} />
-                        <span>{lastSeen}</span>
-                      </span>
-                      <span className="mt-2 flex flex-wrap gap-1.5">
+                      <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-[#fffef9]">
                         {profileDetails.map((detail) => (
-                          <span key={detail.key} className="rounded-full border border-[#d4af37]/25 bg-[#d4af37]/[0.08] px-2.5 py-1 text-[11px] font-medium text-[#e7c95c]">
+                          <span key={detail.key} aria-label={"label" in detail ? detail.label : undefined} title={"label" in detail ? detail.label : undefined}>
                             {detail.value}
                           </span>
                         ))}
+                      </span>
+                      <span className="mt-1 flex items-center gap-1.5 text-[11px] text-neutral-500">
+                        <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${isOnline ? "bg-emerald-400" : "bg-neutral-600"}`} />
+                        <span>{lastSeen}</span>
                       </span>
                     </span>
                     <span aria-hidden="true" className="text-lg text-neutral-600 transition-transform group-hover:translate-x-1 group-hover:text-[#e7c95c]">›</span>
