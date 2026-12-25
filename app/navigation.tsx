@@ -18,8 +18,10 @@ function MobileNavIcon({ kind, compact = false }: { kind: MobileIconKind; compac
         <circle cx="14" cy="14" r="11.2" fill="#858c90" />
         <circle cx="14" cy="14" r="8.7" fill="#f4f5f5" />
         <circle cx="14" cy="14" r="10.7" stroke="#c4c9cb" strokeWidth=".8" />
-        <path d="M14 6.2 16.7 14 14 13l-2.7 1L14 6.2Z" fill="#b64f45" />
-        <path d="M14 21.8 11.3 14l2.7 1 2.7-1L14 21.8Z" fill="#a4aaad" />
+        <g transform="rotate(15 14 14)">
+          <path d="M14 6.2 16.7 14 14 13l-2.7 1L14 6.2Z" fill="#b64f45" />
+          <path d="M14 21.8 11.3 14l2.7 1 2.7-1L14 21.8Z" fill="#a4aaad" />
+        </g>
         <circle cx="14" cy="14" r="1.4" fill="#777e82" />
       </svg>
     );
@@ -60,9 +62,7 @@ function MobileNavIcon({ kind, compact = false }: { kind: MobileIconKind; compac
   }
   return (
     <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" className={iconSize}>
-      <circle cx="6.5" cy="14" r="2.1" fill="#f4f5f5" />
-      <circle cx="14" cy="14" r="2.1" fill="#f4f5f5" />
-      <circle cx="21.5" cy="14" r="2.1" fill="#f4f5f5" />
+      <path d="M5 7.2c4.9-.5 10.6.4 17.8-.1M5 14c5.7.3 10.5-.4 17.9.2M5.2 20.9c5.2-.4 11.4.3 17.5-.1" stroke="#f4f5f5" strokeWidth="3.2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -74,7 +74,6 @@ function MobileNavLink({ href, label, kind, active }: { href: string; label: str
       aria-current={active ? "page" : undefined}
       className={`group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 transition duration-200 ${active ? "bg-white/[0.05] text-[#fffef9]" : "text-white/80 hover:bg-white/[0.04] hover:text-white"}`}
     >
-      {active && <span aria-hidden="true" className="absolute top-1 h-0.5 w-5 rounded-full bg-[#d4af37]/70" />}
       <span><MobileNavIcon kind={kind} /></span>
       <span className={`text-[9px] font-bold tracking-[0.12em] ${active ? "text-[#fffef9]" : "text-white/80"}`}>{label}</span>
     </Link>
@@ -234,7 +233,6 @@ export default function AppNavigation() {
           aria-expanded={open}
           className={`group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 transition duration-200 ${moreActive ? "bg-white/[0.05] text-[#fffef9]" : "text-white/80 hover:bg-white/[0.04] hover:text-white"}`}
         >
-          {moreActive && <span aria-hidden="true" className="absolute top-1 h-0.5 w-5 rounded-full bg-[#d4af37]/70" />}
           <span className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110"><MobileNavIcon kind="more" /></span>
           <span className={`text-[9px] font-bold tracking-[0.12em] ${moreActive ? "text-[#fffef9]" : "text-white/80"}`}>MEHR</span>
         </button>
