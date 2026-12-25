@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#08090a">
+    <title>ChessCage – Offline</title>
+    <style>
+      :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #08090a; color: #f4f4f5; }
+      * { box-sizing: border-box; }
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; }
+      main { width: min(100%, 680px); }
+      .brand { color: #fff; font-size: .9rem; font-weight: 800; letter-spacing: .18em; text-decoration: none; }
+      .eyebrow { margin: 48px 0 12px; color: #e8cd75; font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+      h1 { max-width: 560px; margin: 0; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.08; letter-spacing: -.04em; }
+      p { color: #b8b9bb; line-height: 1.65; }
+      .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 28px 0; }
+      .links a { min-height: 48px; display: flex; align-items: center; border: 1px solid #303234; border-radius: 12px; padding: 12px 16px; color: #f4f4f5; font-weight: 700; text-decoration: none; }
+      .links a:hover, .links a:focus-visible { border-color: #e8cd75; outline: none; }
+      .note { border-left: 2px solid #e8cd75; padding-left: 14px; font-size: .9rem; }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="brand" href="/">CHESSCAGE</a>
+      <p class="eyebrow">Offline-Modus</p>
+      <h1>Kein Netz. Trainiere trotzdem weiter.</h1>
+      <p>Wenn diese Bereiche und ihre App-Dateien bereits gespeichert wurden, kannst du sie ohne Verbindung nutzen:</p>
+      <nav class="links" aria-label="Offline verfügbare Bereiche">
+        <a href="/lernen/inselwelt">Lernpfad</a>
+        <a href="/lernen/regeln">Schachregeln</a>
+        <a href="/lernen/endspiele">Endspiele</a>
+        <a href="/lernen/mattsetzen">Mattsetzen</a>
+        <a href="/taktik">Taktikaufgaben</a>
+        <a href="/analyse">Partie analysieren</a>
+        <a href="/bot?elo=1500&time=10&increment=0&color=white&custom=false">Gegen den Bot spielen</a>
+      </nav>
+      <p class="note">Dein Lernfortschritt und lokale Bot-Partien bleiben auf diesem Gerät. Angemeldete Konten synchronisieren lokale Änderungen, sobald die Verbindung zurückkehrt. Konto-, Vereins-, Chat- und Live-Partie-Funktionen benötigen Internet.</p>
+      <p>Falls ein Bereich nicht lädt, öffne ihn einmal mit Internet, damit ChessCage ihn speichern kann.</p>
+    </main>
+  </body>
+</html>
