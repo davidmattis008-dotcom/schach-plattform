@@ -341,7 +341,7 @@
   user-select: none;
   background:
     radial-gradient(ellipse at 50% -15%, rgb(255 255 255 / 12%), transparent 48%),
-    repeating-linear-gradient(170deg, transparent 0 15px, rgb(188 225 241 / 10%) 16px 17px, transparent 18px 31px),
+    repeating-radial-gradient(ellipse at 52% 118%, transparent 0 18px, rgb(188 225 241 / 8%) 19px 20px, transparent 21px 36px),
     linear-gradient(180deg, #286a89 0%, #15516f 55%, #0b3855 100%);
 }
 
@@ -351,29 +351,37 @@
   right: 4%;
   bottom: 0;
   height: 72%;
+  isolation: isolate;
 }
 
-.learning-preview-route {
+.learning-preview-map-lines {
   position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 58%;
-  height: 5px;
-  background: radial-gradient(circle, #f5d994 1.25px, transparent 1.8px) 0 50% / 13px 100% repeat-x;
-  transform: rotate(-5deg);
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
 
-.learning-preview-route::after {
-  position: absolute;
-  left: 0;
-  top: 1px;
-  width: 14%;
-  height: 3px;
-  border-radius: 999px;
-  background: #fff0bd;
-  box-shadow: 0 0 8px rgb(255 240 189 / 65%);
-  content: "";
-  animation: map-route-travel 5.2s ease-in-out infinite;
+.learning-preview-waves path {
+  fill: none;
+  stroke: rgb(194 229 241 / 20%);
+  stroke-width: 1.6px;
+}
+
+.learning-preview-waves .learning-preview-wind {
+  stroke: rgb(219 239 246 / 27%);
+  stroke-width: 1px;
+}
+
+.learning-preview-route-path {
+  fill: none;
+  stroke: #e34b43;
+  stroke-width: 3.5px;
+  stroke-dasharray: 5 16;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 2px rgb(52 14 15 / 55%));
 }
 
 .learning-preview-main {
@@ -384,9 +392,11 @@
   height: clamp(38px, 6.5vw, 56px);
   border: 1px solid rgb(255 229 184 / 90%);
   border-radius: 49% 51% 44% 56% / 55% 51% 49% 45%;
-  background: linear-gradient(160deg, #f2d39e 0%, #d8ad70 65%, #ba8752 100%);
+  background:
+    radial-gradient(circle at 22% 68%, rgb(132 91 53 / 24%) 0 1px, transparent 1.7px) 0 0 / 13px 10px,
+    radial-gradient(circle at 38% 32%, rgb(255 248 220 / 45%), transparent 48%),
+    linear-gradient(160deg, #f2d39e 0%, #d8ad70 65%, #ba8752 100%);
   box-shadow: 0 0 0 3px rgb(141 204 222 / 28%), 0 9px 15px rgb(0 0 0 / 32%);
-  animation: island-landmass-float 6.5s ease-in-out infinite;
 }
 
 .learning-preview-main::before,
@@ -412,13 +422,12 @@
 
 .learning-preview-main--left {
   left: 2%;
-  top: 23%;
+  top: 33%;
 }
 
 .learning-preview-main--right {
   right: 2%;
-  top: 13%;
-  animation-delay: -2.8s;
+  top: 20%;
 }
 
 .learning-preview-grass {
@@ -428,7 +437,9 @@
   width: 44%;
   height: 48%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at 55% 35%, #8daa59 0%, #5a7e43 62%, #45643a 100%);
+  background:
+    radial-gradient(circle at 28% 62%, rgb(35 61 34 / 28%) 0 1px, transparent 1.6px) 0 0 / 9px 7px,
+    radial-gradient(ellipse at 55% 35%, #9ab963 0%, #63864b 62%, #45643a 100%);
   transform: rotate(-8deg);
 }
 
@@ -436,34 +447,11 @@
   position: absolute;
   z-index: 4;
   left: 16%;
-  top: -33%;
-  width: 24px;
-  height: 30px;
+  top: -42%;
+  width: 30px;
+  height: 40px;
+  overflow: visible;
   filter: drop-shadow(0 2px 2px rgb(0 0 0 / 28%));
-}
-
-.learning-preview-palm::before {
-  position: absolute;
-  left: 10px;
-  bottom: 0;
-  width: 4px;
-  height: 21px;
-  border-radius: 5px;
-  background: linear-gradient(90deg, #8c5639, #c08450 55%, #70452f);
-  content: "";
-  transform: rotate(7deg);
-  transform-origin: bottom;
-}
-
-.learning-preview-palm::after {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 25px;
-  height: 14px;
-  background: linear-gradient(180deg, #91b84c, #4e803d);
-  clip-path: polygon(50% 74%, 0 12%, 39% 45%, 28% 0, 53% 40%, 74% 3%, 65% 47%, 100% 19%, 75% 68%);
-  content: "";
 }
 
 .learning-preview-sign {
@@ -500,7 +488,7 @@
 
 .learning-preview-main--right .learning-preview-palm {
   left: 72%;
-  top: -29%;
+  top: -38%;
 }
 
 .learning-preview-main--right .learning-preview-sign {
@@ -512,6 +500,16 @@
   left: 39%;
 }
 
+.learning-preview-treasure {
+  position: absolute;
+  z-index: 6;
+  left: 47%;
+  top: 40%;
+  width: clamp(20px, 3.2vw, 30px);
+  height: auto;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 38%));
+}
+
 .learning-preview-small {
   position: absolute;
   z-index: 3;
@@ -519,20 +517,20 @@
   height: clamp(13px, 3vw, 22px);
   border: 1px solid rgb(255 225 184 / 78%);
   border-radius: 58% 42% 55% 45%;
-  background: radial-gradient(ellipse at 55% 35%, #78934f 0 25%, #e6c48f 27% 70%, #bc8f5e 100%);
+  background:
+    radial-gradient(circle at 24% 70%, rgb(132 91 53 / 24%) 0 1px, transparent 1.5px) 0 0 / 9px 7px,
+    radial-gradient(ellipse at 55% 35%, #88a958 0 23%, #e6c48f 26% 70%, #bc8f5e 100%);
   box-shadow: 0 0 0 2px rgb(141 204 222 / 24%), 0 7px 10px rgb(0 0 0 / 28%);
-  animation: island-landmass-float 5s ease-in-out infinite;
 }
 
-.learning-preview-small--one { left: 28%; top: 52%; }
+.learning-preview-small--one { left: 28%; top: 18%; }
 .learning-preview-small--two {
   left: 47%;
   top: 43%;
-  width: clamp(30px, 5vw, 42px);
-  height: clamp(19px, 3.2vw, 28px);
-  animation-delay: -1.4s;
+  width: clamp(36px, 6vw, 52px);
+  height: clamp(24px, 4vw, 32px);
 }
-.learning-preview-small--three { right: 28%; top: 49%; animation-delay: -2.7s; }
+.learning-preview-small--three { right: 28%; top: 34%; }
 
 .learning-preview-character {
   position: absolute;
@@ -542,7 +540,6 @@
   width: 18px;
   height: 33px;
   filter: drop-shadow(0 4px 4px rgb(0 0 0 / 38%));
-  animation: companion-hop 3.8s ease-in-out infinite;
 }
 
 .learning-preview-character__head {
@@ -596,7 +593,6 @@
   height: 24px;
   border-radius: 2px;
   background: linear-gradient(90deg, #8e623e, #d2a66b);
-  animation: flag-pulse 2.6s ease-in-out infinite;
 }
 
 .learning-preview-flag span {
