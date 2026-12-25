@@ -6,9 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { useAdminCenter } from "@/components/admin-center-provider";
 import { HomeHeaderActionButton, HomeHeaderPanelView, type HomeHeaderPanel } from "@/components/home-header-actions";
 import { InstallAppLink } from "@/components/install-app-link";
+import { createClient } from "@/lib/supabase/client";
+import { getProfileAvatarSrc } from "@/lib/profile-avatar";
 
-type MenuItem = { label: string; href: string };
-type MobileIconKind = "start" | "analysis" | "tactics" | "training" | "more";
+type SupplementalIconKind = "friends" | "profile" | "settings" | "imprint";
+type MenuItem = { label: string; href: string; icon?: SupplementalIconKind };
+type MobileIconKind = "start" | "analysis" | "tactics" | "training" | "friends" | "more";
 
 function MobileNavIcon({ kind, compact = false }: { kind: MobileIconKind; compact?: boolean }) {
   const iconSize = compact ? "h-5 w-5" : "h-7 w-7";
@@ -46,7 +49,7 @@ function MobileNavIcon({ kind, compact = false }: { kind: MobileIconKind; compac
       </svg>
     );
   }
-  if (kind === "training") {
+  if (kind === "friends") {
     return (
       <svg aria-hidden="true" viewBox="0 0 40 32" fill="none" className={compact ? "h-5 w-6" : "h-7 w-9"}>
         <path d="M3 29c.4-5 3.3-7.8 7.7-7.8 4.5 0 7.4 2.8 7.8 7.8H3Z" fill="currentColor" fillOpacity=".8" />
@@ -60,9 +63,90 @@ function MobileNavIcon({ kind, compact = false }: { kind: MobileIconKind; compac
       </svg>
     );
   }
+  if (kind === "training") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 40 32" fill="none" className={compact ? "h-5 w-6" : "h-7 w-9"}>
+        <path d="M3 29c.5-5.1 3.3-7.9 7.8-7.9 4.5 0 7.4 2.8 7.8 7.9H3Z" fill="#858c90" />
+        <path d="M5.5 13c0-5 2-8 5.4-8s5.4 3 5.4 8-2 7.8-5.4 7.8-5.4-2.8-5.4-7.8Z" fill="#d8b18f" />
+        <path d="M5.1 12.3C5.2 7.1 7.1 4 10.9 4c3.3 0 5.1 2.5 5.4 6.8-2.4-.7-4.1-2-5.2-4-1.1 2.4-3.1 4.2-6 5.5Z" fill="#62462f" />
+        <path d="M21 5.5h13a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-4.2 4v-4h-3.8a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3Z" fill="#d9ddde" />
+        <path d="M26.2 10.2a2.2 2.2 0 1 1 3.6 1.7c-1.1.8-1.7 1.1-1.7 2.2m.1 2.4h.1" stroke="#50575a" strokeWidth="1.7" strokeLinecap="round" />
+        <path d="M8.8 14h.1m4.3 0h.1" stroke="#493a31" strokeWidth="1.3" strokeLinecap="round" />
+      </svg>
+    );
+  }
   return (
     <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" className={iconSize}>
       <path d="M5 7.2c4.9-.5 10.6.4 17.8-.1M5 14c5.7.3 10.5-.4 17.9.2M5.2 20.9c5.2-.4 11.4.3 17.5-.1" stroke="#f4f5f5" strokeWidth="3.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function ProfileNavIcon() {
+  const [avatarSrc, setAvatarSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    async function loadAvatar() {
+      try {
+        const supabase = createClient();
+        const { data: { user }, error: authError } = await supabase.auth.getUser();
+        if (authError) throw authError;
+        if (!user) return;
+        const { data, error } = await supabase
+          .from("profiles")
+          .select("avatar_url")
+          .eq("id", user.id)
+          .maybeSingle();
+        if (error) throw error;
+        if (active) setAvatarSrc(getProfileAvatarSrc(user.id, data?.avatar_url));
+      } catch (error) {
+        console.error("Profilbild für die Navigation konnte nicht geladen werden:", error);
+      }
+    }
+    void loadAvatar();
+    return () => { active = false; };
+  }, []);
+
+  if (avatarSrc) {
+    return (
+      // The avatar helper returns either a same-origin proxy URL or a user-provided HTTPS URL.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={avatarSrc}
+        alt=""
+        aria-hidden="true"
+        onError={() => setAvatarSrc(null)}
+        className="h-5 w-5 rounded-full border border-white/20 object-cover"
+      />
+    );
+  }
+
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
+      <circle cx="12" cy="12" r="11" fill="#555c60" />
+      <circle cx="12" cy="8.5" r="3.5" fill="#aeb4b6" />
+      <path d="M5 20c.5-4 2.8-6 7-6s6.5 2 7 6H5Z" fill="#aeb4b6" />
+    </svg>
+  );
+}
+
+function SupplementalNavIcon({ kind }: { kind: SupplementalIconKind }) {
+  if (kind === "friends") return <MobileNavIcon kind="friends" compact />;
+  if (kind === "profile") return <ProfileNavIcon />;
+  if (kind === "settings") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
+        <path d="m10 2 4-.1.7 2.5c.7.2 1.3.5 1.9.8l2.3-1.1 2.8 2.8-1.1 2.3c.4.6.7 1.2.9 1.9l2.5.7v4l-2.5.7c-.2.7-.5 1.3-.9 1.9l1.1 2.3-2.8 2.8-2.3-1.1c-.6.4-1.2.7-1.9.9L14 23h-4l-.7-2.5c-.7-.2-1.3-.5-1.9-.9l-2.3 1.1-2.8-2.8 1.1-2.3c-.4-.6-.7-1.2-.9-1.9L1 13v-4l2.5-.7c.2-.7.5-1.3.9-1.9L3.3 4.1l2.8-2.8 2.3 1.1c.6-.4 1.2-.7 1.9-.9L10 2Z" fill="#c5cacc" transform="translate(1 0) scale(.92)" />
+        <circle cx="12" cy="12" r="3.4" fill="#262a2c" />
+      </svg>
+    );
+  }
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
+      <path d="M5 2.5h9l5 5V21H5V2.5Z" fill="#f4f5f5" />
+      <path d="M14 2.5v5h5" fill="#c5cacc" />
+      <path d="M8 11c2-1.5 4 .9 6-.5s2.5-.7 3.5-.4M8 14.5c2-1.5 4 .9 6-.5s2.5-.7 3.5-.4M8 18c2-1.5 4 .9 6-.5s2.5-.7 3.5-.4" stroke="#81888c" strokeWidth="1.2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -147,7 +231,14 @@ export default function AppNavigation() {
         aria-current={active ? "page" : undefined}
         className={`group flex items-center justify-between rounded-lg px-4 py-2.5 text-sm transition-all duration-200 hover:translate-x-1 ${nested ? "ml-3 border-l border-white/10 pl-4" : ""} ${active ? "font-bold text-[#e7c95c]" : "font-medium text-neutral-300 hover:bg-white/[0.04] hover:text-white"}`}
       >
-        {item.label}
+        <span className="flex min-w-0 items-center gap-3">
+          {item.icon && (
+            <span className="grid h-6 w-6 shrink-0 place-items-center">
+              <SupplementalNavIcon kind={item.icon} />
+            </span>
+          )}
+          <span>{item.label}</span>
+        </span>
         {active && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#d4af37]/70" />}
       </Link>
     );
@@ -155,11 +246,11 @@ export default function AppNavigation() {
 
   const supplementalNavigation = (
     <>
-      {navLink({ label: "Freunde", href: "/freunde" })}
-      {navLink({ label: "Profil", href: "/profile" })}
-      {navLink({ label: "Einstellungen", href: "/einstellungen" })}
+      {navLink({ label: "Freunde", href: "/freunde", icon: "friends" })}
+      {navLink({ label: "Profil", href: "/profile", icon: "profile" })}
+      {navLink({ label: "Einstellungen", href: "/einstellungen", icon: "settings" })}
       <div className="mt-2 border-t border-white/10 pt-2">
-        {navLink({ label: "Impressum", href: "/impressum" })}
+        {navLink({ label: "Impressum", href: "/impressum", icon: "imprint" })}
       </div>
       <div className="mt-2 border-t border-white/10 pt-2">
         <InstallAppLink className="flex items-center justify-between rounded-lg px-4 py-2.5 text-sm font-medium text-neutral-300 transition-colors hover:bg-white/[0.04] hover:text-white">App installieren</InstallAppLink>
