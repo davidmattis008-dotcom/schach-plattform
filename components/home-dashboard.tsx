@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type TouchEvent, type TransitionEvent, type WheelEvent } from "react";
 import { HomeProfileFriends } from "@/components/home-profile-friends";
 import { LearningPathHomeCard } from "@/components/learning-path-home-card";
@@ -437,6 +438,35 @@ function LearningCardView({
       {matePatterns}
       {contents}
     </div>
+  );
+}
+
+export function TrainingCourseCards() {
+  return (
+    <nav aria-label="Trainingsbereiche" className="grid gap-3 sm:grid-cols-2">
+      {learningCards.map((card, index) => {
+        const cardView = (
+          <LearningCardView
+            card={card}
+            index={index}
+            progress={null}
+            total={0}
+            active
+          />
+        );
+        return card.href
+          ? (
+              <Link
+                key={card.title}
+                href={card.href}
+                className="block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d4af37]"
+              >
+                {cardView}
+              </Link>
+            )
+          : <div key={card.title}>{cardView}</div>;
+      })}
+    </nav>
   );
 }
 
