@@ -15,28 +15,29 @@ function MobileNavIcon({ kind, compact = false }: { kind: MobileIconKind; compac
   if (kind === "start") {
     return (
       <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" className={iconSize}>
-        <path d="M4 14h17M15 7l7 7-7 7" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M4 8v12" stroke="currentColor" strokeOpacity=".55" strokeWidth="2.6" strokeLinecap="round" />
+        <path d="M4.5 14.4c4.5-.4 10.9-.2 18.2.1" stroke="#a9852c" strokeWidth="3.2" strokeLinecap="round" />
+        <path d="M13.5 6.5c2.6 2.5 5.2 5 9.2 7.8-3.8 2.4-6.5 4.8-9 7.4" stroke="#e0bd4e" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M4.3 8.2v12.1" stroke="#d1b45b" strokeWidth="2.4" strokeLinecap="round" />
       </svg>
     );
   }
   if (kind === "analysis") {
     return (
       <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" className={iconSize}>
-        <circle cx="12" cy="12" r="7" stroke="currentColor" strokeWidth="2.6" />
-        <path d="m17.5 17.5 6 6" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="12" cy="12" r="2" fill="currentColor" fillOpacity=".55" />
+        <path d="M18.5 16.6a8.1 8.1 0 1 1-1.7-11.3 8.1 8.1 0 0 1 1.7 11.3Z" fill="#d6b44e" />
+        <path d="M7.2 13.2a5.7 5.7 0 0 1 7.2-6.8" stroke="#fff0b7" strokeWidth="1.4" strokeLinecap="round" />
+        <path d="m17.5 17.4 6.1 6.2c1.2 1.3 3.2-.6 2-1.9l-6.1-6.2-2 1.9Z" fill="#99752a" />
+        <path d="m19 18.8 4.6 4.7" stroke="#e7c95c" strokeWidth="1.2" strokeLinecap="round" />
       </svg>
     );
   }
   if (kind === "tactics") {
     return (
       <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" className={iconSize}>
-        <g transform="rotate(-12 14 14)">
-          <rect x="4" y="4" width="20" height="20" rx="2" stroke="currentColor" strokeWidth="1.7" />
-          <path d="M9 4v20M14 4v20M19 4v20M4 9h20M4 14h20M4 19h20" stroke="currentColor" strokeOpacity=".8" strokeWidth="1" />
-          <path d="M4 4h5v5H4zM14 4h5v5h-5zM9 9h5v5H9zM19 9h5v5h-5zM4 14h5v5H4zM14 14h5v5h-5zM9 19h5v5H9zM19 19h5v5h-5z" fill="currentColor" fillOpacity=".35" />
-        </g>
+        <path d="m5 6.2 15.6-2.1 2.8 17.4-15.6 2.2L5 6.2Z" fill="#c4a64b" />
+        <path d="m7.1 7.8 3.4-.5.5 3.5-3.4.5-.5-3.5Zm6.8-1 3.4-.5.5 3.5-3.4.5-.5-3.5Zm3.4 3 3.4-.5.5 3.5-3.4.5-.5-3.5Zm-6.8 1 3.4-.5.5 3.5-3.4.5-.5-3.5Zm-2.4 4 3.4-.5.5 3.5-3.4.5-.5-3.5Zm6.8-1 3.4-.5.5 3.5-3.4.5-.5-3.5Zm-2.4 4 3.4-.5.5 3.5-3.4.5-.5-3.5Z" fill="#25251f" />
+        <path d="m5 6.2 15.6-2.1 2.8 17.4-15.6 2.2L5 6.2Z" stroke="#edcf72" strokeWidth="1.1" strokeLinejoin="round" />
+        <path d="m7.1 7.8 15.6-2.1M7.7 11.3l15.6-2.1M8.3 14.8 23.9 12M8.8 18.3l15.6-2.1M9.4 21.8 25 19.7M10.5 5.5l2.8 17.4m1.1-17.9 2.8 17.4m1.1-17.9 2.8 17.4" stroke="#f4e4ae" strokeOpacity=".45" strokeWidth=".55" />
       </svg>
     );
   }
@@ -56,10 +57,8 @@ function MobileNavIcon({ kind, compact = false }: { kind: MobileIconKind; compac
   }
   return (
     <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" className={iconSize}>
-      <path d="M5 7h18M5 14h18M5 21h18" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
-      <circle cx="5" cy="7" r="1.6" fill="currentColor" fillOpacity=".7" />
-      <circle cx="5" cy="14" r="1.6" fill="currentColor" />
-      <circle cx="5" cy="21" r="1.6" fill="currentColor" fillOpacity=".4" />
+      <path d="M5 7.2c4.9-.5 10.6.4 17.8-.1M5 14c5.7.3 10.5-.4 17.9.2M5.2 20.9c5.2-.4 11.4.3 17.5-.1" stroke="#d8b650" strokeWidth="3" strokeLinecap="round" />
+      <path d="M6 6.4c4.2-.3 8.2.3 11.4.1M6.1 13.3c4.4.5 7.1-.2 10.1.1" stroke="#f2dc91" strokeOpacity=".72" strokeWidth=".8" strokeLinecap="round" />
     </svg>
   );
 }
@@ -72,7 +71,7 @@ function MobileNavLink({ href, label, kind, active }: { href: string; label: str
       className={`group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 transition duration-200 ${active ? "bg-white/[0.05] text-[#e7c95c]" : "text-neutral-300 hover:bg-white/[0.04] hover:text-white"}`}
     >
       {active && <span aria-hidden="true" className="absolute top-1 h-0.5 w-5 rounded-full bg-[#d4af37]/70" />}
-      <span className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110"><MobileNavIcon kind={kind} /></span>
+      <span><MobileNavIcon kind={kind} /></span>
       <span className={`text-[9px] font-bold tracking-[0.12em] ${active ? "text-[#e7c95c]" : "text-neutral-500"}`}>{label}</span>
     </Link>
   );
@@ -83,9 +82,9 @@ function DesktopNavLink({ href, label, kind, active }: { href: string; label: st
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`group flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition-all duration-200 hover:translate-x-1 ${active ? "bg-white/[0.05] font-bold text-[#e7c95c]" : "font-medium text-neutral-300 hover:bg-white/[0.04] hover:text-white"}`}
+      className={`group flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition-colors duration-200 ${active ? "bg-white/[0.05] font-bold text-[#e7c95c]" : "font-medium text-neutral-300 hover:bg-white/[0.04] hover:text-white"}`}
     >
-      <span className="shrink-0 transition-transform duration-200 group-hover:scale-110">
+      <span className="shrink-0">
         <MobileNavIcon kind={kind} compact />
       </span>
       <span className="tracking-[0.12em]">{label}</span>
