@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { markAppInstalled } from "@/lib/pwa-installation";
 
@@ -11,7 +12,7 @@ type InstallPromptEvent = Event & {
 
 type Platform = "apple-mobile" | "android" | "windows" | "mac";
 
-function PlatformIcon({ kind }: { kind: Platform | "safari" | "chrome" | "edge" | "browser" }) {
+function PlatformIcon({ kind }: { kind: Platform }) {
   if (kind === "apple-mobile" || kind === "mac") {
     return (
       <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6">
@@ -37,74 +38,37 @@ function PlatformIcon({ kind }: { kind: Platform | "safari" | "chrome" | "edge" 
       </svg>
     );
   }
-  if (kind === "safari") {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6">
-        <circle cx="12" cy="12" r="9.2" fill="#9dd9f4" stroke="#e7f6fc" strokeWidth="1" />
-        <circle cx="12" cy="12" r="7.2" fill="none" stroke="#247aaa" strokeWidth=".8" />
-        <path d="m15.8 7.4-2.2 5.4-5.4 3.8 2.2-5.4 5.4-3.8Z" fill="#ec4545" />
-        <path d="m8.2 16.6 2.2-5.4 5.4-3.8-2.2 5.4-5.4 3.8Z" fill="#f8fbfd" />
-        <circle cx="12" cy="12" r="1" fill="#263746" />
-      </svg>
-    );
-  }
-  if (kind === "chrome") {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6">
-        <circle cx="12" cy="12" r="10" fill="#fbbc05" />
-        <path d="M2.7 7A10 10 0 0 1 21.2 6H11.5a5.5 5.5 0 0 0-4.8 2.8L12 17.2 7.3 21A10 10 0 0 1 2.7 7Z" fill="#ea4335" />
-        <path d="M21.2 6a10 10 0 0 1-8.1 16H7.3l4.8-8.3A5.5 5.5 0 0 0 12 12c0-1.8-.9-3.4-2.2-4.4L21.2 6Z" fill="#34a853" />
-        <circle cx="12" cy="12" r="4.1" fill="#f8fafc" />
-        <circle cx="12" cy="12" r="3.2" fill="#4285f4" />
-      </svg>
-    );
-  }
-  if (kind === "edge") {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6">
-        <path fill="#18b6a4" d="M21.7 15.2c-.3 4.2-3.9 6.8-8.9 6.8-5.7 0-9.7-3.8-9.7-9.2 0-5.1 3.8-9.8 9.7-10.5 4.5-.5 8.4 2.2 9.2 6.4-1.6-1.8-4-2.8-6.8-2.5-3.9.4-6.5 3.3-6.5 6.7 0 2.3 1.6 3.8 3.7 3.8 1.8 0 3.1-.8 4.2-2.5l5.1 1Z" />
-        <path fill="#1976d2" d="M4.4 13.8c.5-2.7 2.8-4.7 6-5.2 3.4-.6 7.4.6 11.6 3.7.3 1 .4 1.9.3 2.9l-5.1-1c-1.1 1.7-2.4 2.5-4.2 2.5-2.1 0-3.7-1.5-3.7-3.8v-.1c-1.8-.1-3.4.3-4.9 1Z" />
-      </svg>
-    );
-  }
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6">
-      <rect x="2.5" y="4" width="19" height="15" rx="2.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M3 7h18" stroke="currentColor" strokeWidth="1.4" />
-      <circle cx="5.4" cy="5.5" r=".6" fill="currentColor" />
-      <circle cx="7.5" cy="5.5" r=".6" fill="currentColor" />
-    </svg>
-  );
+  return null;
 }
 
-const platforms: { id: Platform; label: string; browsers: { id: "safari" | "chrome" | "edge" | "browser"; label: string; href: string; target?: "_blank" }[] }[] = [
+const platforms: { id: Platform; label: string; actions: { label: string; href: string; target?: "_blank" }[] }[] = [
   {
     id: "apple-mobile",
     label: "iPhone / iPad",
-    browsers: [{ id: "safari", label: "Safari öffnen", href: "x-safari-https://www.chesscage.com/installieren" }],
+    actions: [{ label: "Safari öffnen", href: "x-safari-https://www.chesscage.com/installieren" }],
   },
   {
     id: "android",
     label: "Android",
-    browsers: [{ id: "chrome", label: "Chrome öffnen", href: "intent://www.chesscage.com/installieren#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fwww.chesscage.com%2Finstallieren;end" }],
+    actions: [{ label: "Chrome öffnen", href: "intent://www.chesscage.com/installieren#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fwww.chesscage.com%2Finstallieren;end" }],
   },
   {
     id: "windows",
     label: "Windows",
-    browsers: [{ id: "edge", label: "Microsoft Edge öffnen", href: "microsoft-edge:https://www.chesscage.com/installieren" }],
+    actions: [{ label: "Microsoft Edge öffnen", href: "microsoft-edge:https://www.chesscage.com/installieren" }],
   },
   {
     id: "mac",
     label: "Mac",
-    browsers: [
-      { id: "safari", label: "Safari öffnen", href: "https://www.chesscage.com/installieren", target: "_blank" },
-      { id: "browser", label: "Browser öffnen", href: "https://www.chesscage.com/installieren", target: "_blank" },
+    actions: [
+      { label: "Safari öffnen", href: "https://www.chesscage.com/installieren", target: "_blank" },
+      { label: "Browser öffnen", href: "https://www.chesscage.com/installieren", target: "_blank" },
     ],
   },
 ];
 
-const platformButtonClass = "flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-4 py-3 text-left font-semibold text-neutral-100 transition hover:border-[#d4af37]/40 hover:bg-white/[0.05]";
-const browserButtonClass = "flex w-full items-center gap-3 rounded-lg border border-white/10 bg-black px-3 py-3 text-sm font-semibold text-neutral-100 transition hover:border-[#d4af37]/40 hover:bg-white/[0.04]";
+const platformButtonClass = "flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-4 py-3 text-left font-semibold text-neutral-100 transition-colors hover:bg-white/[0.04] hover:text-white";
+const actionButtonClass = "flex w-full items-center justify-center rounded-lg border border-white/10 bg-black px-3 py-3 text-sm font-semibold text-neutral-100 transition-colors hover:bg-white/[0.04] hover:text-white";
 
 export default function InstallierenPage() {
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
@@ -139,6 +103,7 @@ export default function InstallierenPage() {
   return (
     <main className="min-h-screen bg-[#000000] px-4 py-8 text-white sm:px-6 sm:py-12">
       <div className="mx-auto max-w-xl">
+        <Link href="/" className="text-sm text-slate-400 underline underline-offset-4 transition hover:text-white">← Zur Startseite</Link>
         <section className="mt-7 rounded-3xl border border-white/10 bg-[#0b0c0e] p-5 sm:p-8">
           <div className="flex flex-col items-center">
             <Image src="/logo.png" alt="ChessCage" width={76} height={76} className="h-16 w-16 rounded-xl object-cover sm:h-[4.5rem] sm:w-[4.5rem]" priority />
@@ -164,22 +129,20 @@ export default function InstallierenPage() {
                   </button>
                   {expanded && (
                     <div className="space-y-2 border-t border-white/[0.08] bg-white/[0.015] p-3">
-                      {platform.browsers.map((browser) => (
+                      {platform.actions.map((action) => (
                         <a
-                          key={browser.id}
-                          href={browser.href}
-                          target={browser.target}
-                          rel={browser.target ? "noreferrer" : undefined}
-                          className={browserButtonClass}
+                          key={action.label}
+                          href={action.href}
+                          target={action.target}
+                          rel={action.target ? "noreferrer" : undefined}
+                          className={actionButtonClass}
                         >
-                          <PlatformIcon kind={browser.id} />
-                          <span>{browser.label}</span>
+                          {action.label}
                         </a>
                       ))}
                       {installPrompt && platform.id !== "apple-mobile" && (
-                        <button type="button" onClick={installApp} className={browserButtonClass}>
-                          <span className="grid h-6 w-6 place-items-center rounded-md bg-white text-sm font-bold text-black" aria-hidden="true">↓</span>
-                          <span>Hole dir ChessCage also App!</span>
+                        <button type="button" onClick={installApp} className={actionButtonClass}>
+                          Hole dir ChessCage also App!
                         </button>
                       )}
                     </div>
