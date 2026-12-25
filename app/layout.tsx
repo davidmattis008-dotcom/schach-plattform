@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   title: "CHESSCAGE – Schachtraining und Partienanalyse",
   description: "Analysiere deine Partien, trainiere gezielt und organisiere Schachtraining für deinen Verein.",
   icons: {
-    icon: "/favicon.ico?v=10",
-    apple: [{ url: "/chess-logo-180.png?v=11", sizes: "180x180", type: "image/png" }],
+    icon: "/chess-logo-512.png?v=12",
+    apple: [{ url: "/chess-logo-180.png?v=12", sizes: "180x180", type: "image/png" }],
   },
 };
 

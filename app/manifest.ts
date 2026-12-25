@@ -13,25 +13,25 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#000000",
     icons: [
       {
-        src: "/chess-logo-192.png?v=11",
+        src: "/chess-logo-192.png?v=12",
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/chess-logo-512.png?v=11",
+        src: "/chess-logo-512.png?v=12",
         sizes: "512x512",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/chess-logo-192-maskable.png?v=11",
+        src: "/chess-logo-192-maskable.png?v=12",
         sizes: "192x192",
         type: "image/png",
         purpose: "maskable",
       },
       {
-        src: "/chess-logo-512-maskable.png?v=11",
+        src: "/chess-logo-512-maskable.png?v=12",
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",
