@@ -12,10 +12,19 @@ const socialProfiles = [
 
 function CommunityIcon() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-      <circle cx="9" cy="8" r="3" fill="#f5f5f5" fillOpacity=".12" stroke="#f5f5f5" strokeWidth="1.7" />
-      <circle cx="17" cy="9" r="2.3" fill="#f5f5f5" fillOpacity=".12" stroke="#f5f5f5" strokeWidth="1.6" />
-      <path d="M3.5 19c.4-3 2.2-4.5 5.5-4.5s5.1 1.5 5.5 4.5M14.4 15c3.4-.7 5.4.7 6.1 3.5" stroke="#f5f5f5" strokeWidth="1.7" strokeLinecap="round" />
+    <svg aria-hidden="true" viewBox="0 0 40 32" fill="none" className="h-6 w-7">
+      <path d="M4 29c.5-5.1 3.4-8 8-8 4.7 0 7.5 2.9 8 8H4Z" fill="#b99b64" />
+      <path d="M6.5 13c0-5.1 2.3-8.2 6-8.2s6 3.1 6 8.2-2.3 8-6 8-6-2.9-6-8Z" fill="#d9aa83" />
+      <path d="M6.1 12.3c.1-5.1 2.3-8.4 6.4-8.4 3.6 0 5.8 2.5 6 6.8-2.6-.7-4.5-2.1-5.7-4.1-1.2 2.5-3.3 4.4-6.7 5.7Z" fill="#604632" />
+      <path d="M9.4 14h.1m5.5 0h.1" stroke="#49352a" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M11 17c.9.7 2 .7 2.9 0" stroke="#9a6654" strokeWidth="1" strokeLinecap="round" />
+
+      <path d="M20 29c.5-5.2 3.4-8.2 8-8.2s7.5 3 8 8.2H20Z" fill="#797e70" />
+      <path d="M22.3 13c0-5.4 2.2-8.5 6.1-8.5 3.7 0 6.1 3.1 6.1 8.5 0 4.9-2.4 8-6.1 8-3.9 0-6.1-3.1-6.1-8Z" fill="#efc39f" />
+      <path d="M21.8 13.2c-.8-6.7 1.5-11 6.5-11 4.8 0 7.1 4 6.5 11-2.9-1.7-5-4-6.3-7-1.5 3.2-3.7 5.4-6.7 7Z" fill="#d9bb73" />
+      <path d="M25.1 14h.1m5.5 0h.1" stroke="#5a4536" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M26.7 17c.9.7 2 .7 2.9 0" stroke="#b67865" strokeWidth="1" strokeLinecap="round" />
+      <path d="M8 24.1c2.2 1.2 5.5 1.2 7.7 0m7.1.3c2.3 1 5.4 1 7.6-.1" stroke="#e2d3af" strokeOpacity=".8" strokeWidth=".8" />
     </svg>
   );
 }
@@ -23,8 +32,9 @@ function CommunityIcon() {
 function NewsIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-      <path d="M6 17V10a6 6 0 0 1 12 0v7l2 2H4l2-2Z" fill="#d4af37" fillOpacity=".18" stroke="#d4af37" strokeWidth="1.7" strokeLinejoin="round" />
-      <path d="M10 21h4M12 2V1" stroke="#f5f5f5" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M12 2.5c-4.2 0-6.5 3-6.5 7.2v5.2c0 .7-.3 1.2-.8 1.8l-1.1 1.2c-.5.6-.1 1.5.7 1.5h15.4c.8 0 1.2-.9.7-1.5l-1.1-1.2c-.5-.6-.8-1.1-.8-1.8V9.7c0-4.2-2.3-7.2-6.5-7.2Z" fill="#e0bd4e" />
+      <path d="M9.3 21c.5 1 1.4 1.5 2.7 1.5s2.2-.5 2.7-1.5H9.3Z" fill="#e0bd4e" />
+      <path d="M8 7.1c.8-1.1 2-1.7 3.6-1.8" stroke="#fff4c9" strokeOpacity=".8" strokeWidth="1.2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -73,9 +83,9 @@ export function HomeHeaderActionButton({
       onClick={onClick}
       aria-label={`${label} öffnen`}
       aria-haspopup="dialog"
-      className={`group flex shrink-0 items-center justify-center gap-1 rounded-lg text-neutral-200 transition hover:bg-white/[0.06] hover:text-white ${compact ? "h-8 w-8" : "min-w-0 flex-col px-1 py-1"} ${className}`}
+      className={`home-header-action group flex shrink-0 items-center justify-center gap-1 text-neutral-200 transition-colors hover:text-white ${compact ? "h-8 w-8" : "min-w-0 flex-col px-1 py-1"} ${className}`}
     >
-      <span className="transition-transform duration-200 group-hover:-translate-y-0.5">
+      <span className="home-header-action__icon">
         {panel === "socials" ? <CommunityIcon /> : <NewsIcon />}
       </span>
       {!compact && <span className="text-[8px] font-bold tracking-[0.1em]">{label}</span>}
@@ -103,9 +113,9 @@ export function HomeHeaderPanelView({
   const heading = panel === "socials" ? "ChessCage auf Social Media" : "Neues bei ChessCage";
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/75 p-3 backdrop-blur-sm sm:items-center">
+    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/80 p-3 sm:items-center">
       <button type="button" aria-label="Menü schließen" onClick={onClose} className="absolute inset-0 cursor-default" />
-      <section role="dialog" aria-modal="true" aria-labelledby="home-header-panel-heading" className="dashboard-enter relative z-10 w-full max-w-md rounded-2xl border border-white/15 bg-neutral-950 p-5 shadow-2xl shadow-black/50">
+      <section role="dialog" aria-modal="true" aria-labelledby="home-header-panel-heading" className="dashboard-enter relative z-10 w-full max-w-md rounded-xl border border-white/12 bg-[#111213] p-5 shadow-xl shadow-black/40">
         <div className="mb-4 flex items-center justify-between gap-4">
           <h2 id="home-header-panel-heading" className="text-lg font-bold text-white">{heading}</h2>
           <button type="button" onClick={onClose} aria-label="Menü schließen" className="rounded-lg px-2 py-1 text-xl leading-none text-neutral-400 transition hover:bg-white/10 hover:text-white">×</button>

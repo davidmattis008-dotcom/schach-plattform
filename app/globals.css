@@ -134,10 +134,8 @@
 
   body {
     min-height: 100%;
-    background-color: var(--background);
-    background-image:
-      radial-gradient(ellipse at 50% -20%, rgb(212 175 55 / 6%), transparent 42%),
-      linear-gradient(180deg, #0b0d10 0%, var(--background) 48%, #070809 100%);
+    background-color: #0b0c0d;
+    background-image: linear-gradient(180deg, #101112 0%, #0b0c0d 38%, #0b0c0d 100%);
     background-attachment: scroll;
     color: var(--foreground);
     font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -193,6 +191,22 @@
 
 .dashboard-enter {
   animation: dashboard-enter 520ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.home-header-action {
+  min-height: 34px;
+  border-radius: 6px;
+}
+
+.home-header-action__icon {
+  display: grid;
+  min-width: 28px;
+  min-height: 24px;
+  place-items: center;
+}
+
+.home-header-action:hover {
+  background-color: rgb(255 255 255 / 4%);
 }
 
 .dashboard-card-art {
