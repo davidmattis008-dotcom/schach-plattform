@@ -111,10 +111,6 @@ export function AccountProgressSync() {
       }, 500);
     };
 
-    const handleOnline = () => {
-      if (userId) void synchronize(userId);
-    };
-
     const authSubscription = supabase.auth.onAuthStateChange((_event, session) => {
       queueMicrotask(() => {
         if (!active) return;
@@ -129,13 +125,11 @@ export function AccountProgressSync() {
 
     window.addEventListener(ACCOUNT_PROGRESS_LOCAL_CHANGE_EVENT, handleLocalChange);
     window.addEventListener("online-history-updated", handleLocalChange);
-    window.addEventListener("online", handleOnline);
     return () => {
       active = false;
       authSubscription.data.subscription.unsubscribe();
       window.removeEventListener(ACCOUNT_PROGRESS_LOCAL_CHANGE_EVENT, handleLocalChange);
       window.removeEventListener("online-history-updated", handleLocalChange);
-      window.removeEventListener("online", handleOnline);
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
   }, []);
