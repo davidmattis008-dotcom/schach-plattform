@@ -1,14 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
-import { ProfileEditor } from "@/components/profile-editor";
-import { ProfileGameHistory } from "@/components/profile-game-history";
+import { useCallback, useEffect, useState } from "react";
+import { ProfileEditor, type SocialProfile } from "@/components/profile-editor";
 import { createClient } from "@/lib/supabase/client";
-import { getProfileAvatarSrc } from "@/lib/profile-avatar";
-import { getDailyExerciseLevel, getTacticsProgress, INITIAL_TACTICS_PROGRESS, subscribeToTacticsProgress } from "@/lib/tactics-progress";
-
-type PublicProfile = { id: string; username: string; bio: string; avatar_url: string | null };
 type RelationshipStatus = "checking" | "none" | "friend" | "incoming" | "outgoing" | "unavailable";
 
 function isMissingSocialRpc(error: { code?: string; message?: string }) {
@@ -36,23 +31,14 @@ async function getRelationshipStatus(
 }
 
 export function PlayerProfileView({ requestedUsername }: { requestedUsername?: string }) {
-  const [username, setUsername] = useState(requestedUsername ?? "");
-  const [profile, setProfile] = useState<PublicProfile | null>(null);
+  const [profile, setProfile] = useState<SocialProfile | null>(null);
   const [viewerId, setViewerId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [editingProfile, setEditingProfile] = useState(false);
   const [message, setMessage] = useState("");
   const [friendMessage, setFriendMessage] = useState("");
   const [addingFriend, setAddingFriend] = useState(false);
   const [relationshipStatus, setRelationshipStatus] = useState<RelationshipStatus>("checking");
-  const tacticsProgress = useSyncExternalStore(
-    subscribeToTacticsProgress,
-    getTacticsProgress,
-    () => INITIAL_TACTICS_PROGRESS,
-  );
-  const learningLevel = getDailyExerciseLevel(tacticsProgress.dailyExercisesCompleted);
-  const handleOwnProfileSaved = useCallback((savedProfile: PublicProfile) => {
-    setUsername(savedProfile.username);
+  const handleOwnProfileSaved = useCallback((savedProfile: SocialProfile) => {
     setProfile(savedProfile);
     setMessage("");
   }, []);
@@ -89,7 +75,7 @@ export function PlayerProfileView({ requestedUsername }: { requestedUsername?: s
         }
 
         const { data: profileData, error: profileError } = await supabase.rpc("get_public_profile", { p_username: name });
-        const publicProfile = Array.isArray(profileData) ? profileData[0] as PublicProfile | undefined : null;
+        const publicProfile = Array.isArray(profileData) ? profileData[0] as SocialProfile | undefined : null;
         if (profileError || !publicProfile) {
           if (active) setMessage(profileError && isMissingSocialRpc(profileError)
             ? "Die Profildatenbank ist noch nicht eingerichtet. Bitte wende die Supabase-Migrationen an."
@@ -105,7 +91,6 @@ export function PlayerProfileView({ requestedUsername }: { requestedUsername?: s
           }
         }
         if (active) {
-          setUsername(name);
           setProfile(publicProfile);
           setRelationshipStatus(currentRelationship);
         }
@@ -150,30 +135,16 @@ export function PlayerProfileView({ requestedUsername }: { requestedUsername?: s
 
   return (
     <main className="min-h-screen bg-slate-950 px-4 py-8 text-white sm:px-8 sm:py-12">
-      <div className="mx-auto max-w-4xl">
-        <Link href="/" className="text-sm text-slate-400 underline underline-offset-4 hover:text-white">← Zur Startseite</Link>
-        <header className="mt-8 border-b border-slate-800 pb-7">
-          <p className="text-sm font-medium text-emerald-400">SPIELERPROFIL</p>
-          <div className="mt-3 flex flex-wrap items-center gap-4">
-            {profile?.avatar_url && getProfileAvatarSrc(profile.id, profile.avatar_url)
-              ? <img src={getProfileAvatarSrc(profile.id, profile.avatar_url) ?? undefined} alt={`Profilbild von ${profile.username}`} className="h-20 w-20 rounded-full border border-slate-700 object-cover" />
-              : <span aria-hidden="true" className="flex h-20 w-20 items-center justify-center rounded-full bg-slate-800 text-3xl text-emerald-300">♟</span>}
-            <div>
-              <h1 className="break-all text-4xl font-semibold tracking-tight">{username || "Dein Profil"}</h1>
-              {profile?.bio && <p className="mt-2 max-w-2xl whitespace-pre-wrap text-slate-300">{profile.bio}</p>}
-            </div>
-          </div>
-          {profile && viewerId === profile.id
-            ? <button
-                type="button"
-                onClick={() => setEditingProfile((current) => !current)}
-                aria-expanded={editingProfile}
-                aria-controls="profile-settings"
-                className="mt-4 inline-flex text-sm font-semibold text-emerald-300 underline underline-offset-4"
-              >
-                {editingProfile ? "Bearbeitung schließen" : "Profil bearbeiten"}
-              </button>
-            : profile && viewerId && <div className="mt-4 flex flex-wrap items-center gap-3">
+      <div className="mx-auto max-w-3xl">
+        <header>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Profil</h1>
+        </header>
+
+        {loading && <p role="status" className="mt-7 text-sm text-neutral-400">Profil wird geladen …</p>}
+        {profile && !loading && (
+          <section className="mt-7">
+            <ProfileEditor profile={profile} editable={viewerId === profile.id && !requestedUsername} onProfileSaved={handleOwnProfileSaved} />
+            {viewerId && viewerId !== profile.id && <div className="mt-6 flex flex-wrap items-center gap-3">
               {relationshipStatus === "checking" && <span role="status" className="text-sm text-slate-400">Freundschaftsstatus wird geprüft …</span>}
               {relationshipStatus === "none" && <button type="button" onClick={() => void addFriend()} disabled={addingFriend} className="rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-50">{addingFriend ? "Wird gesendet …" : "Als Freund hinzufügen"}</button>}
               {relationshipStatus === "friend" && <span className="rounded-lg border border-emerald-400/40 px-4 py-2 text-sm font-semibold text-emerald-300">Bereits befreundet</span>}
@@ -183,36 +154,11 @@ export function PlayerProfileView({ requestedUsername }: { requestedUsername?: s
               <Link href="/freunde" className="text-sm text-slate-300 underline underline-offset-4">Freunde & Nachrichten</Link>
               {friendMessage && <p role="status" className="text-sm text-slate-300">{friendMessage}</p>}
             </div>}
-        </header>
-
-        {!requestedUsername && viewerId && editingProfile && (
-          <section id="profile-settings" className="mt-5 rounded-xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5" aria-labelledby="profile-settings-heading">
-            <h2 id="profile-settings-heading" className="mb-4 text-lg font-semibold">Profil bearbeiten</h2>
-            <ProfileEditor onProfileSaved={handleOwnProfileSaved} />
           </section>
         )}
 
-        {!requestedUsername && profile && viewerId === profile.id && !loading && (
-          <>
-            <section className="mt-5 grid grid-cols-2 gap-3" aria-label="Lernfortschritt">
-              <article className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-                <p className="text-xs text-slate-400">Taktik-Elo</p>
-                <p className="mt-1 text-2xl font-bold tabular-nums text-emerald-300">{tacticsProgress.rating}</p>
-              </article>
-              <article className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-                <p className="text-xs text-slate-400">Lernpfad</p>
-                <p className="mt-1 text-2xl font-bold tabular-nums text-emerald-300">Level {learningLevel.level}</p>
-              </article>
-            </section>
-          </>
-        )}
-
-        {profile && !loading && (
-          <ProfileGameHistory username={profile.username} profileId={profile.id} isOwnProfile={viewerId === profile.id} />
-        )}
-
         {message && !loading && !profile && (
-          <div className="mt-5 rounded-xl border border-slate-800 bg-slate-900 p-4">
+          <div className="mt-7">
             <p className="text-sm text-slate-300">{message}</p>
             {message.includes("Benutzernamen") && <Link href="/profile/setup" className="mt-3 inline-flex rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950">Profil einrichten</Link>}
           </div>
