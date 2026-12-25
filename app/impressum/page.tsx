@@ -30,11 +30,23 @@ export default function ImpressumPage() {
             <div className="mt-3 space-y-2 text-sm leading-7 text-slate-300">
               <p>
                 Verantwortlicher und rechtliche Anliegen:{" "}
-                <a href="mailto:contact.davidbickle@gmail.com" className="text-amber-200 underline underline-offset-4">contact.davidbickle@gmail.com</a>
+                <a href="mailto:davidbickle@chesscage.com" className="text-amber-200 underline underline-offset-4">davidbickle@chesscage.com</a>
               </p>
               <p>
-                Allgemeiner ChessCage-Kontakt:{" "}
-                <a href="mailto:chesscagecom@gmail.com" className="text-amber-200 underline underline-offset-4">chesscagecom@gmail.com</a>
+                Allgemeiner Kontakt:{" "}
+                <a href="mailto:kontakt@chesscage.com" className="text-amber-200 underline underline-offset-4">kontakt@chesscage.com</a>
+              </p>
+              <p>
+                Support:{" "}
+                <a href="mailto:support@chesscage.com" className="text-amber-200 underline underline-offset-4">support@chesscage.com</a>
+              </p>
+              <p>
+                Datenschutzanfragen:{" "}
+                <a href="mailto:datenschutz@chesscage.com" className="text-amber-200 underline underline-offset-4">datenschutz@chesscage.com</a>
+              </p>
+              <p>
+                Allgemeine Informationen:{" "}
+                <a href="mailto:info@chesscage.com" className="text-amber-200 underline underline-offset-4">info@chesscage.com</a>
               </p>
             </div>
           </section>

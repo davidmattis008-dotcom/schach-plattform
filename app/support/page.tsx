@@ -9,6 +9,10 @@ export default function SupportPage() {
         <header className="mb-7 mt-6">
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Support</h1>
         </header>
+        <p className="mb-5 text-sm text-slate-300">
+          Du erreichst den Support auch per E-Mail unter{" "}
+          <a href="mailto:support@chesscage.com" className="text-amber-200 underline underline-offset-4">support@chesscage.com</a>.
+        </p>
         <SupportCenter />
       </div>
     </main>
