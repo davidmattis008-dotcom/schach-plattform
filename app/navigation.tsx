@@ -11,7 +11,7 @@ import { createClient } from "@/lib/supabase/client";
 import { getProfileAvatarSrc } from "@/lib/profile-avatar";
 import { ProfileAvatarPlaceholder } from "@/components/profile-avatar-placeholder";
 
-type SupplementalIconKind = "friends" | "profile" | "settings" | "imprint";
+type SupplementalIconKind = "friends" | "profile" | "settings" | "imprint" | "privacy";
 type MenuItem = { label: string; href: string; icon?: SupplementalIconKind };
 type MobileIconKind = "start" | "analysis" | "tactics" | "training" | "friends" | "more";
 
@@ -137,6 +137,15 @@ function SupplementalNavIcon({ kind }: { kind: SupplementalIconKind }) {
       </svg>
     );
   }
+  if (kind === "privacy") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
+        <path d="M4.5 5.8h15A1.7 1.7 0 0 1 21.2 7.5v9A1.7 1.7 0 0 1 19.5 18.2h-15a1.7 1.7 0 0 1-1.7-1.7v-9a1.7 1.7 0 0 1 1.7-1.7Z" fill="#e8c29f" stroke="#b58a6b" strokeWidth="1.1" />
+        <path d="m3.4 7 8.6 6.6L20.6 7M3.8 17l6.4-5m10 5-6.4-5" stroke="#9a7257" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="12" cy="13.5" r="2.1" fill="#d83b3b" stroke="#982626" strokeWidth=".7" />
+      </svg>
+    );
+  }
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
       <path d="M5 2.5h9l5 5V21H5V2.5Z" fill="#f4f5f5" />
@@ -184,6 +193,7 @@ export default function AppNavigation() {
     || pathname.startsWith("/einstellungen")
     || pathname.startsWith("/admin")
     || pathname === "/impressum"
+    || pathname === "/datenschutz"
     || pathname === "/installieren";
   const [open, setOpen] = useState(false);
   const [desktopMoreState, setDesktopMoreState] = useState<{ pathname: string; expanded: boolean } | null>(null);
@@ -244,6 +254,7 @@ export default function AppNavigation() {
       {navLink({ label: "Einstellungen", href: "/einstellungen", icon: "settings" })}
       <div className="mt-2 border-t border-white/10 pt-2">
         {navLink({ label: "Impressum", href: "/impressum", icon: "imprint" })}
+        {navLink({ label: "Datenschutzhinweise", href: "/datenschutz", icon: "privacy" })}
       </div>
       <div className="mt-2 border-t border-white/10 pt-2">
         <InstallAppLink className="flex items-center justify-between rounded-lg px-4 py-2.5 text-sm font-medium text-neutral-300 transition-colors hover:bg-white/[0.04] hover:text-white">App installieren</InstallAppLink>

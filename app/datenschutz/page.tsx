@@ -31,10 +31,10 @@ export default function PrivacyPage() {
               #2516<br />
               An der Alten Ziegelei 38<br />
               48157 Münster<br />
-              Datenschutz und rechtliche Anliegen:{" "}
-              <a href="mailto:contact.davidbickle@gmail.com" className="text-amber-200 underline underline-offset-4">contact.davidbickle@gmail.com</a><br />
-              Allgemeiner ChessCage-Kontakt:{" "}
-              <a href="mailto:chesscagecom@gmail.com" className="text-amber-200 underline underline-offset-4">chesscagecom@gmail.com</a>
+              Datenschutzanfragen:{" "}
+              <a href="mailto:datenschutz@chesscage.com" className="text-amber-200 underline underline-offset-4">datenschutz@chesscage.com</a><br />
+              Allgemeine Anfragen:{" "}
+              <a href="mailto:kontakt@chesscage.com" className="text-amber-200 underline underline-offset-4">kontakt@chesscage.com</a>
             </address>
           </section>
 
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className={sectionHeadingClass}>4. Empfänger und eingesetzte Anbieter</h2>
             <p className={bodyClass}>
-              Supabase wird laut Anwendungscode für Authentifizierung, Datenbank, Community-Funktionen und Dateispeicherung verwendet. Im Repository ist außerdem OpenNext mit Cloudflare konfiguriert; die README nennt Vercel. Welcher Anbieter die öffentliche Produktionsseite tatsächlich hostet und ob weitere Anbieter für E-Mail, Monitoring oder Protokolle eingesetzt werden, ist noch offen.
+              Supabase wird laut Anwendungscode für Authentifizierung, Datenbank, Community-Funktionen und Dateispeicherung verwendet. E-Mail-Kommunikation über Adressen mit der Domain @chesscage.com wird über Migadu bereitgestellt. Dabei werden insbesondere E-Mail-Adressen, Nachrichteninhalte und technische Übermittlungsdaten verarbeitet, soweit dies für den E-Mail-Dienst erforderlich ist. Im Repository ist außerdem OpenNext mit Cloudflare konfiguriert; die README nennt Vercel. Welcher Anbieter die öffentliche Produktionsseite tatsächlich hostet und ob weitere Anbieter für Monitoring oder Protokolle eingesetzt werden, ist noch offen.
             </p>
             <p className={bodyClass}>
               Die Supabase-Projektregion, mögliche Unterauftragnehmer, Auftragsverarbeitungsvereinbarungen und etwaige Übermittlungen außerhalb des Europäischen Wirtschaftsraums sind dem Betreiber derzeit nicht bekannt. Diese Angaben müssen vor einer abschließenden Datenschutzerklärung anhand der tatsächlichen Anbieter-Konten und Verträge ergänzt werden.
@@ -81,7 +81,7 @@ export default function PrivacyPage() {
             </p>
             <p className={bodyClass}>
               Eine Selbstbedienungsfunktion zur Kontolöschung ist in der geprüften Anwendung nicht vorhanden. Anfragen zu Auskunft oder Löschung kannst du an{" "}
-              <a href="mailto:contact.davidbickle@gmail.com" className="text-amber-200 underline underline-offset-4">contact.davidbickle@gmail.com</a>{" "}
+              <a href="mailto:datenschutz@chesscage.com" className="text-amber-200 underline underline-offset-4">datenschutz@chesscage.com</a>{" "}
               richten. Frühere Trainings-Erinnerungen und Wochenpläne können weiterhin dem Konto zugeordnet sein; das Entfernen der zugehörigen Funktionen löscht vorhandene Daten nicht automatisch.
             </p>
           </section>
@@ -97,7 +97,7 @@ export default function PrivacyPage() {
             <h2 className={sectionHeadingClass}>7. Deine Rechte</h2>
             <p className={bodyClass}>
               Im Rahmen der gesetzlichen Voraussetzungen kannst du Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen sowie einer Verarbeitung widersprechen. Eine erteilte Einwilligung kannst du mit Wirkung für die Zukunft widerrufen. Außerdem kannst du dich bei einer Datenschutzaufsichtsbehörde beschweren. Für Datenschutzanfragen erreichst du den Verantwortlichen unter{" "}
-              <a href="mailto:contact.davidbickle@gmail.com" className="text-amber-200 underline underline-offset-4">contact.davidbickle@gmail.com</a>.
+              <a href="mailto:datenschutz@chesscage.com" className="text-amber-200 underline underline-offset-4">datenschutz@chesscage.com</a>.
             </p>
           </section>
 
