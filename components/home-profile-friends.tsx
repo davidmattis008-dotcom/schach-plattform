@@ -42,6 +42,12 @@ function isDashboardFriend(value: unknown): value is DashboardFriend {
     && (friend.fide_elo === undefined || friend.fide_elo === null || (typeof friend.fide_elo === "number" && Number.isInteger(friend.fide_elo)));
 }
 
+function hasProfileDetails(friend: DashboardFriend) {
+  return ["country_code", "dwz", "fide_elo"].every((key) =>
+    Object.prototype.hasOwnProperty.call(friend, key),
+  );
+}
+
 function AvatarImage({ src, alt, className }: { src: string; alt: string; className: string }) {
   // Avatar sources can be arbitrary HTTPS URLs or the authenticated same-origin proxy.
   // eslint-disable-next-line @next/next/no-img-element
@@ -104,7 +110,27 @@ export function HomeProfileFriends({
     async function loadFriends() {
       const { data, error } = await supabase.rpc("get_my_friends");
       if (error) throw error;
-      return ((data ?? []) as unknown[]).filter(isDashboardFriend);
+      const friends = ((data ?? []) as unknown[]).filter(isDashboardFriend);
+      return Promise.all(friends.map(async (friend, index) => {
+        if (index >= 4 || hasProfileDetails(friend)) return friend;
+
+        const { data: profileData, error: profileError } = await supabase.rpc("get_public_profile", {
+          p_username: friend.username,
+        });
+        if (profileError) {
+          console.error("Profilangaben eines Dashboard-Freundes konnten nicht geladen werden:", profileError);
+          return friend;
+        }
+
+        const publicProfile = Array.isArray(profileData) ? profileData[0] : null;
+        if (!isDashboardFriend(publicProfile) || publicProfile.id !== friend.id) return friend;
+        return {
+          ...friend,
+          country_code: publicProfile.country_code ?? null,
+          dwz: publicProfile.dwz ?? null,
+          fide_elo: publicProfile.fide_elo ?? null,
+        };
+      }));
     }
 
     async function loadDashboard() {
@@ -202,7 +228,7 @@ export function HomeProfileFriends({
 
       {children}
 
-      <section aria-labelledby="friends-heading" className="rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-5">
+      <section aria-labelledby="friends-heading" className="rounded-2xl border border-[#d4af37]/20 bg-gradient-to-br from-[#101113]/95 to-[#090b0e]/95 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <h2 id="friends-heading" className="text-lg font-bold tracking-tight text-white">Freunde</h2>
           <Link href="/freunde" className="shrink-0 rounded-xl px-3 py-2 text-xs font-semibold text-neutral-300 transition hover:bg-white/[0.05] hover:text-[#e7c95c]">
@@ -227,10 +253,10 @@ export function HomeProfileFriends({
               const profileDetails = [
                 friend.country_code
                   ? { key: "country", value: `${getCountryFlag(friend.country_code)} ${getCountryName(friend.country_code)}` }
-                  : null,
-                typeof friend.dwz === "number" ? { key: "dwz", value: `DWZ ${friend.dwz}` } : null,
-                typeof friend.fide_elo === "number" ? { key: "fide-elo", value: `FIDE-Elo ${friend.fide_elo}` } : null,
-              ].filter((detail): detail is { key: string; value: string } => detail !== null);
+                  : { key: "country", value: "Land —" },
+                { key: "dwz", value: `DWZ ${typeof friend.dwz === "number" ? friend.dwz : "—"}` },
+                { key: "fide-elo", value: `FIDE-Elo ${typeof friend.fide_elo === "number" ? friend.fide_elo : "—"}` },
+              ];
               return (
                 <li key={friend.id}>
                   <Link href={`/profile/${encodeURIComponent(friend.username)}`} className="group -mx-2 flex items-center gap-3 rounded-xl border border-transparent px-2 py-3 transition-colors hover:border-[#d4af37]/15 hover:bg-white/[0.035]">
@@ -243,15 +269,13 @@ export function HomeProfileFriends({
                         <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${isOnline ? "bg-emerald-400" : "bg-neutral-600"}`} />
                         <span>{lastSeen}</span>
                       </span>
-                      {profileDetails.length > 0 && (
-                        <span className="mt-2 flex flex-wrap gap-1.5">
-                          {profileDetails.map((detail) => (
-                            <span key={detail.key} className="rounded-full border border-[#d4af37]/15 bg-[#d4af37]/[0.05] px-2 py-0.5 text-[10px] font-medium text-neutral-300">
-                              {detail.value}
-                            </span>
-                          ))}
-                        </span>
-                      )}
+                      <span className="mt-2 flex flex-wrap gap-1.5">
+                        {profileDetails.map((detail) => (
+                          <span key={detail.key} className="rounded-full border border-[#d4af37]/25 bg-[#d4af37]/[0.08] px-2.5 py-1 text-[11px] font-medium text-[#e7c95c]">
+                            {detail.value}
+                          </span>
+                        ))}
+                      </span>
                     </span>
                     <span aria-hidden="true" className="text-lg text-neutral-600 transition-transform group-hover:translate-x-1 group-hover:text-[#e7c95c]">›</span>
                   </Link>

@@ -144,14 +144,12 @@ export function PlayerProfileView({ requestedUsername }: { requestedUsername?: s
         {profile && !loading && (
           <section className="mt-7">
             <ProfileEditor profile={profile} editable={viewerId === profile.id && !requestedUsername} onProfileSaved={handleOwnProfileSaved} />
-            {viewerId && viewerId !== profile.id && <div className="mt-6 flex flex-wrap items-center gap-3">
+            {viewerId && viewerId !== profile.id && relationshipStatus !== "friend" && <div className="mt-6 flex flex-wrap items-center gap-3">
               {relationshipStatus === "checking" && <span role="status" className="text-sm text-slate-400">Freundschaftsstatus wird geprüft …</span>}
               {relationshipStatus === "none" && <button type="button" onClick={() => void addFriend()} disabled={addingFriend} className="rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-50">{addingFriend ? "Wird gesendet …" : "Als Freund hinzufügen"}</button>}
-              {relationshipStatus === "friend" && <span className="rounded-lg border border-emerald-400/40 px-4 py-2 text-sm font-semibold text-emerald-300">Bereits befreundet</span>}
               {relationshipStatus === "outgoing" && <span className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300">Anfrage ausstehend</span>}
               {relationshipStatus === "incoming" && <span className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300">Freundschaftsanfrage erhalten</span>}
               {relationshipStatus === "unavailable" && <span role="status" className="text-sm text-slate-400">Freundschaftsstatus konnte nicht geladen werden.</span>}
-              <Link href="/freunde" className="text-sm text-slate-300 underline underline-offset-4">Freunde & Nachrichten</Link>
               {friendMessage && <p role="status" className="text-sm text-slate-300">{friendMessage}</p>}
             </div>}
           </section>
