@@ -107,7 +107,7 @@ export default function ChangePasswordFormPage() {
           <button type="submit" className={settingsButtonClassName} disabled={busy}>
             {busy ? "Wird gespeichert …" : "Passwort speichern"}
           </button>
-          <Link href="/forgot-password" className="text-sm text-zinc-400 transition hover:text-zinc-200">
+          <Link href="/forgot-password?returnTo=password-settings" className="text-sm text-zinc-400 transition hover:text-zinc-200">
             Passwort vergessen
           </Link>
         </div>
