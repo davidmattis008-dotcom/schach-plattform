@@ -42,9 +42,6 @@ export default function EmailSettingsPage() {
           <span className="text-white">{loading ? "Wird geladen …" : email ? maskEmail(email) : "Nicht verfügbar"}</span>
         </div>
         {errorMessage && <p role="alert" className="mt-4 text-sm text-rose-300">{errorMessage}</p>}
-        <p className="mt-4 text-sm leading-6 text-zinc-400">
-          Die neue E-Mail-Adresse muss über Supabase bestätigt werden.
-        </p>
         <Link
           href="/einstellungen/konto/email/aendern"
           className={`${settingsQuietButtonClassName} mt-5 inline-flex items-center`}
