@@ -24,7 +24,9 @@ export default function RegisterPage() {
         return;
       }
       if (data.session) {
-        router.push("/profile/setup");
+        const next = new URLSearchParams(window.location.search).get("next");
+        const nextPath = next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+        router.push(`/profile/setup?next=${encodeURIComponent(nextPath)}`);
         return;
       }
       setMessage("Registrierung erfolgreich. Bitte bestätige zuerst deine E-Mail. Danach kannst du dich einloggen.");
@@ -41,7 +43,7 @@ export default function RegisterPage() {
       <div className="mx-auto w-full max-w-md">
         <Link href="/" className="mb-7 inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition hover:text-white">
           <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 rounded-lg object-cover" />
-          Zur Schachplattform
+          Zu CHESSCAGE
         </Link>
         <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
           <h1 className="text-3xl font-semibold tracking-tight">Account erstellen</h1>

@@ -56,6 +56,14 @@ function AvatarImage({ src, alt, className }: { src: string; alt: string; classN
   return <img src={src} alt={alt} width={80} height={80} loading="lazy" decoding="async" className={className} />;
 }
 
+const publicPillars = [
+  { label: "ANALYSE", href: "/analyse", number: "1" },
+  { label: "TAKTIK", href: "/taktik", number: "2" },
+  { label: "TRAINING", href: "/lernen", number: "3" },
+  { label: "FREUNDE", href: "/freunde", number: "4" },
+  { label: "PROFIL", href: "/profile", number: "5" },
+] as const;
+
 export function HomeProfileFriends({
   onAccountProgressReady,
   children,
@@ -223,11 +231,35 @@ export function HomeProfileFriends({
           Hallo{profile?.username ? `, ${profile.username}` : ""}!
         </h1>
         {profileState.error
-          ? <p className="mt-1 text-xs text-neutral-500" role="status">{profileState.error}</p>
+          ? <p className="mt-1 text-xs text-neutral-500" role="status">{profile?.username ? "" : "Erkunde CHESSCAGE öffentlich und melde dich an, sobald du eine Funktion nutzt."}</p>
           : !profileState.loading && !profile?.username
             ? <p className="mt-1 text-xs text-neutral-500">Profilname noch nicht hinterlegt · <Link href="/profile/setup" className="underline underline-offset-2 hover:text-white">Profil einrichten</Link></p>
             : null}
+        {!authLoading && !userId && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link href="/auth/register" className="inline-flex min-h-11 items-center rounded-xl bg-[#d4af37] px-5 py-2.5 text-sm font-bold text-[#17140b] transition hover:bg-[#e6c75b]">Registrieren</Link>
+            <Link href="/login" className="inline-flex min-h-11 items-center rounded-xl border border-[#d4af37]/40 bg-[#d4af37]/[0.08] px-5 py-2.5 text-sm font-bold text-[#f0d978] transition hover:border-[#d4af37]/70 hover:bg-[#d4af37]/[0.14]">Anmelden</Link>
+          </div>
+        )}
       </header>
+
+      <nav aria-label="Fünf Bereiche von CHESSCAGE" className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
+        {publicPillars.map((pillar) => {
+          const href = !authLoading && !userId
+            ? `/login?next=${encodeURIComponent(pillar.href)}`
+            : pillar.href;
+          return (
+            <Link
+              key={pillar.label}
+              href={href}
+              className="group flex min-h-24 items-end justify-between rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-3 text-left shadow-[0_8px_24px_rgba(0,0,0,0.25)] transition hover:-translate-y-0.5 hover:border-[#d4af37]/40 hover:bg-[#111315] md:min-h-28 md:p-4"
+            >
+              <span className="text-xs font-bold tracking-[0.14em] text-neutral-200 group-hover:text-white">{pillar.label}</span>
+              <span className="grid h-8 w-8 place-items-center rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 text-sm font-bold tabular-nums text-[#e7c95c]">{pillar.number}</span>
+            </Link>
+          );
+        })}
+      </nav>
 
       {children}
 

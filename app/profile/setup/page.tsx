@@ -2,7 +2,6 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { toLearningSkillLevel, type RatingSkillLevel } from "@/lib/learning-paths";
 
@@ -26,7 +25,6 @@ export default function ProfileSetupPage() {
   const [checking, setChecking] = useState(true);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
-  const router = useRouter();
   useEffect(() => {
     let active = true;
     async function load() {
@@ -60,7 +58,9 @@ export default function ProfileSetupPage() {
       const { error: placementError } = await supabase.rpc("set_online_rating_placement", { p_skill_level: skillLevel });
       if (placementError) { setMessage("Der Name wurde gespeichert, aber die Einstufung konnte nicht gesichert werden. Bitte versuche es erneut."); return; }
       window.dispatchEvent(new CustomEvent("online-rating-placement-complete"));
-      router.replace("/"); router.refresh();
+      const next = new URLSearchParams(window.location.search).get("next");
+      const nextPath = next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+      window.location.replace(nextPath);
     } catch { setMessage("Der Server ist gerade nicht erreichbar. Bitte versuche es erneut."); }
     finally { setLoading(false); }
   }
