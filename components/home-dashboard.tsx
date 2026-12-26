@@ -575,19 +575,6 @@ export function HomeDashboard({
   return (
     <main className="min-h-screen bg-transparent px-4 pb-8 pt-5 text-white sm:px-7 md:px-8 md:pt-8">
       <HomeProfileFriends onAccountProgressReady={setAccountProgressReady}>
-        <section aria-labelledby="play-heading" className="dashboard-enter flex flex-col gap-4 rounded-2xl border border-[#d4af37]/25 bg-gradient-to-br from-[#1a1811] to-[#0b0c0d] p-5 shadow-[0_8px_24px_rgba(0,0,0,0.3)] sm:flex-row sm:items-center sm:justify-between sm:p-6">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#e7c95c]">Schach spielen</p>
-            <h2 id="play-heading" className="mt-1 text-lg font-bold text-white sm:text-xl">Spiele gegen den Computer</h2>
-            <p className="mt-1 text-sm text-neutral-400">Wähle Gegner, Farbe und Bedenkzeit für deine Partie.</p>
-          </div>
-          <Link
-            href="/bot?elo=600&custom=false"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#d4af37] px-5 py-3 text-sm font-bold text-black transition hover:bg-[#e7c95c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-          >
-            Partie vorbereiten <span aria-hidden="true">→</span>
-          </Link>
-        </section>
         <LearningPathHomeCard />
         <section aria-labelledby="learning-heading" className="dashboard-enter" style={{ animationDelay: "90ms" }}>
           <div className="mb-3 flex items-end justify-between gap-3 border-b border-[#d4af37]/20 pb-3">
