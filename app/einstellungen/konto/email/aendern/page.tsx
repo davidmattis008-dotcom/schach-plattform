@@ -69,7 +69,7 @@ export default function ChangeEmailFormPage() {
           <span className="text-white">{loading ? "Wird geladen …" : email ? maskEmail(email) : "Nicht verfügbar"}</span>
         </div>
         <p className="mt-4 text-sm leading-6 text-zinc-400">
-          Supabase sendet Bestätigungs-E-Mails, bevor die Änderung wirksam wird.
+          Sie erhalten in Kürze eine E-Mail zur Bestätigung.
         </p>
         <form onSubmit={(event) => void handleSubmit(event)} className="mt-5 space-y-4">
           <label className="block text-sm text-zinc-300">

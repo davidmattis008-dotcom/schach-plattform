@@ -10,21 +10,13 @@ const socialProfiles = [
   { platform: "Instagram", href: "https://www.instagram.com/chesscagecom/" },
 ] as const;
 
-function CommunityIcon() {
+function SocialsTelevisionIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 40 32" fill="none" className="h-6 w-7">
-      <path d="M4 29c.5-5.1 3.4-8 8-8 4.7 0 7.5 2.9 8 8H4Z" fill="#b99b64" />
-      <path d="M6.5 13c0-5.1 2.3-8.2 6-8.2s6 3.1 6 8.2-2.3 8-6 8-6-2.9-6-8Z" fill="#d9aa83" />
-      <path d="M6.1 12.3c.1-5.1 2.3-8.4 6.4-8.4 3.6 0 5.8 2.5 6 6.8-2.6-.7-4.5-2.1-5.7-4.1-1.2 2.5-3.3 4.4-6.7 5.7Z" fill="#604632" />
-      <path d="M9.4 14h.1m5.5 0h.1" stroke="#49352a" strokeWidth="1.4" strokeLinecap="round" />
-      <path d="M11 17c.9.7 2 .7 2.9 0" stroke="#9a6654" strokeWidth="1" strokeLinecap="round" />
-
-      <path d="M20 29c.5-5.2 3.4-8.2 8-8.2s7.5 3 8 8.2H20Z" fill="#797e70" />
-      <path d="M22.3 13c0-5.4 2.2-8.5 6.1-8.5 3.7 0 6.1 3.1 6.1 8.5 0 4.9-2.4 8-6.1 8-3.9 0-6.1-3.1-6.1-8Z" fill="#efc39f" />
-      <path d="M21.8 13.2c-.8-6.7 1.5-11 6.5-11 4.8 0 7.1 4 6.5 11-2.9-1.7-5-4-6.3-7-1.5 3.2-3.7 5.4-6.7 7Z" fill="#d9bb73" />
-      <path d="M25.1 14h.1m5.5 0h.1" stroke="#5a4536" strokeWidth="1.4" strokeLinecap="round" />
-      <path d="M26.7 17c.9.7 2 .7 2.9 0" stroke="#b67865" strokeWidth="1" strokeLinecap="round" />
-      <path d="M8 24.1c2.2 1.2 5.5 1.2 7.7 0m7.1.3c2.3 1 5.4 1 7.6-.1" stroke="#e2d3af" strokeOpacity=".8" strokeWidth=".8" />
+      <path d="m14 7 6-5m6 5-6-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <rect x="4" y="7" width="32" height="21" rx="4" stroke="currentColor" strokeWidth="2" />
+      <path d="m17 13 9 4.5-9 4.5v-9Z" fill="#ef4444" />
+      <path d="m12 28-2 3m18-3 2 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -86,7 +78,7 @@ export function HomeHeaderActionButton({
       className={`home-header-action group flex shrink-0 items-center justify-center gap-1 text-neutral-200 transition-colors hover:text-white ${compact ? "h-8 w-8" : "min-w-0 flex-col px-1 py-1"} ${className}`}
     >
       <span className="home-header-action__icon">
-        {panel === "socials" ? <CommunityIcon /> : <NewsIcon />}
+        {panel === "socials" ? <SocialsTelevisionIcon /> : <NewsIcon />}
       </span>
       {!compact && <span className="text-[8px] font-bold tracking-[0.1em]">{label}</span>}
     </button>
