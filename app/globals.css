@@ -144,6 +144,10 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  body.profile-setup-background {
+    background: #000;
+  }
+
   :is(h1, h2, h3, h4) {
     letter-spacing: -0.025em;
     text-wrap: pretty;
