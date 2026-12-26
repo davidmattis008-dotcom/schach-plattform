@@ -130,6 +130,8 @@
   html {
     scroll-behavior: smooth;
     scrollbar-color: #3a3d42 var(--surface-0);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
