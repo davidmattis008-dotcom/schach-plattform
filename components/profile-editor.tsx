@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ProfileAvatarImage } from "@/components/profile-avatar-placeholder";
 import { createClient } from "@/lib/supabase/client";
 import { getCountryFlag, getCountryName, PROFILE_COUNTRIES } from "@/lib/profile-countries";
+import { getOnlineRatingModeLabel, ONLINE_RATING_MODES, type OnlinePlayerRating } from "@/app/online/protocol";
 
 export type SocialProfile = {
   id: string;
@@ -17,12 +18,15 @@ export type SocialProfile = {
   fide_elo: number | null;
 };
 
-type ProfileField = "avatar_url" | "bio" | "username" | "first_name" | "last_name" | "country_code" | "dwz" | "fide_elo";
 type ProfileEditorProps = {
   profile: SocialProfile;
   editable: boolean;
+  onlineRatings: OnlinePlayerRating[];
+  onlineRatingError: string;
   onProfileSaved: (profile: SocialProfile) => void;
 };
+
+type ProfileField = "avatar_url" | "bio" | "username" | "first_name" | "last_name" | "country_code" | "dwz" | "fide_elo";
 
 const fields: { key: ProfileField; label: string }[] = [
   { key: "avatar_url", label: "Profilbild" },
@@ -72,7 +76,7 @@ function fieldSummary(profile: SocialProfile, field: ProfileField) {
   }
 }
 
-export function ProfileEditor({ profile, editable, onProfileSaved }: ProfileEditorProps) {
+export function ProfileEditor({ profile, editable, onlineRatings, onlineRatingError, onProfileSaved }: ProfileEditorProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [activeField, setActiveField] = useState<ProfileField | null>(null);
@@ -365,6 +369,21 @@ export function ProfileEditor({ profile, editable, onProfileSaved }: ProfileEdit
             </li>
           );
         })}
+        <li className="dashboard-enter" style={{ animationDelay: `${fields.length * 35}ms` }}>
+          <div className="flex items-center gap-4 px-3 py-4">
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-medium text-neutral-100">Online-Elo</span>
+              <span className="mt-1 block break-words text-sm text-neutral-400">
+                {onlineRatingError || (onlineRatings.length === 0
+                  ? "Noch nicht eingestuft"
+                  : ONLINE_RATING_MODES.map((mode) => {
+                    const rating = onlineRatings.find((item) => item.game_mode === mode)?.rating;
+                    return `${getOnlineRatingModeLabel(mode)} ${rating ?? "—"}`;
+                  }).join(" · "))}
+              </span>
+            </span>
+          </div>
+        </li>
       </ul>
       {message && !activeField && <p role="status" className="mt-3 text-sm text-neutral-300">{message}</p>}
 
