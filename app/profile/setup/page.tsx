@@ -79,12 +79,19 @@ export default function ProfileSetupPage() {
 
   return (
     <main className="flex min-h-screen items-center bg-slate-950 px-4 py-10 text-white sm:px-6">
-      <div className="mx-auto w-full max-w-2xl rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-9">
-        <Link href="/" aria-label="CHESSCAGE Startseite" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.12em] text-white transition hover:text-slate-200">
-          <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 rounded-lg object-cover" priority />
-          <span>CHESS<span className="text-[#d4af37]">CAGE</span></span>
-        </Link>
-        <Link href={step === "skill" ? "/profile/setup" : "/"} className="text-sm text-slate-400 underline underline-offset-4 hover:text-white">← Zurück</Link>
+      <div className="mx-auto w-full max-w-xl rounded-3xl border border-[#d4af37]/20 bg-gradient-to-br from-neutral-900 via-neutral-950 to-black p-6 shadow-[0_24px_70px_rgba(0,0,0,0.45)] sm:p-10">
+        <div className="mb-8 flex items-center justify-between">
+          <Link href="/" aria-label="CHESSCAGE Startseite" className="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.12em] text-white transition hover:text-slate-200">
+            <Image src="/logo.png" alt="" width={36} height={36} className="h-9 w-9 rounded-lg object-cover" priority />
+            <span>CHESS<span className="text-[#d4af37]">CAGE</span></span>
+          </Link>
+          <span aria-label={step === "username" ? "Schritt 1 von 2" : "Schritt 2 von 2"} className="font-mono text-xs font-medium tracking-widest text-[#d4af37]">
+            {step === "username" ? "01" : "02"} <span className="text-neutral-600">/ 02</span>
+          </span>
+        </div>
+        <div aria-hidden="true" className="mb-9 h-1 overflow-hidden rounded-full bg-white/10">
+          <div className={"h-full rounded-full bg-gradient-to-r from-[#b89426] to-[#f0d477] transition-all duration-300 " + (step === "username" ? "w-1/2" : "w-full")} />
+        </div>
         {checking ? (
           <p className="mt-8 text-slate-300" role="status">Profil wird geladen …</p>
         ) : !userId ? (
@@ -93,30 +100,27 @@ export default function ProfileSetupPage() {
             <Link href="/login" className="mt-5 inline-flex rounded-lg bg-emerald-400 px-5 py-3 font-semibold text-slate-950 transition hover:bg-emerald-300">Zum Login</Link>
           </div>
         ) : (
-          <form onSubmit={submit} className="mt-8 space-y-6">
+          <form onSubmit={submit} className="space-y-7">
             {step === "username" ? <div>
-              <h1 className="mb-5 text-3xl font-semibold tracking-tight">Wähle einen Benutzernamen</h1>
-              <label htmlFor="username" className="mb-2 block text-sm font-medium text-slate-200">Benutzername</label>
-              <input id="username" value={username} onChange={(event) => setUsername(event.target.value)} minLength={3} maxLength={20} required autoComplete="nickname" className="min-h-12 w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition placeholder:text-slate-600 focus:border-emerald-400" />
-              <p className="mt-2 text-sm text-slate-500">3–20 Zeichen, Buchstaben, Zahlen und Unterstriche.</p>
-              <button type="submit" disabled={loading || !username.trim()} className="mt-6 min-h-12 w-full rounded-lg bg-emerald-400 px-5 py-3 font-semibold text-slate-950 transition hover:bg-emerald-300 disabled:opacity-50">Weiter</button>
+              <h1 className="mb-7 text-3xl font-semibold tracking-tight sm:text-4xl">Wähle einen Benutzernamen</h1>
+              <label htmlFor="username" className="mb-2 block text-sm font-medium text-neutral-200">Benutzername</label>
+              <input id="username" value={username} onChange={(event) => setUsername(event.target.value)} minLength={3} maxLength={20} required autoComplete="nickname" className="min-h-13 w-full rounded-xl border border-neutral-700 bg-black/50 px-4 py-3 outline-none transition placeholder:text-neutral-600 focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/20" />
+              <p className="mt-2 text-sm text-neutral-500">3–20 Zeichen, Buchstaben, Zahlen und Unterstriche.</p>
+              <button type="submit" disabled={loading || !username.trim()} className="mt-8 min-h-13 w-full rounded-xl bg-[#d4af37] px-5 py-3 font-semibold text-black shadow-lg shadow-[#d4af37]/10 transition hover:bg-[#e5c451] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f0d477] focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-not-allowed disabled:opacity-45">Weiter</button>
             </div> : <>
-              <h1 className="text-3xl font-semibold tracking-tight">Spielstärke</h1>
+              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Spielstärke</h1>
               <fieldset>
                 <legend className="sr-only">Spielstärke</legend>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {levels.map((level) => (
-                    <label key={level.id} className={"flex cursor-pointer gap-3 rounded-lg border p-3 transition " + (skillLevel === level.id ? "border-emerald-400 bg-emerald-950/40" : "border-slate-700 bg-slate-950/50 hover:border-slate-500")}>
-                      <input type="radio" name="skill-level" value={level.id} checked={skillLevel === level.id} onChange={() => setSkillLevel(level.id)} required className="mt-1 accent-emerald-400" />
-                      <span><strong>{level.label} · {level.elo} Elo</strong><span className="mt-1 block text-xs leading-5 text-slate-400">{level.detail}</span></span>
+                    <label key={level.id} className={"flex cursor-pointer gap-3 rounded-xl border p-4 transition " + (skillLevel === level.id ? "border-[#d4af37] bg-[#d4af37]/10 shadow-[inset_0_0_0_1px_rgba(212,175,55,0.12)]" : "border-neutral-800 bg-black/30 hover:border-neutral-600")}>
+                      <input type="radio" name="skill-level" value={level.id} checked={skillLevel === level.id} onChange={() => setSkillLevel(level.id)} required className="mt-1 accent-[#d4af37]" />
+                      <span><strong>{level.label} · {level.elo} Elo</strong><span className="mt-1 block text-xs leading-5 text-neutral-400">{level.detail}</span></span>
                     </label>
                   ))}
                 </div>
               </fieldset>
-              <div className="flex gap-3">
-                <button type="button" disabled={loading} onClick={() => { setMessage(""); setStep("username"); }} className="min-h-12 rounded-lg border border-slate-700 px-5 py-3 font-semibold text-slate-200 transition hover:bg-slate-800 disabled:opacity-50">Zurück</button>
-                <button type="submit" disabled={loading || !skillLevel} className="min-h-12 flex-1 rounded-lg bg-emerald-400 px-5 py-3 font-semibold text-slate-950 transition hover:bg-emerald-300 disabled:opacity-50">{loading ? "Wird gespeichert …" : "Speichern"}</button>
-              </div>
+              <button type="submit" disabled={loading || !skillLevel} className="min-h-13 w-full rounded-xl bg-[#d4af37] px-5 py-3 font-semibold text-black shadow-lg shadow-[#d4af37]/10 transition hover:bg-[#e5c451] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f0d477] focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-not-allowed disabled:opacity-45">{loading ? "Wird gespeichert …" : "Speichern"}</button>
             </>}
           </form>
         )}
