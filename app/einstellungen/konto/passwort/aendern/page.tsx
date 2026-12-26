@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { SettingsPageFrame, settingsButtonClassName, settingsInputClassName } from "../../_components";
@@ -102,9 +103,14 @@ export default function ChangePasswordFormPage() {
             required
           />
         </label>
-        <button type="submit" className={settingsButtonClassName} disabled={busy}>
-          {busy ? "Wird gespeichert …" : "Passwort speichern"}
-        </button>
+        <div className="flex flex-wrap items-center gap-5">
+          <button type="submit" className={settingsButtonClassName} disabled={busy}>
+            {busy ? "Wird gespeichert …" : "Passwort speichern"}
+          </button>
+          <Link href="/forgot-password" className="text-sm text-zinc-400 transition hover:text-zinc-200">
+            Passwort vergessen
+          </Link>
+        </div>
         {message && <p role="alert" className="text-sm text-rose-300">{message}</p>}
       </form>
     </SettingsPageFrame>
