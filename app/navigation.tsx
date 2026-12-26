@@ -10,7 +10,7 @@ import { createClient } from "@/lib/supabase/client";
 import { getProfileAvatarSrc } from "@/lib/profile-avatar";
 import { ProfileAvatarPlaceholder } from "@/components/profile-avatar-placeholder";
 
-type SupplementalIconKind = "friends" | "profile" | "settings" | "imprint" | "privacy";
+type SupplementalIconKind = "friends" | "profile" | "settings" | "imprint" | "privacy" | "support";
 type MenuItem = { label: string; href: string; icon?: SupplementalIconKind };
 type MobileIconKind = "start" | "analysis" | "tactics" | "training" | "friends" | "more";
 
@@ -145,6 +145,13 @@ function SupplementalNavIcon({ kind }: { kind: SupplementalIconKind }) {
       </svg>
     );
   }
+  if (kind === "support") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
+        <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.19 2.46.56 3.58a1 1 0 0 1-.25 1.01l-2.19 2.2Z" fill="#e8c29f" stroke="#9a7257" strokeWidth=".8" strokeLinejoin="round" />
+      </svg>
+    );
+  }
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
       <path d="M5 2.5h9l5 5V21H5V2.5Z" fill="#f4f5f5" />
@@ -253,7 +260,7 @@ export default function AppNavigation() {
       <div className="mt-2 border-t border-white/10 pt-2">
         {navLink({ label: "Impressum", href: "/impressum", icon: "imprint" })}
         {navLink({ label: "Datenschutz", href: "/datenschutz", icon: "privacy" })}
-        {navLink({ label: "Support", href: "/support" })}
+        {navLink({ label: "Support", href: "/support", icon: "support" })}
       </div>
       <div className="mt-2 border-t border-white/10 pt-2">
         <InstallAppLink className="flex items-center justify-between rounded-lg px-4 py-2.5 text-sm font-medium text-neutral-300 transition-colors hover:bg-white/[0.04] hover:text-white">App installieren</InstallAppLink>

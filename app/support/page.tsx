@@ -6,7 +6,7 @@ export default function SupportPage() {
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Support</h1>
         </header>
         <p className="text-sm text-slate-300">
-          Ansprechpartner: David Mattis Bickle · E-Mail:{" "}
+          Ansprechpartner per E-Mail:{" "}
           <a href="mailto:support@chesscage.com" className="text-amber-200 underline underline-offset-4">support@chesscage.com</a>
         </p>
       </div>
