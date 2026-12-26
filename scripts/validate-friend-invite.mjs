@@ -27,10 +27,20 @@ assert.ok(friendsPage.indexOf('aria-labelledby="friends-heading"') < friendsPage
 assert.doesNotMatch(friendsPage, /Weitere Freundesfunktionen|Freunde verwalten|Blockierte Nutzer|blockUser|unblockUser|removeFriend|Blockieren|Entblocken|Entfernen|list_my_blocked_users|remove_friend|block_user|unblock_user/);
 
 const navigation = await readFile(new URL("../app/navigation.tsx", import.meta.url), "utf8");
-assert.match(navigation, /pathname === "\/freunde" \? "hidden"/);
+assert.match(navigation, /aria-label="Mobile-Hauptnavigation" className="mobile-bottom-nav fixed/);
+assert.doesNotMatch(navigation, /pathname === "\/freunde" \? "hidden"/);
 
 const friendsRoute = await readFile(new URL("../app/freunde/page.tsx", import.meta.url), "utf8");
 assert.doesNotMatch(friendsRoute, /← Übersicht/);
+assert.match(friendsRoute, /pb-28/);
+
+const profileView = await readFile(new URL("../app/profile/profile-view.tsx", import.meta.url), "utf8");
+assert.match(profileView, /viewerId !== profile\.id && relationshipStatus === "friend"/);
+assert.match(profileView, /<header className="flex items-center justify-between gap-4">[\s\S]*?Freund entfernen/);
+assert.match(profileView, /Freund entfernen/);
+assert.match(profileView, /rpc\("remove_friend", \{ p_other_user_id: profile\.id \}\)/);
+assert.match(profileView, /Freund konnte nicht entfernt werden/);
+assert.match(profileView, /setRelationshipStatus\("none"\)/);
 
 const registrationMetadata = await readFile(new URL("../app/auth/register/layout.tsx", import.meta.url), "utf8");
 assert.match(registrationMetadata, /title: "CHESSCAGE – Registrieren"/);
