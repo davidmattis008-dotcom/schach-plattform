@@ -1,16 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { createClient } from "@/lib/supabase/client";
 import { formatLastSeen } from "@/lib/format-last-seen";
 import { ProfileAvatarImage } from "@/components/profile-avatar-placeholder";
 import { FriendsNavIcon } from "@/components/friends-nav-icon";
 import { getCountryFlag, getCountryName } from "@/lib/profile-countries";
-import { FriendQrScanner } from "@/components/friend-qr-scanner";
-import { getFriendInviteText } from "@/lib/friend-invite-url";
+import { FRIEND_INVITE_URL, getFriendInviteText } from "@/lib/friend-invite-url";
 
 type Person = {
   id: string;
@@ -25,10 +23,6 @@ type Person = {
 };
 type FriendRequest = { request_id: string; user_id: string; username: string; avatar_url: string | null; status: string; direction: "incoming" | "outgoing"; created_at: string };
 type BlockedUser = { user_id: string; username: string; created_at: string };
-
-const subscribeToOrigin = () => () => {};
-const getOriginSnapshot = () => window.location.origin;
-const getServerOriginSnapshot = () => "";
 
 function needsSocialMigrations(error: unknown) {
   if (!error || typeof error !== "object") return false;
@@ -53,21 +47,13 @@ export function SocialHub() {
   const [error, setError] = useState("");
   const [sharingInvite, setSharingInvite] = useState(false);
   const [inviteMessage, setInviteMessage] = useState("");
-  const [inviteMenuOpen, setInviteMenuOpen] = useState(false);
-  const [scannerOpen, setScannerOpen] = useState(false);
-  const origin = useSyncExternalStore(subscribeToOrigin, getOriginSnapshot, getServerOriginSnapshot);
-  const registrationUrl = origin ? new URL("/auth/register", origin).toString() : "";
-  const router = useRouter();
+  const [requestsOpen, setRequestsOpen] = useState(false);
+  const registrationUrl = FRIEND_INVITE_URL;
   const supabaseRef = useRef<ReturnType<typeof createClient> | null>(null);
   const getSupabase = useCallback(() => {
     if (!supabaseRef.current) supabaseRef.current = createClient();
     return supabaseRef.current;
   }, []);
-
-  const handleScannedInvite = useCallback((path: string) => {
-    setScannerOpen(false);
-    router.push(path);
-  }, [router]);
 
   const loadFriends = useCallback(async () => {
     const supabase = getSupabase();
@@ -135,28 +121,6 @@ export function SocialHub() {
     };
   }, [getSupabase, userId]);
 
-  async function copyRegistrationLink() {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(registrationUrl);
-      } else {
-        const input = document.createElement("textarea");
-        input.value = registrationUrl;
-        input.style.position = "fixed";
-        input.style.opacity = "0";
-        document.body.append(input);
-        input.select();
-        const copied = document.execCommand("copy");
-        input.remove();
-        if (!copied) throw new Error("Kopieren nicht möglich.");
-      }
-      setInviteMessage("Freundeslink wurde kopiert.");
-    } catch (copyError) {
-      console.error("Freundeslink konnte nicht kopiert werden:", copyError);
-      setInviteMessage("Link konnte nicht kopiert werden. Bitte markiere und kopiere ihn manuell.");
-    }
-  }
-
   async function blockUser(person: Pick<Person, "id" | "username">) {
     if (!window.confirm(`${person.username} blockieren? Die Freundschaft wird entfernt.`)) return;
     try {
@@ -206,21 +170,21 @@ export function SocialHub() {
   }
 
   async function shareRegistrationLink() {
+    if (typeof navigator.share !== "function") {
+      setInviteMessage("Teilen wird von diesem Gerät oder Browser nicht unterstützt.");
+      return;
+    }
+
     setSharingInvite(true);
     setInviteMessage("");
 
     try {
-      if (typeof navigator.share === "function") {
-        await navigator.share({
-          title: "CHESSCAGE",
-          text: getFriendInviteText(registrationUrl),
-          url: registrationUrl,
-        });
-        setInviteMessage("Einladung wurde geteilt.");
-        return;
-      }
-
-      await copyRegistrationLink();
+      await navigator.share({
+        title: "CHESSCAGE",
+        text: getFriendInviteText(registrationUrl),
+        url: registrationUrl,
+      });
+      setInviteMessage("Einladung wurde geteilt.");
     } catch (shareError) {
       if (shareError instanceof Error && shareError.name === "AbortError") {
         setInviteMessage("Teilen abgebrochen.");
@@ -266,51 +230,43 @@ export function SocialHub() {
     await loadFriends();
   }
 
-  const inviteText = getFriendInviteText(registrationUrl);
-  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(inviteText)}`;
-  const emailUrl = `mailto:?subject=${encodeURIComponent("Einladung zu CHESSCAGE")}&body=${encodeURIComponent(inviteText)}`;
-
   return (
     <div className="mx-auto min-w-0 max-w-7xl space-y-6">
-      <section className="rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] sm:p-6">
-        <div className="grid gap-5 sm:grid-cols-[1fr_auto] sm:items-center">
-          <div className="min-w-0">
-            <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
+      <section className="relative rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] sm:p-6">
+        <div className="flex items-start justify-between gap-3">
+          <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
               <FriendsNavIcon compact />
               Dein Freundeslink
-            </h2>
-            <p className="mt-2 text-sm text-neutral-400">Scanne den QR-Code oder teile deinen Link, damit Freunde CHESSCAGE beitreten können.</p>
-            <button type="button" onClick={() => void copyRegistrationLink()} disabled={!registrationUrl} className="mt-4 block w-full max-w-xl truncate rounded-xl border border-[#d4af37]/20 bg-black/40 px-4 py-3 text-left text-sm text-[#e7c95c] transition hover:border-[#d4af37]/50 hover:bg-white/[0.04] disabled:opacity-50" aria-label="Freundeslink kopieren">
-              {registrationUrl || "Freundeslink wird geladen …"}
+          </h2>
+          <div className="relative">
+            <button type="button" onClick={() => setRequestsOpen((open) => !open)} aria-label="Freundschaftsanfragen öffnen" aria-expanded={requestsOpen} aria-controls="friend-requests-menu" className="rounded-lg p-2 text-neutral-300 transition hover:bg-white/[0.06] hover:text-white">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
             </button>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <button type="button" onClick={() => setInviteMenuOpen((open) => !open)} aria-expanded={inviteMenuOpen} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-green-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-500">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5"><path d="M3.75 6.75A2.25 2.25 0 0 1 6 4.5h12a2.25 2.25 0 0 1 2.25 2.25v10.5A2.25 2.25 0 0 1 18 19.5H6a2.25 2.25 0 0 1-2.25-2.25V6.75Z" stroke="currentColor" strokeWidth="1.7" /><path d="m4.5 6 7.5 6 7.5-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                Freunde einladen
-              </button>
-              <button type="button" onClick={() => setScannerOpen((open) => !open)} aria-expanded={scannerOpen} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#d4af37]/25 px-4 py-2.5 text-sm font-semibold text-[#e7c95c] transition hover:bg-white/[0.05]">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3m-8 0H5a1 1 0 0 1-1-1v-3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /><path d="M8 8h3v3H8zm5 5h3v3h-3zm1-5h2m-8 8h2" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></svg>
-                QR-Code scannen
-              </button>
-            </div>
-            {inviteMenuOpen && (
-              <div className="mt-3 flex flex-wrap gap-2 rounded-xl border border-white/[0.08] bg-black/30 p-3">
-                <a href={registrationUrl ? whatsappUrl : undefined} target="_blank" rel="noopener noreferrer" aria-disabled={!registrationUrl} className={`rounded-lg bg-green-600 px-3 py-2 text-sm font-semibold text-white hover:bg-green-500 ${registrationUrl ? "" : "pointer-events-none opacity-50"}`}>Per WhatsApp</a>
-                <a href={registrationUrl ? emailUrl : undefined} aria-disabled={!registrationUrl} className={`rounded-lg border border-white/[0.12] px-3 py-2 text-sm font-semibold text-neutral-200 hover:bg-white/[0.06] ${registrationUrl ? "" : "pointer-events-none opacity-50"}`}>Per E-Mail</a>
-                <button type="button" onClick={() => void shareRegistrationLink()} disabled={sharingInvite || !registrationUrl} className="rounded-lg border border-white/[0.12] px-3 py-2 text-sm font-semibold text-neutral-200 hover:bg-white/[0.06] disabled:opacity-50">{sharingInvite ? "Wird geteilt …" : "Weitere Optionen / Link kopieren"}</button>
+            {requestsOpen && (
+              <div id="friend-requests-menu" className="absolute right-0 top-full z-20 mt-2 w-[min(22rem,calc(100vw-3rem))] rounded-xl border border-[#d4af37]/20 bg-[#111315] p-3 shadow-xl" aria-label="Freundschaftsanfragen">
+                <h3 className="px-1 pb-2 text-sm font-semibold text-white">Freundschaftsanfragen</h3>
+                {!userId ? <p className="px-1 py-2 text-sm text-neutral-400">Melde dich an, um Anfragen zu sehen.</p>
+                  : requests.length === 0 ? <p className="px-1 py-2 text-sm text-neutral-400">Keine offenen Anfragen.</p>
+                    : <ul className="max-h-72 divide-y divide-white/[0.07] overflow-y-auto">{requests.map((request) => <li key={request.request_id} className="flex min-w-0 flex-wrap items-center gap-2 py-3">
+                      <Link href={`/profile/${encodeURIComponent(request.username)}`} className="flex min-w-0 flex-1 items-center gap-2"><Avatar person={request} userId={request.user_id} size="h-9 w-9" /><span className="truncate text-sm text-neutral-200">{request.username}</span></Link>
+                      {request.direction === "incoming" ? <><button type="button" onClick={() => void respondToRequest(request, true)} className="rounded-lg bg-[#d4af37] px-3 py-2 text-xs font-semibold text-[#090b0e] hover:bg-[#e7c95c]">Annehmen</button><button type="button" onClick={() => void respondToRequest(request, false)} className="rounded-lg border border-white/[0.12] px-3 py-2 text-xs text-neutral-300 hover:bg-white/[0.06]">Ablehnen</button></> : <span className="text-xs text-neutral-500">Ausstehend</span>}
+                    </li>)}</ul>}
               </div>
             )}
-            {inviteMessage && <p role="status" className="mt-3 text-sm text-emerald-300">{inviteMessage}</p>}
           </div>
-          <div className="justify-self-center rounded-2xl bg-white p-3 shadow-lg sm:justify-self-end">
-            {registrationUrl
-              ? <QRCodeSVG value={registrationUrl} size={168} level="M" title="QR-Code deines CHESSCAGE-Freundeslinks" />
-              : <div className="flex h-[168px] w-[168px] items-center justify-center text-sm text-neutral-500">QR-Code wird geladen …</div>}
-          </div>
+        </div>
+        <div className="mt-5 flex justify-center rounded-2xl bg-white p-4 shadow-lg">
+          <QRCodeSVG value={registrationUrl} size={256} level="M" title="QR-Code deines CHESSCAGE-Freundeslinks" />
+        </div>
+        <div className="mt-5 flex flex-col items-center">
+          <button type="button" onClick={() => void shareRegistrationLink()} disabled={sharingInvite} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#d4af37] px-5 py-3 text-sm font-semibold text-[#090b0e] transition hover:bg-[#e7c95c] disabled:opacity-50">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5"><path d="M3.75 6.75A2.25 2.25 0 0 1 6 4.5h12a2.25 2.25 0 0 1 2.25 2.25v10.5A2.25 2.25 0 0 1 18 19.5H6a2.25 2.25 0 0 1-2.25-2.25V6.75Z" stroke="currentColor" strokeWidth="1.7" /><path d="m4.5 6 7.5 6 7.5-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            {sharingInvite ? "Wird geteilt …" : "Freunde einladen"}
+          </button>
+          {inviteMessage && <p role="status" className="mt-3 text-center text-sm text-emerald-300">{inviteMessage}</p>}
         </div>
       </section>
 
-      {scannerOpen && registrationUrl && <FriendQrScanner origin={origin} onValidInvite={handleScannedInvite} onClose={() => setScannerOpen(false)} />}
       {error && <p role="status" className="rounded-xl border border-amber-200/15 bg-[#090b0e]/95 p-3 text-sm text-amber-100/80">{error}</p>}
 
       {loading ? (
@@ -318,8 +274,8 @@ export function SocialHub() {
       ) : !userId ? (
         <section className="rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-5">
           <h2 className="text-lg font-semibold text-white">Melde dich an, um Freunde zu finden</h2>
-          <p className="mt-2 text-sm text-neutral-400">Dein Freundeslink und QR-Code können auch ohne Anmeldung geteilt werden.</p>
-          <Link href="/login" className="mt-4 inline-flex rounded-xl bg-green-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-500">Zum Login</Link>
+          <p className="mt-2 text-sm text-neutral-400">Melde dich an, um Freunde zu finden und Anfragen zu verwalten.</p>
+          <Link href="/login" className="mt-4 inline-flex rounded-xl bg-[#d4af37] px-4 py-2.5 text-sm font-semibold text-[#090b0e] hover:bg-[#e7c95c]">Zum Login</Link>
         </section>
       ) : (
         <>
@@ -328,14 +284,14 @@ export function SocialHub() {
             <label htmlFor="player-search" className="sr-only">Nach Spielernamen suchen</label>
             <div className="mt-3 flex gap-2">
               <input id="player-search" value={search} onChange={(event) => setSearch(event.target.value)} maxLength={20} placeholder="Benutzername eingeben" className="min-w-0 flex-1 rounded-xl border border-white/[0.12] bg-black/40 px-4 py-3 text-sm text-white outline-none placeholder:text-neutral-500 focus:border-[#d4af37]/60" />
-              <button type="submit" disabled={searching} aria-label="Spieler suchen" className="rounded-xl bg-green-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-green-500 disabled:opacity-50">{searching ? "Sucht …" : "Suchen"}</button>
+              <button type="submit" disabled={searching} aria-label="Spieler suchen" className="rounded-xl border border-[#d4af37]/40 px-4 py-3 text-sm font-semibold text-[#e7c95c] transition hover:bg-white/[0.05] disabled:opacity-50">{searching ? "Sucht …" : "Suchen"}</button>
             </div>
             {results.length > 0 && <ul className="mt-3 divide-y divide-white/[0.07]">{results.map((person) => <li key={person.id} className="flex items-center gap-3 py-3">
               <Link href={`/profile/${encodeURIComponent(person.username)}`} className="group flex min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-2 transition hover:bg-white/[0.06]">
                 <Avatar person={person} userId={person.id} size="h-11 w-11 shrink-0 rounded-full border border-[#d4af37]/15" />
                 <span className="min-w-0 truncate text-sm font-semibold text-neutral-100 group-hover:text-white">{person.username}</span>
               </Link>
-              <button type="button" onClick={() => void requestFriend(person.username)} className="shrink-0 rounded-lg bg-green-600 px-3 py-2 text-xs font-semibold text-white hover:bg-green-500">Hinzufügen</button>
+              <button type="button" onClick={() => void requestFriend(person.username)} className="shrink-0 rounded-lg bg-[#d4af37] px-3 py-2 text-xs font-semibold text-[#090b0e] hover:bg-[#e7c95c]">Hinzufügen</button>
               <button type="button" onClick={() => void blockUser(person)} className="shrink-0 rounded-lg border border-rose-900/70 px-3 py-2 text-xs text-rose-300 hover:bg-rose-950/40">Blockieren</button>
             </li>)}</ul>}
             {!searching && !error && search.trim().length >= 3 && results.length === 0 && <p className="mt-3 text-sm text-neutral-500">Keine Spieler gefunden.</p>}
@@ -382,14 +338,6 @@ export function SocialHub() {
                 })}
               </ul>
             )}
-          </section>
-
-          <section className="rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-4 sm:p-5">
-            <h2 className="font-semibold text-white">Freundschaftsanfragen</h2>
-            {requests.length === 0 ? <p className="mt-3 text-sm text-neutral-500">Keine offenen Anfragen.</p> : <ul className="mt-3 divide-y divide-white/[0.07]">{requests.map((request) => <li key={request.request_id} className="flex min-w-0 flex-wrap items-center gap-2 py-3">
-              <Link href={`/profile/${encodeURIComponent(request.username)}`} className="flex min-w-0 flex-1 items-center gap-2"><Avatar person={request} userId={request.user_id} size="h-9 w-9" /><span className="truncate text-sm text-neutral-200">{request.username}</span></Link>
-              {request.direction === "incoming" ? <><button type="button" onClick={() => void respondToRequest(request, true)} className="rounded-lg bg-green-600 px-3 py-2 text-xs font-semibold text-white hover:bg-green-500">Annehmen</button><button type="button" onClick={() => void respondToRequest(request, false)} className="rounded-lg border border-white/[0.12] px-3 py-2 text-xs text-neutral-300 hover:bg-white/[0.06]">Ablehnen</button></> : <span className="text-xs text-neutral-500">Ausstehend</span>}
-            </li>)}</ul>}
           </section>
 
           <details className="rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-4 sm:p-5">
