@@ -84,7 +84,6 @@ export default function LoginPage() {
             <div>
               <label htmlFor="login-identifier" className="mb-2 block text-sm font-medium text-slate-200">E-Mail oder Benutzername</label>
               <input id="login-identifier" type="text" autoComplete="username" value={identifier} onChange={(e) => setIdentifier(e.target.value)} required className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition placeholder:text-slate-600 focus:border-emerald-400" placeholder="E-Mail oder Benutzername" />
-              <p className="mt-2 text-sm text-slate-500">Für E-Mail und Benutzernamen verwendest du dasselbe Passwort.</p>
             </div>
             <div>
               <label htmlFor="password" className="mb-2 block text-sm font-medium text-slate-200">Passwort</label>

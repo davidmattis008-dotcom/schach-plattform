@@ -202,46 +202,9 @@ export default function AppNavigation() {
     || pathname === "/support"
     || pathname === "/installieren";
   const [open, setOpen] = useState(false);
-  const [authenticated, setAuthenticated] = useState<boolean | null>(null);
   const [desktopMoreState, setDesktopMoreState] = useState<{ pathname: string; expanded: boolean } | null>(null);
   const [homePanel, setHomePanel] = useState<HomeHeaderPanel>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    let active = true;
-    async function loadAuthState() {
-      try {
-        const supabase = createClient();
-        const { data: { user } } = await supabase.auth.getUser();
-        if (active) setAuthenticated(Boolean(user));
-      } catch {
-        if (active) setAuthenticated(false);
-      }
-    }
-    void loadAuthState();
-    return () => { active = false; };
-  }, [pathname]);
-
-  const protectedHrefs = new Set([
-    "/analyse",
-    "/taktik",
-    "/lernen",
-    "/repertoire",
-    "/freunde",
-    "/profile",
-    "/einstellungen",
-    "/bot",
-    "/play",
-    "/online",
-    "/partien",
-    "/verein",
-  ]);
-
-  function getNavigationHref(href: string) {
-    if (authenticated !== false) return href;
-    const [route] = href.split(/[?#]/);
-    return protectedHrefs.has(route) ? `/login?next=${encodeURIComponent(href)}` : href;
-  }
 
   useEffect(() => {
     if (!open) return;
@@ -267,11 +230,10 @@ export default function AppNavigation() {
 
   function navLink(item: MenuItem, nested = false) {
     const active = isActive(item);
-    const href = getNavigationHref(item.href);
     return (
       <Link
         key={item.href}
-        href={href}
+        href={item.href}
         onClick={() => {
           setOpen(false);
         }}
@@ -332,10 +294,10 @@ export default function AppNavigation() {
 
         <nav aria-label="Hauptnavigation" className="flex-1 space-y-1 overflow-y-auto">
           <div className="hidden space-y-1 md:block">
-            <DesktopNavLink href={getNavigationHref("/")} label="START" kind="start" active={pathname === "/"} />
-            <DesktopNavLink href={getNavigationHref("/analyse")} label="ANALYSE" kind="analysis" active={analysisActive} />
-            <DesktopNavLink href={getNavigationHref("/taktik")} label="TAKTIK" kind="tactics" active={tacticsActive} />
-            <DesktopNavLink href={getNavigationHref("/lernen")} label="TRAINING" kind="training" active={trainingActive} />
+            <DesktopNavLink href="/" label="START" kind="start" active={pathname === "/"} />
+            <DesktopNavLink href="/analyse" label="ANALYSE" kind="analysis" active={analysisActive} />
+            <DesktopNavLink href="/taktik" label="TAKTIK" kind="tactics" active={tacticsActive} />
+            <DesktopNavLink href="/lernen" label="TRAINING" kind="training" active={trainingActive} />
           </div>
           <button
             type="button"
@@ -359,10 +321,10 @@ export default function AppNavigation() {
       </aside>
 
       <nav aria-label="Mobile-Hauptnavigation" className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-30 flex items-stretch justify-around gap-1 border-t border-[#d4af37]/15 bg-[#090b0e]/95 px-2 pt-2 shadow-[0_-8px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl md:hidden">
-        <MobileNavLink href={getNavigationHref("/")} label="START" kind="start" active={pathname === "/"} />
-        <MobileNavLink href={getNavigationHref("/analyse")} label="ANALYSE" kind="analysis" active={analysisActive} />
-        <MobileNavLink href={getNavigationHref("/taktik")} label="TAKTIK" kind="tactics" active={tacticsActive} />
-        <MobileNavLink href={getNavigationHref("/lernen")} label="TRAINING" kind="training" active={trainingActive} />
+        <MobileNavLink href="/" label="START" kind="start" active={pathname === "/"} />
+        <MobileNavLink href="/analyse" label="ANALYSE" kind="analysis" active={analysisActive} />
+        <MobileNavLink href="/taktik" label="TAKTIK" kind="tactics" active={tacticsActive} />
+        <MobileNavLink href="/lernen" label="TRAINING" kind="training" active={trainingActive} />
         <button
           ref={menuButtonRef}
           type="button"
