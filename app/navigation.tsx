@@ -319,7 +319,7 @@ export default function AppNavigation() {
         </nav>
       </aside>
 
-      <nav aria-label="Mobile-Hauptnavigation" className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-30 flex items-stretch justify-around gap-1 border-t border-[#d4af37]/15 bg-[#090b0e]/95 px-2 pt-2 shadow-[0_-8px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl md:hidden">
+      <nav aria-label="Mobile-Hauptnavigation" className={`${pathname === "/freunde" ? "hidden" : "mobile-bottom-nav fixed inset-x-0 bottom-0 z-30 flex items-stretch justify-around gap-1 border-t border-[#d4af37]/15 bg-[#090b0e]/95 px-2 pt-2 shadow-[0_-8px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl md:hidden"}`}>
         <MobileNavLink href="/" label="START" kind="start" active={pathname === "/"} />
         <MobileNavLink href="/analyse" label="ANALYSE" kind="analysis" active={analysisActive} />
         <MobileNavLink href="/taktik" label="TAKTIK" kind="tactics" active={tacticsActive} />

@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import manifestRoute from "../app/manifest.ts";
+import { FRIEND_INVITE_URL, getFriendInviteText } from "../lib/friend-invite-url.ts";
+
+const inviteText = getFriendInviteText(FRIEND_INVITE_URL);
+assert.equal(FRIEND_INVITE_URL, "https://www.chesscage.com/auth/register");
+assert.equal(inviteText, `Ich lade dich zu CHESSCAGE ein. Registriere dich hier: ${FRIEND_INVITE_URL}`);
+assert.doesNotMatch(inviteText, /schach|spielen/i);
+
+const friendsPage = await readFile(new URL("../components/social-hub.tsx", import.meta.url), "utf8");
+assert.doesNotMatch(friendsPage, /create_chess_challenge|respond_chess_challenge|list_my_chess_challenges|\/online\/partie|Herausfordern|Partie öffnen|Annehmen & spielen/);
+assert.match(friendsPage, /navigator\.share\(/);
+assert.match(friendsPage, /Teilen wird von diesem Gerät oder Browser nicht unterstützt/);
+assert.doesNotMatch(friendsPage, /navigator\.clipboard|execCommand|wa\.me|mailto:|QR-Code scannen|href=\{registrationUrl/);
+assert.doesNotMatch(friendsPage, /bg-green-\d+|hover:bg-green-\d+/);
+assert.match(friendsPage, /size=\{256\}/);
+assert.doesNotMatch(friendsPage, /QR-Code wird geladen/);
+assert.match(friendsPage, /Freunde einladen/);
+assert.match(friendsPage, /aria-label="Freundschaftsanfragen öffnen"/);
+assert.doesNotMatch(friendsPage, /<h2 className="font-semibold text-white">Freundschaftsanfragen/);
+
+const navigation = await readFile(new URL("../app/navigation.tsx", import.meta.url), "utf8");
+assert.match(navigation, /pathname === "\/freunde" \? "hidden"/);
+
+const friendsRoute = await readFile(new URL("../app/freunde/page.tsx", import.meta.url), "utf8");
+assert.doesNotMatch(friendsRoute, /← Übersicht/);
+
+const registrationMetadata = await readFile(new URL("../app/auth/register/layout.tsx", import.meta.url), "utf8");
+assert.match(registrationMetadata, /title: "CHESSCAGE – Registrieren"/);
+assert.match(registrationMetadata, /description: "Erstelle deinen Account bei CHESSCAGE\."/);
+assert.match(registrationMetadata, /url: registrationUrl/);
+assert.match(registrationMetadata, /url: shareImageUrl/);
+assert.match(registrationMetadata, /https:\/\/www\.chesscage\.com\/auth\/register/);
+assert.match(registrationMetadata, /https:\/\/www\.chesscage\.com\/logo\.png/);
+assert.doesNotMatch(registrationMetadata, /noindex/);
+
+const proxy = await readFile(new URL("../proxy.ts", import.meta.url), "utf8");
+assert.match(proxy, /pathname === "\/auth\/register"/);
+
+const manifest = manifestRoute();
+assert.equal(manifest.scope, "/");
+assert.equal(manifest.start_url, "/");
+assert.deepEqual(manifest.launch_handler, { client_mode: "navigate-existing" });
+
+console.log("Friend invitation, PWA manifest, and registration preview checks passed.");
