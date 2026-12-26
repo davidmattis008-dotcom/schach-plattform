@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ProfileAvatarImage } from "@/components/profile-avatar-placeholder";
 import { createClient } from "@/lib/supabase/client";
 import { getCountryFlag, getCountryName, PROFILE_COUNTRIES } from "@/lib/profile-countries";
+import { getUsernameModerationError } from "@/lib/username-moderation";
 
 export type SocialProfile = {
   id: string;
@@ -129,6 +130,11 @@ export function ProfileEditor({ profile, editable, onProfileSaved }: ProfileEdit
         setMessage("Der Benutzername muss 3 bis 20 Zeichen haben und darf nur Buchstaben, Zahlen und Unterstriche enthalten.");
         return;
       }
+      const moderationError = getUsernameModerationError(username);
+      if (moderationError) {
+        setMessage(moderationError);
+        return;
+      }
       updatedProfile.username = username;
     } else if (activeField === "bio") {
       if (draft.trim().length > 500) {
@@ -206,7 +212,9 @@ export function ProfileEditor({ profile, editable, onProfileSaved }: ProfileEdit
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch (saveError) {
       const errorMessage = backendErrorText(saveError);
-      if (/bereits vergeben|Benutzername/i.test(errorMessage)) {
+      if (errorMessage.includes("nicht erlaubt")) {
+        setMessage("Dieser Benutzername ist nicht erlaubt. Bitte wähle einen anderen.");
+      } else if (/bereits vergeben|Benutzername/i.test(errorMessage)) {
         setMessage(errorMessage.includes("bereits vergeben") ? errorMessage : "Bitte prüfe deinen Benutzernamen.");
       } else if (/Bucket not found|profile-avatars/i.test(errorMessage)) {
         setMessage("Der Bildspeicher ist noch nicht eingerichtet. Bitte wende die Supabase-Migrationen an.");

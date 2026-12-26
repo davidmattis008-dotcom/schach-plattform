@@ -17,6 +17,7 @@
     "test:opening-repertoire": "node scripts/validate-opening-repertoire.mjs",
     "test:checkmate-training": "node scripts/validate-checkmate-training.mjs",
     "test:learning-paths": "node --experimental-strip-types scripts/validate-learning-paths.mjs",
+    "test:username-moderation": "node --experimental-strip-types scripts/validate-username-moderation.mjs",
     "import:opening-database": "node scripts/import-opening-database.mjs",
     "import:endgame-exercises": "node scripts/import-endgame-exercises.mjs"
   },
