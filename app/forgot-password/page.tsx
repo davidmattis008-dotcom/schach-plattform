@@ -11,6 +11,9 @@ function ForgotPasswordForm() {
   const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
   const error = searchParams.get("error");
+  const fromPasswordSettings = searchParams.get("returnTo") === "password-settings";
+  const returnHref = fromPasswordSettings ? "/einstellungen/konto/passwort/aendern" : "/login";
+  const returnLabel = fromPasswordSettings ? "Zurück zu Passwort ändern" : "Zurück zum Einloggen";
   const notice = message || (
     error === "invalid-link"
       ? "Der Link ist ungültig oder abgelaufen. Bitte fordere einen neuen Link zum Zurücksetzen an."
@@ -45,7 +48,9 @@ function ForgotPasswordForm() {
             <button type="submit" disabled={loading} className="w-full rounded-lg bg-emerald-400 px-4 py-3 font-semibold text-slate-950 transition hover:bg-emerald-300 disabled:opacity-50">{loading ? "Sende Link..." : "Link per E-Mail senden"}</button>
           </form>
           {notice && <p role="status" className="mt-6 rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm text-slate-300">{notice}</p>}
-          <p className="mt-6 text-sm text-slate-400"><Link className="underline hover:text-white" href="/login">Zurück zum Einloggen</Link></p>
+          <p className="mt-6 text-sm text-slate-400">
+            <Link className="underline hover:text-white" href={returnHref}>{returnLabel}</Link>
+          </p>
         </section>
       </div>
     </main>
