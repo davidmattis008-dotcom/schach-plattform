@@ -78,7 +78,7 @@ export default function ProfileSetupPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center bg-slate-950 px-4 py-10 text-white sm:px-6">
+    <main className="flex min-h-screen items-center bg-black px-4 py-10 text-white sm:px-6">
       <div className="mx-auto w-full max-w-xl rounded-3xl border border-[#d4af37]/20 bg-gradient-to-br from-neutral-900 via-neutral-950 to-black p-6 shadow-[0_24px_70px_rgba(0,0,0,0.45)] sm:p-10">
         <div className="mb-8 flex items-center justify-between">
           <Link href="/" aria-label="CHESSCAGE Startseite" className="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.12em] text-white transition hover:text-slate-200">
