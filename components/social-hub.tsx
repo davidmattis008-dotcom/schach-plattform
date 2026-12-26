@@ -58,6 +58,8 @@ export function SocialHub() {
   const [searching, setSearching] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [sharingInvite, setSharingInvite] = useState(false);
+  const [inviteMessage, setInviteMessage] = useState("");
   const router = useRouter();
   const supabaseRef = useRef<ReturnType<typeof createClient> | null>(null);
   const getSupabase = useCallback(() => {
@@ -271,6 +273,39 @@ export function SocialHub() {
     }
   }
 
+  async function shareRegistrationLink() {
+    setSharingInvite(true);
+    setInviteMessage("");
+    const registrationUrl = new URL("/auth/register", window.location.origin).toString();
+
+    try {
+      if (typeof navigator.share === "function") {
+        await navigator.share({
+          title: "CHESSCAGE",
+          text: "Spiel mit mir Schach auf CHESSCAGE!",
+          url: registrationUrl,
+        });
+        setInviteMessage("Einladung wurde geteilt.");
+        return;
+      }
+
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Die Zwischenablage ist in diesem Browser nicht verfügbar.");
+      }
+      await navigator.clipboard.writeText(registrationUrl);
+      setInviteMessage("Registrierungslink wurde kopiert.");
+    } catch (shareError) {
+      if (shareError instanceof Error && shareError.name === "AbortError") {
+        setInviteMessage("Teilen abgebrochen.");
+        return;
+      }
+      console.error("Einladungslink konnte nicht geteilt werden:", shareError);
+      setInviteMessage("Einladungslink konnte nicht geteilt werden. Bitte versuche es erneut.");
+    } finally {
+      setSharingInvite(false);
+    }
+  }
+
   async function requestFriend(username: string) {
     try {
       const { error: requestError } = await getSupabase().rpc("request_friend", { p_username: username });
@@ -322,6 +357,19 @@ export function SocialHub() {
       {tab === "friends" && (
         <div className="grid min-w-0 gap-4">
           <section className="min-w-0 space-y-4">
+            <section className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-semibold">Freunde einladen</h2>
+                  <p className="mt-1 text-sm text-slate-400">Teile den Registrierungslink, damit sich andere anmelden können.</p>
+                </div>
+                <button type="button" onClick={() => void shareRegistrationLink()} disabled={sharingInvite} className="rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-300 disabled:opacity-50">
+                  {sharingInvite ? "Wird geteilt …" : "Einladung teilen"}
+                </button>
+              </div>
+              {inviteMessage && <p role="status" className="mt-3 rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm text-slate-300">{inviteMessage}</p>}
+            </section>
+
             <form onSubmit={searchProfiles} className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5">
               <h2 className="font-semibold">Spieler finden</h2>
               <label htmlFor="player-search" className="sr-only">Nach Spielernamen suchen</label>
