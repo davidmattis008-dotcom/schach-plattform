@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -10,7 +9,10 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
+  function getNextPath() {
+    const next = new URLSearchParams(window.location.search).get("next");
+    return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+  }
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -61,8 +63,8 @@ export default function LoginPage() {
         return;
       }
       const { data: profile } = await supabase.from("profiles").select("id").eq("id", user.id).maybeSingle();
-      if (profile) router.push("/");
-      else router.push("/profile/setup");
+      const nextPath = getNextPath();
+      window.location.replace(profile ? nextPath : `/profile/setup?next=${encodeURIComponent(nextPath)}`);
     } catch (error) {
       console.error("Login fehlgeschlagen:", error);
       setMessage("Anmeldung momentan nicht möglich. Bitte überprüfe deine Verbindung und versuche es erneut.");
@@ -82,6 +84,7 @@ export default function LoginPage() {
             <div>
               <label htmlFor="login-identifier" className="mb-2 block text-sm font-medium text-slate-200">E-Mail oder Benutzername</label>
               <input id="login-identifier" type="text" autoComplete="username" value={identifier} onChange={(e) => setIdentifier(e.target.value)} required className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition placeholder:text-slate-600 focus:border-emerald-400" placeholder="E-Mail oder Benutzername" />
+              <p className="mt-2 text-sm text-slate-500">Für E-Mail und Benutzernamen verwendest du dasselbe Passwort.</p>
             </div>
             <div>
               <label htmlFor="password" className="mb-2 block text-sm font-medium text-slate-200">Passwort</label>
