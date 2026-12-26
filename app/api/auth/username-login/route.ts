@@ -23,6 +23,13 @@ function loginError(status: number, message = "Anmeldung fehlgeschlagen. Prüfe 
   );
 }
 
+function usernameLoginUnavailable() {
+  return loginError(
+    503,
+    "Benutzername-Anmeldung ist momentan nicht verfügbar. Melde dich bitte mit deiner E-Mail-Adresse an.",
+  );
+}
+
 export async function POST(request: NextRequest) {
   if (request.headers.get("origin") !== request.nextUrl.origin) {
     return NextResponse.json(
@@ -49,10 +56,7 @@ export async function POST(request: NextRequest) {
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!supabaseUrl || !publishableKey || !serviceRoleKey) {
     console.error("Username-Anmeldung ist serverseitig nicht vollständig konfiguriert.");
-    return NextResponse.json(
-      { error: "Username-Anmeldung ist derzeit nicht verfügbar." },
-      { status: 503, headers: { "Cache-Control": "no-store" } },
-    );
+    return usernameLoginUnavailable();
   }
 
   const adminClient = createClient(supabaseUrl, serviceRoleKey, {
@@ -64,7 +68,7 @@ export async function POST(request: NextRequest) {
   );
   if (lookupError) {
     console.error("Username konnte für die Anmeldung nicht aufgelöst werden:", lookupError);
-    return loginError(503);
+    return usernameLoginUnavailable();
   }
 
   const authEmail = typeof email === "string"

@@ -14,7 +14,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "CHESSCAGE – Schachtraining und Partienanalyse",
+  title: "CHESSCAGE – Online Schachplattform",
   description: "Analysiere deine Partien, trainiere gezielt und organisiere Schachtraining für deinen Verein.",
   icons: {
     icon: "/chess-logo-512.png?v=12",

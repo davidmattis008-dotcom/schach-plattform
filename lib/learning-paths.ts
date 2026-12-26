@@ -10,7 +10,7 @@ export const LEARNING_SKILL_LEVELS = [
 ] as const;
 
 export type LearningSkillLevel = (typeof LEARNING_SKILL_LEVELS)[number];
-export type RatingSkillLevel = "beginner" | "casual" | "intermediate" | "advanced" | "expert";
+export type RatingSkillLevel = "novice" | "beginner" | "casual" | "intermediate" | "advanced" | "expert" | "master" | "elite";
 export type LearningLessonKind = "lesson" | "exercise" | "checkpoint";
 
 export const LEARNING_SKILL_LEVEL_LABELS: Record<LearningSkillLevel, string> = {
@@ -22,11 +22,14 @@ export const LEARNING_SKILL_LEVEL_LABELS: Record<LearningSkillLevel, string> = {
 };
 
 const ratingLevelToLearningLevel: Record<RatingSkillLevel, LearningSkillLevel> = {
+  novice: "beginner",
   beginner: "beginner",
   casual: "advanced_beginner",
   intermediate: "intermediate",
   advanced: "advanced",
   expert: "expert",
+  master: "expert",
+  elite: "expert",
 };
 
 export function toLearningSkillLevel(level: RatingSkillLevel): LearningSkillLevel {
