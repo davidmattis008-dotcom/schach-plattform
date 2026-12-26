@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { useAdminCenter } from "@/components/admin-center-provider";
 import { HomeHeaderActionButton, HomeHeaderPanelView, type HomeHeaderPanel } from "@/components/home-header-actions";
 import { InstallAppLink } from "@/components/install-app-link";
 import { FriendsNavIcon } from "@/components/friends-nav-icon";
@@ -191,15 +190,14 @@ export default function AppNavigation() {
   const supplementalPathActive = pathname === "/freunde"
     || pathname.startsWith("/profile")
     || pathname.startsWith("/einstellungen")
-    || pathname.startsWith("/admin")
     || pathname === "/impressum"
     || pathname === "/datenschutz"
+    || pathname === "/support"
     || pathname === "/installieren";
   const [open, setOpen] = useState(false);
   const [desktopMoreState, setDesktopMoreState] = useState<{ pathname: string; expanded: boolean } | null>(null);
   const [homePanel, setHomePanel] = useState<HomeHeaderPanel>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const { role } = useAdminCenter();
 
   useEffect(() => {
     if (!open) return;
@@ -254,11 +252,11 @@ export default function AppNavigation() {
       {navLink({ label: "Einstellungen", href: "/einstellungen", icon: "settings" })}
       <div className="mt-2 border-t border-white/10 pt-2">
         {navLink({ label: "Impressum", href: "/impressum", icon: "imprint" })}
-        {navLink({ label: "Datenschutzhinweise", href: "/datenschutz", icon: "privacy" })}
+        {navLink({ label: "Datenschutz", href: "/datenschutz", icon: "privacy" })}
+        {navLink({ label: "Support", href: "/support" })}
       </div>
       <div className="mt-2 border-t border-white/10 pt-2">
         <InstallAppLink className="flex items-center justify-between rounded-lg px-4 py-2.5 text-sm font-medium text-neutral-300 transition-colors hover:bg-white/[0.04] hover:text-white">App installieren</InstallAppLink>
-        {role && navLink({ label: "Adminbereich", href: "/admin" })}
       </div>
     </>
   );
