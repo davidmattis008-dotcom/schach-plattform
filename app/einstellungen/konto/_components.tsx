@@ -12,22 +12,25 @@ export function SettingsPageFrame({
   title,
   backHref,
   backLabel,
+  showBack = true,
   children,
 }: {
   title: string;
   backHref: string;
   backLabel: string;
+  showBack?: boolean;
   children: ReactNode;
 }) {
   return (
     <main className="min-h-screen bg-black px-5 py-8 pb-24 text-zinc-100 sm:px-8">
       <div className="mx-auto max-w-2xl">
-        <Link href={backHref} className="inline-flex items-center gap-2 text-sm text-zinc-400 transition hover:text-amber-200">
-          <span aria-hidden="true">←</span>
-          {backLabel}
-        </Link>
-        <p className="mt-7 text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">Einstellungen</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white">{title}</h1>
+        {showBack && (
+          <Link href={backHref} className="inline-flex items-center gap-2 text-sm text-zinc-400 transition hover:text-white">
+            <span aria-hidden="true">←</span>
+            {backLabel}
+          </Link>
+        )}
+        <h1 className={`${showBack ? "mt-7" : ""} text-3xl font-semibold tracking-tight text-white`}>{title}</h1>
         <div className="mt-6">{children}</div>
       </div>
     </main>
@@ -54,7 +57,6 @@ export function SettingsRow({
         <span className={`block text-sm font-medium ${danger ? "text-rose-200" : "text-white"}`}>{title}</span>
         {description && <span className="mt-1 block text-sm text-zinc-400">{description}</span>}
       </span>
-      <span aria-hidden="true" className={`shrink-0 text-xl ${danger ? "text-rose-300" : "text-amber-300"}`}>›</span>
     </Link>
   );
 }

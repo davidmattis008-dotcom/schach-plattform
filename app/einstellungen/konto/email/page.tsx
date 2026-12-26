@@ -47,10 +47,9 @@ export default function EmailSettingsPage() {
         </p>
         <Link
           href="/einstellungen/konto/email/aendern"
-          className={`${settingsQuietButtonClassName} mt-5 inline-flex items-center gap-3`}
+          className={`${settingsQuietButtonClassName} mt-5 inline-flex items-center`}
         >
           E-Mail-Adresse ändern
-          <span aria-hidden="true" className="text-lg text-amber-300">›</span>
         </Link>
       </div>
     </SettingsPageFrame>

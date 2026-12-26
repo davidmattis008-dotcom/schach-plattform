@@ -66,9 +66,6 @@ export default function ChangePasswordFormPage() {
 
   return (
     <SettingsPageFrame title="Passwort ändern" backHref="/einstellungen/konto/passwort" backLabel="Passwort">
-      <p className="mb-5 text-sm leading-6 text-zinc-400">
-        Gib dein aktuelles Passwort ein. Nach dem Speichern kehrst du zu den Kontoeinstellungen zurück.
-      </p>
       <form onSubmit={(event) => void handleSubmit(event)} autoComplete="off" className="max-w-xl space-y-4">
         <label className="block text-sm text-zinc-300">
           Aktuelles Passwort
