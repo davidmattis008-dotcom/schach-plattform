@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 import { toLearningSkillLevel, type RatingSkillLevel } from "@/lib/learning-paths";
 
@@ -79,6 +80,10 @@ export default function ProfileSetupPage() {
   return (
     <main className="flex min-h-screen items-center bg-slate-950 px-4 py-10 text-white sm:px-6">
       <div className="mx-auto w-full max-w-2xl rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-9">
+        <Link href="/" aria-label="CHESSCAGE Startseite" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.12em] text-white transition hover:text-slate-200">
+          <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 rounded-lg object-cover" priority />
+          <span>CHESS<span className="text-[#d4af37]">CAGE</span></span>
+        </Link>
         <Link href={step === "skill" ? "/profile/setup" : "/"} className="text-sm text-slate-400 underline underline-offset-4 hover:text-white">← Zurück</Link>
         {checking ? (
           <p className="mt-8 text-slate-300" role="status">Profil wird geladen …</p>
@@ -90,9 +95,10 @@ export default function ProfileSetupPage() {
         ) : (
           <form onSubmit={submit} className="mt-8 space-y-6">
             {step === "username" ? <div>
-              <h1 className="mb-5 text-3xl font-semibold tracking-tight">Benutzername</h1>
+              <h1 className="mb-5 text-3xl font-semibold tracking-tight">Wähle einen Benutzernamen</h1>
               <label htmlFor="username" className="mb-2 block text-sm font-medium text-slate-200">Benutzername</label>
               <input id="username" value={username} onChange={(event) => setUsername(event.target.value)} minLength={3} maxLength={20} required autoComplete="nickname" className="min-h-12 w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition placeholder:text-slate-600 focus:border-emerald-400" />
+              <p className="mt-2 text-sm text-slate-500">3–20 Zeichen, Buchstaben, Zahlen und Unterstriche.</p>
               <button type="submit" disabled={loading || !username.trim()} className="mt-6 min-h-12 w-full rounded-lg bg-emerald-400 px-5 py-3 font-semibold text-slate-950 transition hover:bg-emerald-300 disabled:opacity-50">Weiter</button>
             </div> : <>
               <h1 className="text-3xl font-semibold tracking-tight">Spielstärke</h1>
