@@ -8,7 +8,6 @@ import { ProfileAvatarPlaceholder } from "@/components/profile-avatar-placeholde
 import { FriendsNavIcon } from "@/components/friends-nav-icon";
 import { getCountryFlag, getCountryName } from "@/lib/profile-countries";
 import { createClient } from "@/lib/supabase/client";
-import { getOnlineRatingModeLabel, ONLINE_RATING_MODES, type OnlineRatingMode } from "@/app/online/protocol";
 import {
   ACCOUNT_PROGRESS_LOCAL_CHANGE_EVENT,
   ACCOUNT_PROGRESS_OWNER_KEY,
@@ -27,10 +26,7 @@ type DashboardFriend = {
   country_code?: string | null;
   dwz?: number | null;
   fide_elo?: number | null;
-  online_bullet_elo?: number | null;
-  online_blitz_elo?: number | null;
-  online_rapid_elo?: number | null;
-  online_classical_elo?: number | null;
+  online_elo?: number | null;
 };
 
 type LoadState = {
@@ -41,7 +37,7 @@ type LoadState = {
 function isDashboardFriend(value: unknown): value is DashboardFriend {
   if (!value || typeof value !== "object") return false;
   const friend = value as Partial<DashboardFriend>;
-  const ratingFields = ["dwz", "fide_elo", "online_bullet_elo", "online_blitz_elo", "online_rapid_elo", "online_classical_elo"] as const;
+  const ratingFields = ["dwz", "fide_elo", "online_elo"] as const;
   return typeof friend.id === "string"
     && typeof friend.username === "string"
     && (friend.country_code === undefined || friend.country_code === null || typeof friend.country_code === "string")
@@ -49,18 +45,9 @@ function isDashboardFriend(value: unknown): value is DashboardFriend {
 }
 
 function hasProfileDetails(friend: DashboardFriend) {
-  return ["country_code", "dwz", "fide_elo", "online_bullet_elo", "online_blitz_elo", "online_rapid_elo", "online_classical_elo"].every((key) =>
+  return ["country_code", "dwz", "fide_elo", "online_elo"].every((key) =>
     Object.prototype.hasOwnProperty.call(friend, key),
   );
-}
-
-function dashboardFriendOnlineRating(friend: DashboardFriend, mode: OnlineRatingMode) {
-  switch (mode) {
-    case "bullet": return friend.online_bullet_elo;
-    case "blitz": return friend.online_blitz_elo;
-    case "rapid": return friend.online_rapid_elo;
-    case "classical": return friend.online_classical_elo;
-  }
 }
 
 function AvatarImage({ src, alt, className }: { src: string; alt: string; className: string }) {
@@ -144,6 +131,7 @@ export function HomeProfileFriends({
           country_code: publicProfile.country_code ?? null,
           dwz: publicProfile.dwz ?? null,
           fide_elo: publicProfile.fide_elo ?? null,
+          online_elo: publicProfile.online_elo ?? null,
         };
       }));
     }
@@ -274,7 +262,7 @@ export function HomeProfileFriends({
                   : { key: "country", value: "Land —" },
                 { key: "dwz", value: `DWZ ${typeof friend.dwz === "number" ? friend.dwz : "—"}` },
                 { key: "fide-elo", value: `FIDE-Elo ${typeof friend.fide_elo === "number" ? friend.fide_elo : "—"}` },
-                { key: "online-elo", value: `Online-Elo · ${ONLINE_RATING_MODES.map((mode) => `${getOnlineRatingModeLabel(mode)} ${dashboardFriendOnlineRating(friend, mode) ?? "—"}`).join(" · ")}` },
+                { key: "online-elo", value: `Online-Elo ${typeof friend.online_elo === "number" ? friend.online_elo : "—"}` },
               ];
               return (
                 <li key={friend.id}>

@@ -7,8 +7,6 @@ export type TimeControl = {
 };
 
 export type OnlineRatingMode = "bullet" | "blitz" | "rapid" | "classical";
-export type OnlinePlayerRating = { game_mode: OnlineRatingMode; rating: number };
-export const ONLINE_RATING_MODES: OnlineRatingMode[] = ["bullet", "blitz", "rapid", "classical"];
 
 export function getOnlineRatingMode(initialSeconds: number, incrementSeconds: number): OnlineRatingMode {
   const control = ONLINE_TIME_CONTROLS.find((option) => option.initialSeconds === initialSeconds && option.incrementSeconds === incrementSeconds);

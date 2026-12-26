@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { getOnlineRatingModeLabel, ONLINE_RATING_MODES, ONLINE_TIME_CONTROLS, type OnlineRatingMode } from "@/app/online/protocol";
+import { ONLINE_TIME_CONTROLS } from "@/app/online/protocol";
 import { SelectMenu } from "@/components/select-menu";
 import { getProfileAvatarSrc } from "@/lib/profile-avatar";
 import { formatLastSeen } from "@/lib/format-last-seen";
@@ -16,10 +16,6 @@ type Person = {
   bio?: string;
   avatar_url?: string | null;
   last_seen_at?: string | null;
-  online_bullet_elo?: number | null;
-  online_blitz_elo?: number | null;
-  online_rapid_elo?: number | null;
-  online_classical_elo?: number | null;
 };
 type FriendRequest = { request_id: string; user_id: string; username: string; avatar_url: string | null; status: string; direction: "incoming" | "outgoing"; created_at: string };
 type BlockedUser = { user_id: string; username: string; created_at: string };
@@ -40,15 +36,6 @@ function needsSocialMigrations(error: unknown) {
   const code = "code" in error && typeof error.code === "string" ? error.code : "";
   const message = "message" in error && typeof error.message === "string" ? error.message : "";
   return /PGRST202|PGRST204|42501/i.test(`${code} ${message}`);
-}
-
-function friendOnlineRating(friend: Person, mode: OnlineRatingMode) {
-  switch (mode) {
-    case "bullet": return friend.online_bullet_elo;
-    case "blitz": return friend.online_blitz_elo;
-    case "rapid": return friend.online_rapid_elo;
-    case "classical": return friend.online_classical_elo;
-  }
 }
 
 function Avatar({ person, userId, size = "h-10 w-10" }: { person: Pick<Person, "username" | "avatar_url">; userId: string; size?: string }) {
@@ -359,12 +346,6 @@ export function SocialHub() {
                   <span className="min-w-0">
                     <span className="block truncate text-sm">{friend.username}</span>
                     <span className="mt-0.5 block text-[11px] text-slate-400">{formatLastSeen(friend.last_seen_at)}</span>
-                    <span className="mt-1 flex flex-wrap gap-x-2 text-[11px] text-slate-300" aria-label="Online-Elo">
-                      <span className="font-medium">Online-Elo</span>
-                      {ONLINE_RATING_MODES.map((mode) => (
-                        <span key={mode}>{getOnlineRatingModeLabel(mode)} {friendOnlineRating(friend, mode) ?? "—"}</span>
-                      ))}
-                    </span>
                   </span>
                 </Link>
                 <button type="button" onClick={() => void removeFriend(friend)} aria-label={`${friend.username} als Freund entfernen`} className="px-2 text-xs text-slate-500 hover:text-rose-300">Entfernen</button>

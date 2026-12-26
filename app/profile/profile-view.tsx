@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ProfileEditor, type SocialProfile } from "@/components/profile-editor";
 import { createClient } from "@/lib/supabase/client";
-import type { OnlinePlayerRating } from "@/app/online/protocol";
 type RelationshipStatus = "checking" | "none" | "friend" | "incoming" | "outgoing" | "unavailable";
 
 function isMissingSocialRpc(error: { code?: string; message?: string }) {
@@ -33,8 +32,6 @@ async function getRelationshipStatus(
 
 export function PlayerProfileView({ requestedUsername }: { requestedUsername?: string }) {
   const [profile, setProfile] = useState<SocialProfile | null>(null);
-  const [onlineRatings, setOnlineRatings] = useState<OnlinePlayerRating[]>([]);
-  const [onlineRatingError, setOnlineRatingError] = useState("");
   const [viewerId, setViewerId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
@@ -52,8 +49,6 @@ export function PlayerProfileView({ requestedUsername }: { requestedUsername?: s
     async function load() {
       setLoading(true);
       setMessage("");
-      setOnlineRatings([]);
-      setOnlineRatingError("");
       setRelationshipStatus("checking");
       setFriendMessage("");
       try {
@@ -86,16 +81,6 @@ export function PlayerProfileView({ requestedUsername }: { requestedUsername?: s
             ? "Die Profildatenbank ist noch nicht eingerichtet. Bitte wende die Supabase-Migrationen an."
             : "Dieses Spielerprofil wurde nicht gefunden.");
           return;
-        }
-        try {
-          const { data: ratingData, error: ratingError } = await supabase.rpc("get_public_player_ratings", {
-            p_username: publicProfile.username,
-          });
-          if (ratingError) throw ratingError;
-          if (active) setOnlineRatings((ratingData ?? []) as OnlinePlayerRating[]);
-        } catch (ratingError) {
-          console.error("Online-Elo konnte nicht geladen werden:", ratingError);
-          if (active) setOnlineRatingError("Online-Elo konnte nicht geladen werden.");
         }
         let currentRelationship: RelationshipStatus = "none";
         if (user && user.id !== publicProfile.id) {
@@ -158,13 +143,7 @@ export function PlayerProfileView({ requestedUsername }: { requestedUsername?: s
         {loading && <p role="status" className="mt-7 text-sm text-neutral-400">Profil wird geladen …</p>}
         {profile && !loading && (
           <section className="mt-7">
-            <ProfileEditor
-              profile={profile}
-              editable={viewerId === profile.id && !requestedUsername}
-              onlineRatings={onlineRatings}
-              onlineRatingError={onlineRatingError}
-              onProfileSaved={handleOwnProfileSaved}
-            />
+            <ProfileEditor profile={profile} editable={viewerId === profile.id && !requestedUsername} onProfileSaved={handleOwnProfileSaved} />
             {viewerId && viewerId !== profile.id && relationshipStatus !== "friend" && <div className="mt-6 flex flex-wrap items-center gap-3">
               {relationshipStatus === "checking" && <span role="status" className="text-sm text-slate-400">Freundschaftsstatus wird geprüft …</span>}
               {relationshipStatus === "none" && <button type="button" onClick={() => void addFriend()} disabled={addingFriend} className="rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-50">{addingFriend ? "Wird gesendet …" : "Als Freund hinzufügen"}</button>}
