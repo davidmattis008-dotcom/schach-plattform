@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { QRCodeSVG } from "qrcode.react";
 import { createClient } from "@/lib/supabase/client";
 import { ONLINE_TIME_CONTROLS } from "@/app/online/protocol";
 import { SelectMenu } from "@/components/select-menu";
@@ -30,6 +31,10 @@ type ChessChallenge = {
   status: "pending" | "accepted";
   created_at: string;
 };
+
+const subscribeToOrigin = () => () => {};
+const getOriginSnapshot = () => window.location.origin;
+const getServerOriginSnapshot = () => "";
 
 function needsSocialMigrations(error: unknown) {
   if (!error || typeof error !== "object") return false;
@@ -60,6 +65,8 @@ export function SocialHub() {
   const [error, setError] = useState("");
   const [sharingInvite, setSharingInvite] = useState(false);
   const [inviteMessage, setInviteMessage] = useState("");
+  const origin = useSyncExternalStore(subscribeToOrigin, getOriginSnapshot, getServerOriginSnapshot);
+  const registrationUrl = origin ? new URL("/auth/register", origin).toString() : "";
   const router = useRouter();
   const supabaseRef = useRef<ReturnType<typeof createClient> | null>(null);
   const getSupabase = useCallback(() => {
@@ -276,7 +283,6 @@ export function SocialHub() {
   async function shareRegistrationLink() {
     setSharingInvite(true);
     setInviteMessage("");
-    const registrationUrl = new URL("/auth/register", window.location.origin).toString();
 
     try {
       if (typeof navigator.share === "function") {
@@ -344,6 +350,9 @@ export function SocialHub() {
 
   const incomingRequests = requests.filter((request) => request.direction === "incoming");
   const incomingChallenges = challenges.filter((challenge) => challenge.challenged_id === userId && challenge.status === "pending").length;
+  const inviteText = `Spiel mit mir Schach auf CHESSCAGE! Registriere dich hier: ${registrationUrl}`;
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(inviteText)}`;
+  const emailUrl = `mailto:?subject=${encodeURIComponent("Einladung zu CHESSCAGE")}&body=${encodeURIComponent(inviteText)}`;
 
   return (
     <div className="min-w-0 space-y-4">
@@ -358,16 +367,21 @@ export function SocialHub() {
         <div className="grid min-w-0 gap-4">
           <section className="min-w-0 space-y-4">
             <section className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
+              <div className="grid gap-5 sm:grid-cols-[1fr_auto] sm:items-center">
+                <div className="min-w-0">
                   <h2 className="font-semibold">Freunde einladen</h2>
-                  <p className="mt-1 text-sm text-slate-400">Teile den Registrierungslink, damit sich andere anmelden können.</p>
+                  <p className="mt-1 text-sm text-slate-400">Teile den Registrierungslink per WhatsApp, E-Mail oder QR-Code.</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <a href={registrationUrl ? whatsappUrl : undefined} target="_blank" rel="noopener noreferrer" aria-disabled={!registrationUrl} className={`rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-300 ${registrationUrl ? "" : "pointer-events-none opacity-50"}`}>WhatsApp</a>
+                    <a href={registrationUrl ? emailUrl : undefined} aria-disabled={!registrationUrl} className={`rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-800 ${registrationUrl ? "" : "pointer-events-none opacity-50"}`}>E-Mail</a>
+                    <button type="button" onClick={() => void shareRegistrationLink()} disabled={sharingInvite || !registrationUrl} className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-800 disabled:opacity-50">
+                      {sharingInvite ? "Wird geteilt …" : "Teilen / Link kopieren"}
+                    </button>
+                  </div>
+                  {inviteMessage && <p role="status" className="mt-3 rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm text-slate-300">{inviteMessage}</p>}
                 </div>
-                <button type="button" onClick={() => void shareRegistrationLink()} disabled={sharingInvite} className="rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-300 disabled:opacity-50">
-                  {sharingInvite ? "Wird geteilt …" : "Einladung teilen"}
-                </button>
+                {registrationUrl && <div className="justify-self-center rounded-xl bg-white p-3 sm:justify-self-end"><QRCodeSVG value={registrationUrl} size={144} level="M" title="QR-Code für den Registrierungslink" /></div>}
               </div>
-              {inviteMessage && <p role="status" className="mt-3 rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm text-slate-300">{inviteMessage}</p>}
             </section>
 
             <form onSubmit={searchProfiles} className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5">
