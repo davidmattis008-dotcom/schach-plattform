@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 import { toLearningSkillLevel, type RatingSkillLevel } from "@/lib/learning-paths";
+import { getUsernameModerationError } from "@/lib/username-moderation";
 
 const levels = [
   { id: "novice", label: "Einsteiger", elo: 300, detail: "Ich fange gerade mit Schach an und lerne die Regeln." },
@@ -52,6 +53,8 @@ export default function ProfileSetupPage() {
     event.preventDefault(); setMessage("");
     const name = username.trim();
     if (!usernamePattern.test(name)) { setMessage("Der Benutzername muss 3 bis 20 Zeichen haben und darf nur Buchstaben, Zahlen und _ enthalten."); return; }
+    const moderationError = getUsernameModerationError(name);
+    if (moderationError) { setMessage(moderationError); return; }
     if (step === "username") {
       setStep("skill");
       return;
@@ -62,7 +65,14 @@ export default function ProfileSetupPage() {
     try {
       const supabase = createClient();
       const { error: profileError } = await supabase.from("profiles").upsert({ id: userId, username: name }, { onConflict: "id" });
-      if (profileError) { setMessage(profileError.code === "23505" ? "Dieser Benutzername ist bereits vergeben." : "Dein Profil konnte nicht gespeichert werden."); return; }
+      if (profileError) {
+        setMessage(profileError.code === "23505"
+          ? "Dieser Benutzername ist bereits vergeben."
+          : profileError.message.includes("nicht erlaubt")
+            ? "Dieser Benutzername ist nicht erlaubt. Bitte wähle einen anderen."
+            : "Dein Profil konnte nicht gespeichert werden.");
+        return;
+      }
       const { error: learningPathError } = await supabase.rpc("set_my_learning_path_level", {
         p_skill_level: toLearningSkillLevel(skillLevel),
       });
