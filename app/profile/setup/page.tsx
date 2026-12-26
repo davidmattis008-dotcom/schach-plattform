@@ -32,6 +32,11 @@ export default function ProfileSetupPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   useEffect(() => {
+    document.body.classList.add("profile-setup-background");
+    return () => document.body.classList.remove("profile-setup-background");
+  }, []);
+
+  useEffect(() => {
     let active = true;
     async function load() {
       const supabase = createClient();
@@ -89,18 +94,12 @@ export default function ProfileSetupPage() {
 
   return (
     <main className="flex min-h-screen items-center bg-black px-4 py-10 text-white sm:px-6">
-      <div className="mx-auto w-full max-w-xl rounded-3xl border border-[#d4af37]/20 bg-gradient-to-br from-neutral-900 via-neutral-950 to-black p-6 shadow-[0_24px_70px_rgba(0,0,0,0.45)] sm:p-10">
-        <div className="mb-8 flex items-center justify-between">
-          <Link href="/" aria-label="CHESSCAGE Startseite" className="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.12em] text-white transition hover:text-slate-200">
-            <Image src="/logo.png" alt="" width={36} height={36} className="h-9 w-9 rounded-lg object-cover" priority />
-            <span>CHESS<span className="text-[#d4af37]">CAGE</span></span>
+      <div className="mx-auto w-full max-w-xl rounded-2xl border border-neutral-800 bg-[#111111] p-6 shadow-xl sm:p-10">
+        <div className="mb-9">
+          <Link href="/" aria-label="CHESSCAGE Startseite" className="inline-flex items-center gap-3 text-white transition hover:text-neutral-200">
+            <Image src="/logo.png" alt="" width={48} height={48} className="h-12 w-12 rounded-xl object-cover" priority />
+            <span className="text-lg font-bold tracking-[0.16em] sm:text-xl">CHESS<span className="text-[#d4af37]">CAGE</span></span>
           </Link>
-          <span aria-label={step === "username" ? "Schritt 1 von 2" : "Schritt 2 von 2"} className="font-mono text-xs font-medium tracking-widest text-[#d4af37]">
-            {step === "username" ? "01" : "02"} <span className="text-neutral-600">/ 02</span>
-          </span>
-        </div>
-        <div aria-hidden="true" className="mb-9 h-1 overflow-hidden rounded-full bg-white/10">
-          <div className={"h-full rounded-full bg-gradient-to-r from-[#b89426] to-[#f0d477] transition-all duration-300 " + (step === "username" ? "w-1/2" : "w-full")} />
         </div>
         {checking ? (
           <p className="mt-8 text-slate-300" role="status">Profil wird geladen …</p>
