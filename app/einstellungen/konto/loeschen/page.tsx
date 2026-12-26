@@ -48,7 +48,7 @@ export default function DeleteAccountPage() {
   return (
     <SettingsPageFrame title="Konto löschen" backHref="/einstellungen/konto" backLabel="Konto">
       <p className="max-w-xl text-sm leading-6 text-zinc-400">
-        Diese Aktion ist endgültig. Mit dem Konto verknüpfte Profildaten und gespeicherte Inhalte werden entfernt; historische Partien können anonymisiert erhalten bleiben.
+        Diese Aktion ist endgültig. Mit dem Konto verknüpfte Profildaten und gespeicherte Inhalte werden entfernt.
       </p>
       <form onSubmit={(event) => void handleSubmit(event)} autoComplete="off" className="mt-5 max-w-xl space-y-4">
         <label className="block text-sm text-zinc-300">

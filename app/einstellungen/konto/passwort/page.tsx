@@ -7,10 +7,9 @@ export default function PasswordSettingsPage() {
       <p className="mb-5 text-sm text-zinc-400">Verwalte das Passwort für dein CHESSCAGE-Konto.</p>
       <Link
         href="/einstellungen/konto/passwort/aendern"
-        className={`${settingsQuietButtonClassName} inline-flex items-center gap-3`}
+        className={`${settingsQuietButtonClassName} inline-flex items-center`}
       >
         Passwort ändern
-        <span aria-hidden="true" className="text-lg text-amber-300">›</span>
       </Link>
     </SettingsPageFrame>
   );
