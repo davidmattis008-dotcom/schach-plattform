@@ -33,6 +33,12 @@ function isPublicRoute(pathname: string) {
     || pathname === "/api/auth/signout";
 }
 
+function isAllowedArchivedRoute(pathname: string) {
+  return pathname === "/einstellungen"
+    || pathname.startsWith("/einstellungen/")
+    || pathname === "/api/account/delete";
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (request.nextUrl.hostname === "schach-plattform.vercel.app") {
@@ -86,6 +92,25 @@ export async function proxy(request: NextRequest) {
     publicUrl.searchParams.set("auth", "required");
     publicUrl.searchParams.set("next", `${pathname}${request.nextUrl.search}`);
     return NextResponse.redirect(publicUrl);
+  }
+
+  const { data: archived, error: archiveError } = await supabase.rpc("get_my_account_archived");
+  if (archiveError) {
+    if (archiveError.code === "PGRST202") {
+      console.warn("Kontoarchivierung ist noch nicht verfügbar; die Supabase-Migration wurde möglicherweise nicht angewendet.");
+      return response;
+    }
+    console.error("Kontoarchivstatus konnte nicht geprüft werden:", archiveError);
+    return unavailable(request);
+  }
+
+  if (archived === true && !isAllowedArchivedRoute(pathname)) {
+    if (pathname.startsWith("/api/")) return apiDenied(403, "Dieses Konto ist archiviert.");
+    const settingsUrl = request.nextUrl.clone();
+    settingsUrl.pathname = "/einstellungen";
+    settingsUrl.search = "";
+    settingsUrl.searchParams.set("archiviert", "1");
+    return NextResponse.redirect(settingsUrl);
   }
 
   return response;
