@@ -5,8 +5,6 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { createClient } from "@/lib/supabase/client";
-import { ONLINE_TIME_CONTROLS } from "@/app/online/protocol";
-import { SelectMenu } from "@/components/select-menu";
 import { formatLastSeen } from "@/lib/format-last-seen";
 import { ProfileAvatarImage } from "@/components/profile-avatar-placeholder";
 import { FriendsNavIcon } from "@/components/friends-nav-icon";
@@ -27,17 +25,6 @@ type Person = {
 };
 type FriendRequest = { request_id: string; user_id: string; username: string; avatar_url: string | null; status: string; direction: "incoming" | "outgoing"; created_at: string };
 type BlockedUser = { user_id: string; username: string; created_at: string };
-type ChessChallenge = {
-  challenge_id: string;
-  challenger_id: string;
-  challenged_id: string;
-  challenger_username: string;
-  challenged_username: string;
-  initial_seconds: number;
-  increment_seconds: number;
-  status: "pending" | "accepted";
-  created_at: string;
-};
 
 const subscribeToOrigin = () => () => {};
 const getOriginSnapshot = () => window.location.origin;
@@ -59,8 +46,6 @@ export function SocialHub() {
   const [friends, setFriends] = useState<Person[]>([]);
   const [requests, setRequests] = useState<FriendRequest[]>([]);
   const [blockedUsers, setBlockedUsers] = useState<BlockedUser[]>([]);
-  const [challenges, setChallenges] = useState<ChessChallenge[]>([]);
-  const [challengeControlId, setChallengeControlId] = useState("5+3");
   const [search, setSearch] = useState("");
   const [results, setResults] = useState<Person[]>([]);
   const [searching, setSearching] = useState(false);
@@ -102,12 +87,6 @@ export function SocialHub() {
     setBlockedUsers((data ?? []) as BlockedUser[]);
   }, [getSupabase]);
 
-  const loadChallenges = useCallback(async () => {
-    const { data, error: challengeError } = await getSupabase().rpc("list_my_chess_challenges");
-    if (challengeError) throw challengeError;
-    setChallenges((data ?? []) as ChessChallenge[]);
-  }, [getSupabase]);
-
   useEffect(() => {
     let active = true;
     async function initialize() {
@@ -115,7 +94,7 @@ export function SocialHub() {
         const { data: { user } } = await getSupabase().auth.getUser();
         if (!active) return;
         setUserId(user?.id ?? null);
-        if (user) await Promise.all([loadFriends(), loadBlockedUsers(), loadChallenges()]);
+        if (user) await Promise.all([loadFriends(), loadBlockedUsers()]);
       } catch (loadError) {
         if (active) setError(needsSocialMigrations(loadError)
           ? "Die Community-Funktionen sind in der Datenbank noch nicht eingerichtet. Bitte wende die Supabase-Migrationen an."
@@ -126,18 +105,7 @@ export function SocialHub() {
     }
     void initialize();
     return () => { active = false; };
-  }, [getSupabase, loadBlockedUsers, loadChallenges, loadFriends]);
-
-  useEffect(() => {
-    if (!userId) return;
-    const refresh = () => {
-      void loadChallenges().catch((challengeError) => {
-        console.error("Freundschaftsherausforderungen konnten nicht aktualisiert werden:", challengeError);
-      });
-    };
-    const interval = window.setInterval(refresh, 10000);
-    return () => window.clearInterval(interval);
-  }, [loadChallenges, userId]);
+  }, [getSupabase, loadBlockedUsers, loadFriends]);
 
   useEffect(() => {
     if (!userId) return;
@@ -166,81 +134,6 @@ export function SocialHub() {
       document.removeEventListener("visibilitychange", refreshOnVisibility);
     };
   }, [getSupabase, userId]);
-
-  async function challengeFriend(friend: Person) {
-    const control = ONLINE_TIME_CONTROLS.find((item) => item.id === challengeControlId);
-    if (!control) return;
-    setError("");
-    try {
-      const { error: challengeError } = await getSupabase().rpc("create_chess_challenge", {
-        p_target_user_id: friend.id,
-        p_initial_seconds: control.initialSeconds,
-        p_increment_seconds: control.incrementSeconds,
-      });
-      if (challengeError) throw challengeError;
-      setError(`Herausforderung an ${friend.username} gesendet (${control.label}).`);
-      await loadChallenges();
-    } catch (challengeError) {
-      console.error("Schachherausforderung konnte nicht gesendet werden:", challengeError);
-      setError(challengeError instanceof Error ? challengeError.message : "Herausforderung konnte nicht gesendet werden.");
-    }
-  }
-
-  async function respondToChallenge(challenge: ChessChallenge, accept: boolean) {
-    try {
-      const { data, error: responseError } = await getSupabase().rpc("respond_chess_challenge", {
-        p_challenge_id: challenge.challenge_id,
-        p_accept: accept,
-      });
-      if (responseError) throw responseError;
-      if (!accept) {
-        setError("Herausforderung abgelehnt.");
-        await loadChallenges();
-        return;
-      }
-      const accepted = (data ?? [])[0] as {
-        challenge_id: string;
-        challenger_id: string;
-        challenged_id: string;
-        challenger_username: string;
-        challenged_username: string;
-        initial_seconds: number;
-        increment_seconds: number;
-      } | undefined;
-      if (!accepted) throw new Error("Herausforderung angenommen, aber Partiedaten fehlen.");
-      setChallenges((current) => current.filter((item) => item.challenge_id !== challenge.challenge_id));
-      openChallenge(accepted);
-    } catch (responseError) {
-      console.error("Herausforderung konnte nicht beantwortet werden:", responseError);
-      setError(responseError instanceof Error ? responseError.message : "Herausforderung konnte nicht beantwortet werden.");
-    }
-  }
-
-  function openChallenge(challenge: {
-    challenge_id: string;
-    challenger_id: string;
-    challenged_id: string;
-    challenger_username: string;
-    challenged_username: string;
-    initial_seconds: number;
-    increment_seconds: number;
-  }) {
-    if (!userId) return;
-    const whiteId = `${challenge.challenge_id}_white`;
-    const blackId = `${challenge.challenge_id}_black`;
-    const white = userId === challenge.challenger_id;
-    const params = new URLSearchParams({
-      room: [whiteId, blackId].sort().join("_"),
-      player: white ? whiteId : blackId,
-      opponent: white ? blackId : whiteId,
-      white: String(white),
-      initial: String(challenge.initial_seconds),
-      increment: String(challenge.increment_seconds),
-      whiteName: challenge.challenger_username,
-      blackName: challenge.challenged_username,
-    });
-    router.push("/online/partie?" + params.toString());
-  }
 
   async function copyRegistrationLink() {
     try {
@@ -505,23 +398,6 @@ export function SocialHub() {
               <div>
                 <h3 className="font-medium text-neutral-200">Freunde verwalten</h3>
                 {friends.length === 0 ? <p className="mt-2 text-sm text-neutral-500">Noch keine Freunde.</p> : <ul className="mt-2 space-y-2">{friends.map((friend) => <li key={friend.id} className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] p-3"><Link href={`/profile/${encodeURIComponent(friend.username)}`} className="truncate text-sm text-neutral-200 hover:text-white">{friend.username}</Link><div className="flex shrink-0 gap-3"><button type="button" onClick={() => void removeFriend(friend)} className="text-xs text-neutral-400 hover:text-rose-300">Entfernen</button><button type="button" onClick={() => void blockUser(friend)} className="text-xs text-rose-300 hover:text-rose-200">Blockieren</button></div></li>)}</ul>}
-              </div>
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="font-medium text-neutral-200">Herausforderungen</h3>
-                  <SelectMenu compact aria-label="Bedenkzeit für Herausforderungen" value={challengeControlId} options={ONLINE_TIME_CONTROLS.map((control) => ({ value: control.id, label: control.label }))} onChange={setChallengeControlId} />
-                </div>
-                {friends.length === 0 ? <p className="mt-2 text-sm text-neutral-500">Füge zuerst Freunde hinzu.</p> : <ul className="mt-2 space-y-2">{friends.map((friend) => <li key={friend.id} className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] p-3"><span className="truncate text-sm text-neutral-200">{friend.username}</span><button type="button" onClick={() => void challengeFriend(friend)} className="shrink-0 rounded-lg border border-[#d4af37]/30 px-3 py-2 text-xs font-semibold text-[#e7c95c] hover:bg-white/[0.05]">Herausfordern</button></li>)}</ul>}
-                <div className="mt-4 flex items-center justify-between gap-3"><h4 className="text-sm font-medium text-neutral-300">Offene Partien</h4><button type="button" onClick={() => void loadChallenges()} className="text-xs text-neutral-400 underline hover:text-white">Aktualisieren</button></div>
-                {challenges.length === 0 ? <p className="mt-2 text-sm text-neutral-500">Keine offenen Herausforderungen.</p> : <ul className="mt-2 space-y-2">{challenges.map((challenge) => {
-                  const incoming = challenge.challenged_id === userId;
-                  const otherName = incoming ? challenge.challenger_username : challenge.challenged_username;
-                  return <li key={challenge.challenge_id} className="rounded-xl bg-white/[0.04] p-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-sm text-neutral-200">{incoming ? "Von " : "An "}{otherName} · {Math.floor(challenge.initial_seconds / 60)}+{challenge.increment_seconds}</span><span className="text-xs text-neutral-500">{challenge.status === "accepted" ? "Angenommen" : "Ausstehend"}</span></div>
-                    {challenge.status === "pending" && incoming && <div className="mt-2 flex flex-wrap gap-2"><button type="button" onClick={() => void respondToChallenge(challenge, true)} className="rounded-lg bg-green-600 px-3 py-2 text-xs font-semibold text-white hover:bg-green-500">Annehmen & spielen</button><button type="button" onClick={() => void respondToChallenge(challenge, false)} className="rounded-lg border border-white/[0.12] px-3 py-2 text-xs text-neutral-300 hover:bg-white/[0.06]">Ablehnen</button></div>}
-                    {challenge.status === "accepted" && <button type="button" onClick={() => openChallenge(challenge)} className="mt-2 rounded-lg bg-green-600 px-3 py-2 text-xs font-semibold text-white hover:bg-green-500">Partie öffnen</button>}
-                  </li>;
-                })}</ul>}
               </div>
               <div>
                 <h3 className="font-medium text-neutral-200">Blockierte Nutzer</h3>
