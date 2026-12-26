@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
-import { getFriendInvitePath } from "../lib/friend-invite-url.ts";
+import { getFriendInvitePath, getFriendInviteText } from "../lib/friend-invite-url.ts";
 
 const origin = "https://chesscage.example";
+
+const inviteText = getFriendInviteText(`${origin}/auth/register`);
+assert.equal(inviteText, `Ich lade dich zu CHESSCAGE ein. Registriere dich hier: ${origin}/auth/register`);
+assert.doesNotMatch(inviteText, /schach|spielen/i);
 
 assert.equal(getFriendInvitePath(`${origin}/auth/register`, origin), "/auth/register");
 assert.equal(getFriendInvitePath(`${origin}/auth/register?next=%2Fprofile`, origin), "/auth/register?next=%2Fprofile");

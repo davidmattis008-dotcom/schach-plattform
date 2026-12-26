@@ -12,6 +12,7 @@ import { ProfileAvatarImage } from "@/components/profile-avatar-placeholder";
 import { FriendsNavIcon } from "@/components/friends-nav-icon";
 import { getCountryFlag, getCountryName } from "@/lib/profile-countries";
 import { FriendQrScanner } from "@/components/friend-qr-scanner";
+import { getFriendInviteText } from "@/lib/friend-invite-url";
 
 type Person = {
   id: string;
@@ -319,7 +320,7 @@ export function SocialHub() {
       if (typeof navigator.share === "function") {
         await navigator.share({
           title: "CHESSCAGE",
-          text: "Spiel mit mir Schach auf CHESSCAGE!",
+          text: getFriendInviteText(registrationUrl),
           url: registrationUrl,
         });
         setInviteMessage("Einladung wurde geteilt.");
@@ -372,7 +373,7 @@ export function SocialHub() {
     await loadFriends();
   }
 
-  const inviteText = `Spiel mit mir Schach auf CHESSCAGE! Registriere dich hier: ${registrationUrl}`;
+  const inviteText = getFriendInviteText(registrationUrl);
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(inviteText)}`;
   const emailUrl = `mailto:?subject=${encodeURIComponent("Einladung zu CHESSCAGE")}&body=${encodeURIComponent(inviteText)}`;
 
