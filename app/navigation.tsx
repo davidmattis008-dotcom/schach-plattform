@@ -139,16 +139,15 @@ function SupplementalNavIcon({ kind }: { kind: SupplementalIconKind }) {
   if (kind === "privacy") {
     return (
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-        <path d="M4.5 5.8h15A1.7 1.7 0 0 1 21.2 7.5v9A1.7 1.7 0 0 1 19.5 18.2h-15a1.7 1.7 0 0 1-1.7-1.7v-9a1.7 1.7 0 0 1 1.7-1.7Z" fill="#e8c29f" stroke="#b58a6b" strokeWidth="1.1" />
-        <path d="m3.4 7 8.6 6.6L20.6 7M3.8 17l6.4-5m10 5-6.4-5" stroke="#9a7257" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="12" cy="13.5" r="2.1" fill="#d83b3b" stroke="#982626" strokeWidth=".7" />
+        <path d="M4.5 5.8h15A1.7 1.7 0 0 1 21.2 7.5v9A1.7 1.7 0 0 1 19.5 18.2h-15a1.7 1.7 0 0 1-1.7-1.7v-9a1.7 1.7 0 0 1 1.7-1.7Z" fill="#f4f5f5" stroke="#c5cacc" strokeWidth="1.1" />
+        <path d="m3.4 7 8.6 6.6L20.6 7M3.8 17l6.4-5m10 5-6.4-5" stroke="#81888c" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );
   }
   if (kind === "support") {
     return (
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-        <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.19 2.46.56 3.58a1 1 0 0 1-.25 1.01l-2.19 2.2Z" fill="#e8c29f" stroke="#9a7257" strokeWidth=".8" strokeLinejoin="round" />
+        <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.19 2.46.56 3.58a1 1 0 0 1-.25 1.01l-2.19 2.2Z" fill="#ef4444" stroke="#b91c1c" strokeWidth=".8" strokeLinejoin="round" />
       </svg>
     );
   }

@@ -12,12 +12,7 @@ const socialProfiles = [
 
 function SocialsTelevisionIcon() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 40 32" fill="none" className="h-6 w-7">
-      <path d="m14 7 6-5m6 5-6-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <rect x="4" y="7" width="32" height="21" rx="4" stroke="currentColor" strokeWidth="2" />
-      <path d="m17 13 9 4.5-9 4.5v-9Z" fill="#ef4444" />
-      <path d="m12 28-2 3m18-3 2 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
+    <span aria-hidden="true" className="text-2xl leading-none">📺</span>
   );
 }
 
