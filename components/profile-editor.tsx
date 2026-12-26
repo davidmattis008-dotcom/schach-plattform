@@ -15,14 +15,16 @@ export type SocialProfile = {
   country_code: string | null;
   dwz: number | null;
   fide_elo: number | null;
+  online_elo: number | null;
 };
 
-type ProfileField = "avatar_url" | "bio" | "username" | "first_name" | "last_name" | "country_code" | "dwz" | "fide_elo";
 type ProfileEditorProps = {
   profile: SocialProfile;
   editable: boolean;
   onProfileSaved: (profile: SocialProfile) => void;
 };
+
+type ProfileField = "avatar_url" | "bio" | "username" | "first_name" | "last_name" | "country_code" | "dwz" | "fide_elo" | "online_elo";
 
 const fields: { key: ProfileField; label: string }[] = [
   { key: "avatar_url", label: "Profilbild" },
@@ -33,6 +35,7 @@ const fields: { key: ProfileField; label: string }[] = [
   { key: "country_code", label: "Land" },
   { key: "dwz", label: "DWZ" },
   { key: "fide_elo", label: "FIDE-Elo" },
+  { key: "online_elo", label: "Online-Elo" },
 ];
 
 function backendErrorText(error: unknown) {
@@ -43,7 +46,7 @@ function backendErrorText(error: unknown) {
 }
 
 function initialFieldValue(profile: SocialProfile, field: ProfileField) {
-  if (field === "dwz" || field === "fide_elo") return profile[field]?.toString() ?? "";
+  if (field === "dwz" || field === "fide_elo" || field === "online_elo") return profile[field]?.toString() ?? "";
   if (field === "country_code") return profile.country_code ?? "";
   if (field === "avatar_url") return "";
   return profile[field];
@@ -69,6 +72,8 @@ function fieldSummary(profile: SocialProfile, field: ProfileField) {
       return profile.dwz?.toString() ?? "Nicht angegeben";
     case "fide_elo":
       return profile.fide_elo?.toString() ?? "Nicht angegeben";
+    case "online_elo":
+      return profile.online_elo?.toString() ?? "Nicht angegeben";
   }
 }
 
@@ -145,7 +150,7 @@ export function ProfileEditor({ profile, editable, onProfileSaved }: ProfileEdit
       updatedProfile.last_name = draft.trim();
     } else if (activeField === "country_code") {
       updatedProfile.country_code = draft || null;
-    } else if (activeField === "dwz" || activeField === "fide_elo") {
+    } else if (activeField === "dwz" || activeField === "fide_elo" || activeField === "online_elo") {
       const rating = draft.trim() ? Number(draft) : null;
       if (rating !== null && (!Number.isInteger(rating) || rating < 0 || rating > 4000)) {
         setMessage("Der Wert muss eine ganze Zahl zwischen 0 und 4000 sein.");
@@ -189,6 +194,7 @@ export function ProfileEditor({ profile, editable, onProfileSaved }: ProfileEdit
         p_country_code: updatedProfile.country_code,
         p_dwz: updatedProfile.dwz,
         p_fide_elo: updatedProfile.fide_elo,
+        p_online_elo: updatedProfile.online_elo,
       });
       if (saveError) throw saveError;
 
@@ -308,7 +314,7 @@ export function ProfileEditor({ profile, editable, onProfileSaved }: ProfileEdit
     }
 
     const label = fields.find((field) => field.key === activeField)?.label ?? "";
-    const isRating = activeField === "dwz" || activeField === "fide_elo";
+    const isRating = activeField === "dwz" || activeField === "fide_elo" || activeField === "online_elo";
     const id = `profile-${activeField}`;
     return (
       <div>

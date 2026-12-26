@@ -10,7 +10,13 @@ import { getProfileAvatarSrc } from "@/lib/profile-avatar";
 import { formatLastSeen } from "@/lib/format-last-seen";
 
 type SocialTab = "friends" | "challenges";
-type Person = { id: string; username: string; bio?: string; avatar_url?: string | null; last_seen_at?: string | null };
+type Person = {
+  id: string;
+  username: string;
+  bio?: string;
+  avatar_url?: string | null;
+  last_seen_at?: string | null;
+};
 type FriendRequest = { request_id: string; user_id: string; username: string; avatar_url: string | null; status: string; direction: "incoming" | "outgoing"; created_at: string };
 type BlockedUser = { user_id: string; username: string; created_at: string };
 type ChessChallenge = {
