@@ -5,7 +5,7 @@ type SettingsIcon = "sound" | "notifications";
 
 function PlannedSettingsRow({ icon, title }: { icon: SettingsIcon; title: string }) {
   return (
-    <div aria-disabled="true" className="flex items-center gap-3 border-b border-zinc-800 py-4">
+    <div aria-disabled="true" className="flex cursor-default items-center gap-3 border-b border-zinc-800 py-4">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5 shrink-0 text-white">
         {icon === "sound" ? (
           <>
@@ -21,10 +21,6 @@ function PlannedSettingsRow({ icon, title }: { icon: SettingsIcon; title: string
         )}
       </svg>
       <span className="flex-1 text-sm font-medium text-white">{title}</span>
-      <svg aria-label="Noch nicht verfügbar" role="img" viewBox="0 0 24 24" fill="none" className="h-4 w-4 shrink-0 text-zinc-500">
-        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
     </div>
   );
 }

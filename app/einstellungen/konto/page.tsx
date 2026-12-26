@@ -2,10 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { maskEmail, SettingsPageFrame, SettingsRow } from "./_components";
+import { SettingsPageFrame, SettingsRow } from "./_components";
 
 export default function AccountSettingsPage() {
-  const [email, setEmail] = useState("");
   const [archived, setArchived] = useState(false);
   const [archiveAvailable, setArchiveAvailable] = useState(true);
   const [loading, setLoading] = useState(true);
@@ -16,15 +15,7 @@ export default function AccountSettingsPage() {
 
     async function loadAccount() {
       try {
-        const supabase = createClient();
-        const { data: userData, error: userError } = await supabase.auth.getUser();
-        if (userError || !userData.user) {
-          if (active) setErrorMessage("Kontodaten konnten nicht geladen werden. Bitte melde dich erneut an.");
-          return;
-        }
-        if (active) setEmail(userData.user.email ?? "");
-
-        const { data, error } = await supabase.rpc("get_my_account_archived");
+        const { data, error } = await createClient().rpc("get_my_account_archived");
         if (error) {
           console.error("Archivstatus konnte nicht geladen werden:", error);
           if (active) setArchiveAvailable(false);
@@ -54,12 +45,10 @@ export default function AccountSettingsPage() {
           <SettingsRow
             href="/einstellungen/konto/passwort"
             title="Passwort"
-            description="Passwort ändern"
           />
           <SettingsRow
             href="/einstellungen/konto/email"
             title="E-Mail-Adresse"
-            description={email ? maskEmail(email) : "Keine E-Mail-Adresse hinterlegt"}
           />
           {!archiveAvailable && (
             <p className="border-b border-zinc-800 py-3 text-xs text-amber-200">
@@ -69,12 +58,10 @@ export default function AccountSettingsPage() {
           <SettingsRow
             href="/einstellungen/konto/archivieren"
             title={archived ? "Konto reaktivieren" : "Konto archivieren"}
-            description={archived ? "Dein Konto ist archiviert" : "Profil vorübergehend ausblenden"}
           />
           <SettingsRow
             href="/einstellungen/konto/loeschen"
             title="Konto löschen"
-            description="Konto dauerhaft entfernen"
             danger
           />
         </div>
