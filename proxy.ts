@@ -19,7 +19,8 @@ function unavailable(request: NextRequest) {
 }
 
 function isPublicRoute(pathname: string) {
-  return pathname === "/login"
+  return pathname === "/"
+    || pathname === "/login"
     || pathname === "/forgot-password"
     || pathname === "/update-password"
     || pathname === "/impressum"
@@ -79,7 +80,12 @@ export async function proxy(request: NextRequest) {
 
   if (!user) {
     if (pathname.startsWith("/api/")) return apiDenied(401, "Anmeldung erforderlich.");
-    return NextResponse.redirect(new URL("/login", request.url));
+    const publicUrl = request.nextUrl.clone();
+    publicUrl.pathname = "/";
+    publicUrl.search = "";
+    publicUrl.searchParams.set("auth", "required");
+    publicUrl.searchParams.set("next", `${pathname}${request.nextUrl.search}`);
+    return NextResponse.redirect(publicUrl);
   }
 
   return response;
