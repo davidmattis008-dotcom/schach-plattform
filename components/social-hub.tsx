@@ -22,7 +22,6 @@ type Person = {
   online_elo?: number | null;
 };
 type FriendRequest = { request_id: string; user_id: string; username: string; avatar_url: string | null; status: string; direction: "incoming" | "outgoing"; created_at: string };
-type BlockedUser = { user_id: string; username: string; created_at: string };
 
 function needsSocialMigrations(error: unknown) {
   if (!error || typeof error !== "object") return false;
@@ -39,7 +38,6 @@ export function SocialHub() {
   const [userId, setUserId] = useState<string | null>(null);
   const [friends, setFriends] = useState<Person[]>([]);
   const [requests, setRequests] = useState<FriendRequest[]>([]);
-  const [blockedUsers, setBlockedUsers] = useState<BlockedUser[]>([]);
   const [search, setSearch] = useState("");
   const [results, setResults] = useState<Person[]>([]);
   const [searching, setSearching] = useState(false);
@@ -67,12 +65,6 @@ export function SocialHub() {
     setRequests((requestData ?? []) as FriendRequest[]);
   }, [getSupabase]);
 
-  const loadBlockedUsers = useCallback(async () => {
-    const { data, error: blockedError } = await getSupabase().rpc("list_my_blocked_users");
-    if (blockedError) throw blockedError;
-    setBlockedUsers((data ?? []) as BlockedUser[]);
-  }, [getSupabase]);
-
   useEffect(() => {
     let active = true;
     async function initialize() {
@@ -80,7 +72,7 @@ export function SocialHub() {
         const { data: { user } } = await getSupabase().auth.getUser();
         if (!active) return;
         setUserId(user?.id ?? null);
-        if (user) await Promise.all([loadFriends(), loadBlockedUsers()]);
+        if (user) await loadFriends();
       } catch (loadError) {
         if (active) setError(needsSocialMigrations(loadError)
           ? "Die Community-Funktionen sind in der Datenbank noch nicht eingerichtet. Bitte wende die Supabase-Migrationen an."
@@ -91,7 +83,7 @@ export function SocialHub() {
     }
     void initialize();
     return () => { active = false; };
-  }, [getSupabase, loadBlockedUsers, loadFriends]);
+  }, [getSupabase, loadFriends]);
 
   useEffect(() => {
     if (!userId) return;
@@ -120,31 +112,6 @@ export function SocialHub() {
       document.removeEventListener("visibilitychange", refreshOnVisibility);
     };
   }, [getSupabase, userId]);
-
-  async function blockUser(person: Pick<Person, "id" | "username">) {
-    if (!window.confirm(`${person.username} blockieren? Die Freundschaft wird entfernt.`)) return;
-    try {
-      const { error: blockError } = await getSupabase().rpc("block_user", { p_user_id: person.id });
-      if (blockError) throw blockError;
-      setError(`${person.username} wurde blockiert.`);
-      await Promise.all([loadFriends(), loadBlockedUsers()]);
-    } catch (blockError) {
-      console.error("Nutzer konnte nicht blockiert werden:", blockError);
-      setError("Nutzer konnte nicht blockiert werden. Wurde die Sicherheitsmigration angewendet?");
-    }
-  }
-
-  async function unblockUser(user: BlockedUser) {
-    try {
-      const { error: unblockError } = await getSupabase().rpc("unblock_user", { p_user_id: user.user_id });
-      if (unblockError) throw unblockError;
-      setError(`${user.username} wurde entblockt. Eine entfernte Freundschaft muss neu angefragt werden.`);
-      await loadBlockedUsers();
-    } catch (unblockError) {
-      console.error("Nutzer konnte nicht entblockt werden:", unblockError);
-      setError("Blockierung konnte nicht aufgehoben werden.");
-    }
-  }
 
   async function searchProfiles(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -184,10 +151,8 @@ export function SocialHub() {
         text: getFriendInviteText(registrationUrl),
         url: registrationUrl,
       });
-      setInviteMessage("Einladung wurde geteilt.");
     } catch (shareError) {
       if (shareError instanceof Error && shareError.name === "AbortError") {
-        setInviteMessage("Teilen abgebrochen.");
         return;
       }
       console.error("Einladungslink konnte nicht geteilt werden:", shareError);
@@ -221,42 +186,17 @@ export function SocialHub() {
     await loadFriends();
   }
 
-  async function removeFriend(friend: Person) {
-    const { error: removeError } = await getSupabase().rpc("remove_friend", { p_other_user_id: friend.id });
-    if (removeError) {
-      setError("Freund konnte nicht entfernt werden.");
-      return;
-    }
-    await loadFriends();
-  }
-
   return (
     <div className="mx-auto min-w-0 max-w-7xl space-y-6">
       <section className="relative rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] sm:p-6">
-        <div className="flex items-start justify-between gap-3">
-          <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
-              <FriendsNavIcon compact />
-              Dein Freundeslink
-          </h2>
-          <div className="relative">
-            <button type="button" onClick={() => setRequestsOpen((open) => !open)} aria-label="Freundschaftsanfragen öffnen" aria-expanded={requestsOpen} aria-controls="friend-requests-menu" className="rounded-lg p-2 text-neutral-300 transition hover:bg-white/[0.06] hover:text-white">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
-            </button>
-            {requestsOpen && (
-              <div id="friend-requests-menu" className="absolute right-0 top-full z-20 mt-2 w-[min(22rem,calc(100vw-3rem))] rounded-xl border border-[#d4af37]/20 bg-[#111315] p-3 shadow-xl" aria-label="Freundschaftsanfragen">
-                <h3 className="px-1 pb-2 text-sm font-semibold text-white">Freundschaftsanfragen</h3>
-                {!userId ? <p className="px-1 py-2 text-sm text-neutral-400">Melde dich an, um Anfragen zu sehen.</p>
-                  : requests.length === 0 ? <p className="px-1 py-2 text-sm text-neutral-400">Keine offenen Anfragen.</p>
-                    : <ul className="max-h-72 divide-y divide-white/[0.07] overflow-y-auto">{requests.map((request) => <li key={request.request_id} className="flex min-w-0 flex-wrap items-center gap-2 py-3">
-                      <Link href={`/profile/${encodeURIComponent(request.username)}`} className="flex min-w-0 flex-1 items-center gap-2"><Avatar person={request} userId={request.user_id} size="h-9 w-9" /><span className="truncate text-sm text-neutral-200">{request.username}</span></Link>
-                      {request.direction === "incoming" ? <><button type="button" onClick={() => void respondToRequest(request, true)} className="rounded-lg bg-[#d4af37] px-3 py-2 text-xs font-semibold text-[#090b0e] hover:bg-[#e7c95c]">Annehmen</button><button type="button" onClick={() => void respondToRequest(request, false)} className="rounded-lg border border-white/[0.12] px-3 py-2 text-xs text-neutral-300 hover:bg-white/[0.06]">Ablehnen</button></> : <span className="text-xs text-neutral-500">Ausstehend</span>}
-                    </li>)}</ul>}
-              </div>
-            )}
+        <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
+          <FriendsNavIcon compact />
+          Dein Freundeslink
+        </h2>
+        <div className="mt-5 flex justify-center">
+          <div className="w-full max-w-[272px] rounded-xl bg-white p-2 shadow-lg">
+            <QRCodeSVG value={registrationUrl} size={256} level="M" marginSize={4} className="block h-auto w-full" title="QR-Code deines CHESSCAGE-Freundeslinks" />
           </div>
-        </div>
-        <div className="mt-5 flex justify-center rounded-2xl bg-white p-4 shadow-lg">
-          <QRCodeSVG value={registrationUrl} size={256} level="M" title="QR-Code deines CHESSCAGE-Freundeslinks" />
         </div>
         <div className="mt-5 flex flex-col items-center">
           <button type="button" onClick={() => void shareRegistrationLink()} disabled={sharingInvite} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#d4af37] px-5 py-3 text-sm font-semibold text-[#090b0e] transition hover:bg-[#e7c95c] disabled:opacity-50">
@@ -292,13 +232,30 @@ export function SocialHub() {
                 <span className="min-w-0 truncate text-sm font-semibold text-neutral-100 group-hover:text-white">{person.username}</span>
               </Link>
               <button type="button" onClick={() => void requestFriend(person.username)} className="shrink-0 rounded-lg bg-[#d4af37] px-3 py-2 text-xs font-semibold text-[#090b0e] hover:bg-[#e7c95c]">Hinzufügen</button>
-              <button type="button" onClick={() => void blockUser(person)} className="shrink-0 rounded-lg border border-rose-900/70 px-3 py-2 text-xs text-rose-300 hover:bg-rose-950/40">Blockieren</button>
             </li>)}</ul>}
             {!searching && !error && search.trim().length >= 3 && results.length === 0 && <p className="mt-3 text-sm text-neutral-500">Keine Spieler gefunden.</p>}
           </form>
 
           <section aria-labelledby="friends-heading" className="rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] sm:p-5">
-            <h2 id="friends-heading" className="flex items-center gap-2 text-lg font-bold tracking-tight text-white"><FriendsNavIcon compact />Freunde</h2>
+            <div className="flex items-start justify-between gap-3">
+              <h2 id="friends-heading" className="flex items-center gap-2 text-lg font-bold tracking-tight text-white"><FriendsNavIcon compact />Freunde</h2>
+              <div className="relative">
+                <button type="button" onClick={() => setRequestsOpen((open) => !open)} aria-label="Freundschaftsanfragen öffnen" aria-expanded={requestsOpen} aria-controls="friend-requests-menu" className="rounded-lg p-2 text-neutral-300 transition hover:bg-white/[0.06] hover:text-white">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
+                </button>
+                {requestsOpen && (
+                  <div id="friend-requests-menu" className="absolute right-0 top-full z-20 mt-2 w-[min(22rem,calc(100vw-3rem))] rounded-xl border border-[#d4af37]/20 bg-[#111315] p-3 shadow-xl" aria-label="Freundschaftsanfragen">
+                    <h3 className="px-1 pb-2 text-sm font-semibold text-white">Freundschaftsanfragen</h3>
+                    {!userId ? <p className="px-1 py-2 text-sm text-neutral-400">Melde dich an, um Anfragen zu sehen.</p>
+                      : requests.length === 0 ? <p className="px-1 py-2 text-sm text-neutral-400">Keine offenen Anfragen.</p>
+                        : <ul className="max-h-72 divide-y divide-white/[0.07] overflow-y-auto">{requests.map((request) => <li key={request.request_id} className="flex min-w-0 flex-wrap items-center gap-2 py-3">
+                          <Link href={`/profile/${encodeURIComponent(request.username)}`} className="flex min-w-0 flex-1 items-center gap-2"><Avatar person={request} userId={request.user_id} size="h-9 w-9" /><span className="truncate text-sm text-neutral-200">{request.username}</span></Link>
+                          {request.direction === "incoming" ? <><button type="button" onClick={() => void respondToRequest(request, true)} className="rounded-lg bg-[#d4af37] px-3 py-2 text-xs font-semibold text-[#090b0e] hover:bg-[#e7c95c]">Annehmen</button><button type="button" onClick={() => void respondToRequest(request, false)} className="rounded-lg border border-white/[0.12] px-3 py-2 text-xs text-neutral-300 hover:bg-white/[0.06]">Ablehnen</button></> : <span className="text-xs text-neutral-500">Ausstehend</span>}
+                        </li>)}</ul>}
+                  </div>
+                )}
+              </div>
+            </div>
             {friends.length === 0 ? (
               <div className="mt-4 rounded-xl border border-dashed border-[#d4af37]/20 bg-white/[0.02] p-4">
                 <p className="text-sm text-neutral-300">Noch keine Freunde in deiner Liste.</p>
@@ -340,19 +297,6 @@ export function SocialHub() {
             )}
           </section>
 
-          <details className="rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-4 sm:p-5">
-            <summary className="cursor-pointer font-semibold text-white">Weitere Freundesfunktionen</summary>
-            <div className="mt-4 space-y-5">
-              <div>
-                <h3 className="font-medium text-neutral-200">Freunde verwalten</h3>
-                {friends.length === 0 ? <p className="mt-2 text-sm text-neutral-500">Noch keine Freunde.</p> : <ul className="mt-2 space-y-2">{friends.map((friend) => <li key={friend.id} className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] p-3"><Link href={`/profile/${encodeURIComponent(friend.username)}`} className="truncate text-sm text-neutral-200 hover:text-white">{friend.username}</Link><div className="flex shrink-0 gap-3"><button type="button" onClick={() => void removeFriend(friend)} className="text-xs text-neutral-400 hover:text-rose-300">Entfernen</button><button type="button" onClick={() => void blockUser(friend)} className="text-xs text-rose-300 hover:text-rose-200">Blockieren</button></div></li>)}</ul>}
-              </div>
-              <div>
-                <h3 className="font-medium text-neutral-200">Blockierte Nutzer</h3>
-                {blockedUsers.length === 0 ? <p className="mt-2 text-sm text-neutral-500">Keine Nutzer blockiert.</p> : <ul className="mt-2 space-y-2">{blockedUsers.map((person) => <li key={person.user_id} className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] p-3"><span className="truncate text-sm text-neutral-200">{person.username}</span><button type="button" onClick={() => void unblockUser(person)} className="shrink-0 text-xs text-[#e7c95c] underline">Entblocken</button></li>)}</ul>}
-              </div>
-            </div>
-          </details>
         </>
       )}
     </div>
