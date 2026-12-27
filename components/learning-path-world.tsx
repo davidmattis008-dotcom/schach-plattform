@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -32,6 +33,18 @@ const firstLevelBySkill: Record<LearningSkillLevel, string> = {
   advanced: "advanced-opening-sacrifice",
   expert: "expert-opening-preparation",
 };
+
+const learningMapHotspots = [
+  { left: "50%", top: "90%", width: "56%", height: "14%" },
+  { left: "72%", top: "73%", width: "24%", height: "9%" },
+  { left: "32%", top: "65%", width: "24%", height: "9%" },
+  { left: "72%", top: "57%", width: "24%", height: "9%" },
+  { left: "34%", top: "50%", width: "24%", height: "9%" },
+  { left: "72%", top: "42%", width: "24%", height: "9%" },
+  { left: "32%", top: "31%", width: "24%", height: "9%" },
+  { left: "71%", top: "23%", width: "24%", height: "9%" },
+  { left: "50%", top: "15.5%", width: "26%", height: "13%" },
+] as const;
 
 function isLearningSkillLevel(value: string): value is LearningSkillLevel {
   return LEARNING_SKILL_LEVELS.some((level) => level === value);
@@ -322,7 +335,7 @@ export function LearningPathWorld() {
           )}
 
           {path && status && (
-            <section className="learning-island-map overflow-hidden rounded-[2rem] border border-sky-100/25 shadow-[0_26px_90px_rgba(0,0,0,0.42)]" aria-label="Dein Lernpfad auf drei Inseln">
+            <section className="learning-island-map overflow-hidden rounded-[2rem] border border-sky-100/25 shadow-[0_26px_90px_rgba(0,0,0,0.42)]" aria-label="Dein Lernpfad auf der Inselkarte">
               <header className="relative z-10 flex flex-wrap items-start justify-between gap-3 p-4 text-white sm:p-6">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-50/85">Lernpfad · {LEARNING_SKILL_LEVEL_LABELS[skillLevel]}</p>
@@ -335,56 +348,53 @@ export function LearningPathWorld() {
                 </div>
               </header>
 
-              <div className="learning-island-map__sea relative">
-                <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="learning-island-map__route">
-                  <path d="M25 79 C38 76 57 73 72 56 C83 43 67 31 39 20" />
-                </svg>
-                {status.islands.map((islandStatus, islandIndex) => {
-                  const isDestination = islandIndex === 2;
-                  const label = islandDisplayTitles[islandIndex] ?? islandStatus.island.title;
-                  const locked = isDestination && !islandStatus.unlocked;
-                  const islandPosition = `learning-island-node--${islandIndex + 1}`;
+              <div className="learning-map-full">
+                <Image
+                  src="/learning-path/island-map.jpg"
+                  alt=""
+                  fill
+                  sizes="(max-width: 672px) 100vw, 672px"
+                  preload
+                  className="learning-map-full__art"
+                />
+                <span className="learning-map-middle-label" aria-hidden="true">Mittelspiel</span>
+                {flatLessonStatuses.map((lessonStatus, lessonIndex) => {
+                  const position = learningMapHotspots[lessonIndex];
+                  if (!position) return null;
+                  const isDestination = lessonIndex === flatLessonStatuses.length - 1;
+                  const state = lessonStatus.completed
+                    ? "abgeschlossen"
+                    : lessonStatus.unlocked
+                      ? "öffnen"
+                      : "gesperrt";
                   return (
                     <button
-                      key={islandStatus.island.id}
+                      key={lessonStatus.lesson.id}
                       type="button"
-                      disabled={locked}
-                      aria-label={isDestination ? `Zielinsel, ${locked ? "gesperrt" : "freigeschaltet"}` : `${label}, ${islandStatus.completed ? "abgeschlossen" : "Insel öffnen"}`}
-                      onClick={() => {
-                        setActiveIslandId(islandStatus.island.id);
-                        setActiveLessonId("");
+                      disabled={!lessonStatus.unlocked}
+                      aria-label={`${lessonStatus.lesson.title}, ${state}`}
+                      aria-current={lessonStatus.lesson.id === activeLessonId ? "step" : undefined}
+                      onClick={() => selectLesson(lessonStatus.lesson.id)}
+                      style={{
+                        left: position.left,
+                        top: position.top,
+                        width: position.width,
+                        height: position.height,
                       }}
-                      className={`learning-island-node ${islandPosition} ${isDestination ? "learning-island-node--destination" : ""} ${locked ? "is-locked" : ""}`}
+                      className={`learning-map-hotspot${isDestination ? " learning-map-hotspot--goal" : ""}${lessonStatus.unlocked ? "" : " is-locked"}`}
                     >
-                      <span className={`learning-island-art ${isDestination ? "learning-island-art--grey" : ""}`} aria-hidden="true">
-                        <span className="learning-island-art__shore" />
-                        {isDestination ? (
-                          <span className="learning-island-art__lock">
-                            <svg viewBox="0 0 24 24" fill="none">
-                              <rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor" />
-                              <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                              <circle cx="12" cy="15" r="1.5" fill="#334155" />
-                              <path d="M12 16v2" stroke="#334155" strokeWidth="1.5" strokeLinecap="round" />
-                            </svg>
-                          </span>
-                        ) : (
-                          <>
-                            <span className="learning-island-art__green" />
-                            <svg className="learning-island-art__palm" viewBox="0 0 80 110">
-                              <path d="M40 104c3-24 2-43-3-63l9-3c7 21 5 41 2 66Z" fill="#8b552f" />
-                              <path d="M43 67 39 45" stroke="#d7a15d" strokeWidth="3" />
-                              <path d="M39 43C15 31 4 19 5 11c14 8 27 16 37 29C26 20 24 7 28 1c10 12 15 24 16 40C46 19 56 7 64 6c-3 15-9 26-18 37 17-14 28-17 34-13-10 11-22 17-37 18 18 0 29 5 34 13-16-3-27-7-39-15-12 9-22 14-35 16 7-10 19-16 36-19Z" fill="#4d8c47" />
-                              <path d="M39 43C15 31 4 19 5 11c14 8 27 16 37 29C26 20 24 7 28 1c10 12 15 24 16 40C46 19 56 7 64 6c-3 15-9 26-18 37 17-14 28-17 34-13-10 11-22 17-37 18 18 0 29 5 34 13-16-3-27-7-39-15-12 9-22 14-35 16 7-10 19-16 36-19Z" fill="none" stroke="#9bcf57" strokeWidth="2" opacity=".8" />
-                            </svg>
-                            <span className="learning-island-art__rock learning-island-art__rock--left" />
-                            <span className="learning-island-art__rock learning-island-art__rock--right" />
-                          </>
-                        )}
-                        {!isDestination && <span className="learning-island-art__label">{label}</span>}
-                      </span>
-                      {!isDestination && (
-                        <span className="learning-island-node__progress">
-                          {islandStatus.completed ? "✓ Insel abgeschlossen" : `${islandStatus.lessons.filter((lesson) => lesson.completed).length}/3 Level`}
+                      {isDestination ? (
+                        <span className="learning-map-lock-badge" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none">
+                            <rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor" />
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                            <circle cx="12" cy="15" r="1.5" fill="#334155" />
+                            <path d="M12 16v2" stroke="#334155" strokeWidth="1.5" strokeLinecap="round" />
+                          </svg>
+                        </span>
+                      ) : (
+                        <span className={`learning-map-step-marker${lessonStatus.completed ? " is-complete" : ""}`} aria-hidden="true">
+                          {lessonStatus.completed ? "✓" : String(lessonIndex + 1)}
                         </span>
                       )}
                     </button>
