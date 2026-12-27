@@ -327,7 +327,7 @@
   width: min(86vw, 560px);
   height: auto;
   transform: translateX(-50%);
-  opacity: 0.58;
+  opacity: 0.68;
   filter: saturate(0.82);
   mix-blend-mode: screen;
 }
