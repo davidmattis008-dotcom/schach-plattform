@@ -18,12 +18,15 @@ for (const page of [login, registration]) {
   assert.match(page, /auth-page/);
   assert.match(page, /Account erstellen|Einloggen/);
 }
-assert.match(authMethods, /provider,\s*options:\s*\{\s*redirectTo:/);
-assert.match(authMethods, /continueWith\("apple"\)/);
-assert.match(authMethods, /continueWith\("google"\)/);
-assert.match(authMethods, /NEXT_PUBLIC_AUTH_SOCIAL_PROVIDERS_ENABLED === "true"/);
-assert.match(authMethods, /Apple- und Google-Anmeldung sind noch nicht im Supabase-Projekt aktiviert/);
+assert.match(authMethods, /provider:\s*"google",\s*options:\s*\{\s*redirectTo:/);
+  assert.match(authMethods, /provider: "google"/);
+  assert.match(authMethods, /continueWithGoogle/);
+  assert.match(authMethods, /NEXT_PUBLIC_AUTH_GOOGLE_ENABLED === "true"/);
+  assert.match(authMethods, /Google-Anmeldung ist noch nicht im Supabase-Projekt aktiviert/);
+  assert.doesNotMatch(authMethods, /apple|Apple/);
 assert.match(login, /Benutzername/);
+  assert.match(login, /Benutzername oder E-Mail-Adresse/);
+  assert.doesNotMatch(login, /Bitte gib deinen CHESSCAGE-Benutzernamen ein oder wähle die E-Mail-Anmeldung/);
 assert.ok(login.indexOf("Benutzername") < login.indexOf("Weitere Anmeldemöglichkeiten"));
 assert.match(authMethods, /Mit E-Mail fortfahren/);
 assert.match(registration, /register-username/);

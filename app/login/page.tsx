@@ -35,17 +35,13 @@ function LoginForm() {
         setMessage("Bitte gib deine E-Mail-Adresse ein.");
         return;
       }
-      if (!emailMode && usesEmail) {
-        setMessage("Bitte gib deinen CHESSCAGE-Benutzernamen ein oder wähle die E-Mail-Anmeldung.");
-        return;
-      }
       if (usesEmail) {
         const { error } = await supabase.auth.signInWithPassword({
           email: identifier.trim(),
           password,
         });
         if (error) {
-          setMessage("Anmeldung fehlgeschlagen. Prüfe deine E-Mail-Adresse und dein Passwort.");
+          setMessage("Anmeldung fehlgeschlagen. Prüfe Benutzername oder E-Mail-Adresse und dein Passwort.");
           return;
         }
       } else {
@@ -98,14 +94,14 @@ function LoginForm() {
         <Link href="/" aria-label="CHESSCAGE Startseite" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.12em] text-white transition hover:text-slate-200"><Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 rounded-lg object-cover"/><span>CHESS<span className="text-[#d4af37]">CAGE</span></span></Link>
         <section className="rounded-2xl border border-white/10 bg-[#090b0e]/90 p-6 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-8">
           <h1 className="text-3xl font-semibold tracking-tight">Einloggen</h1>
-          <p className="mt-2 text-slate-400">Melde dich zuerst mit deinem CHESSCAGE-Benutzernamen an.</p>
+          <p className="mt-2 text-slate-400">Melde dich mit deinem CHESSCAGE-Benutzernamen oder deiner E-Mail-Adresse an.</p>
           <form onSubmit={handleLogin} className="mt-7 space-y-5">
             {emailMode && (
               <button type="button" onClick={() => { setEmailMode(false); setIdentifier(""); setMessage(""); }} className="text-sm text-neutral-400 underline underline-offset-4 transition hover:text-white">Zur Benutzername-Anmeldung</button>
             )}
             <div>
-              <label htmlFor="login-identifier" className="mb-2 block text-sm font-medium text-slate-200">{emailMode ? "E-Mail-Adresse" : "Benutzername"}</label>
-              <input id="login-identifier" type={emailMode ? "email" : "text"} autoComplete={emailMode ? "email" : "username"} value={identifier} onChange={(e) => setIdentifier(e.target.value)} required className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition placeholder:text-slate-600 focus:border-[#d4af37]" placeholder={emailMode ? "deine@email.de" : "Dein Benutzername"} />
+              <label htmlFor="login-identifier" className="mb-2 block text-sm font-medium text-slate-200">{emailMode ? "E-Mail-Adresse" : "Benutzername oder E-Mail-Adresse"}</label>
+              <input id="login-identifier" type={emailMode ? "email" : "text"} autoComplete={emailMode ? "email" : "username"} value={identifier} onChange={(e) => setIdentifier(e.target.value)} required className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition placeholder:text-slate-600 focus:border-[#d4af37]" placeholder={emailMode ? "deine@email.de" : "Benutzername oder E-Mail"} />
             </div>
             <div>
               <label htmlFor="password" className="mb-2 block text-sm font-medium text-slate-200">Passwort</label>
