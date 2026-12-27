@@ -8,10 +8,10 @@ type IslandId = "middle" | "castle";
 
 export function LearningPathHomeCard() {
   const [selectedIsland, setSelectedIsland] = useState<IslandId | null>(null);
-  const [castleShakeVersion, setCastleShakeVersion] = useState(0);
+  const [castleSlideVersion, setCastleSlideVersion] = useState(0);
 
   function toggleIsland(island: IslandId) {
-    setCastleShakeVersion(0);
+    setCastleSlideVersion(0);
     setSelectedIsland((current) => current === island ? null : island);
   }
 
@@ -41,8 +41,8 @@ export function LearningPathHomeCard() {
 
         {selectedIsland && (
           <picture
-            key={`${selectedIsland}-${castleShakeVersion}`}
-            className={`learning-path-banner__zoom learning-path-banner__zoom--${selectedIsland}${castleShakeVersion ? " is-shaking" : ""}`}
+            key={`${selectedIsland}-${castleSlideVersion}`}
+            className={`learning-path-banner__zoom learning-path-banner__zoom--${selectedIsland}${castleSlideVersion ? " is-sliding" : ""}`}
           >
             <source media="(max-width: 639px)" srcSet="/learning-path/home-banner-mobile.jpg" />
             <Image
@@ -55,10 +55,6 @@ export function LearningPathHomeCard() {
             />
           </picture>
         )}
-
-        <span aria-hidden="true" className="learning-path-banner__castle-status">
-          Geschlossen
-        </span>
 
         <button
           type="button"
@@ -84,7 +80,7 @@ export function LearningPathHomeCard() {
           <button
             type="button"
             aria-label="Lernen auf der Schloss-Insel, gesperrt"
-            onClick={() => setCastleShakeVersion((version) => version + 1)}
+            onClick={() => setCastleSlideVersion((version) => version + 1)}
             className="learning-path-banner__learn learning-path-banner__learn--castle"
           >
             Lernen

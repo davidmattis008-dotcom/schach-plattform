@@ -1121,49 +1121,26 @@
 .learning-path-banner__zoom--middle {
   --zoom-x: 42%;
   --zoom-y: 54%;
-  --zoom-radius-x: 12%;
-  --zoom-radius-y: 37%;
+  --zoom-radius-x: 18%;
+  --zoom-radius-y: 48%;
 }
 
 .learning-path-banner__zoom--castle {
   --zoom-x: 81%;
   --zoom-y: 52%;
-  --zoom-radius-x: 12%;
-  --zoom-radius-y: 37%;
+  --zoom-radius-x: 18%;
+  --zoom-radius-y: 48%;
 }
 
 .learning-path-banner__zoom-image {
   object-fit: cover;
-  transform: scale(1.16);
+  transform: scale(1.08);
   transform-origin: var(--zoom-x) var(--zoom-y);
   animation: learning-path-home-zoom-in 220ms ease-out both;
 }
 
-.learning-path-banner__zoom.is-shaking .learning-path-banner__zoom-image {
-  animation: learning-path-home-shake 420ms ease-in-out both;
-}
-
-.learning-path-banner__castle-status {
-  position: absolute;
-  z-index: 2;
-  top: 72%;
-  left: 81%;
-  display: grid;
-  width: 12%;
-  height: 11%;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid rgb(226 232 240 / 88%);
-  border-radius: 999px;
-  background: linear-gradient(180deg, #626a71, #373e44);
-  box-shadow: 0 2px 6px rgb(0 0 0 / 45%), inset 0 1px 2px rgb(255 255 255 / 20%);
-  color: #f1f5f9;
-  font-size: clamp(.52rem, .9vw, .75rem);
-  font-weight: 800;
-  line-height: 1;
-  text-shadow: 0 1px 2px rgb(0 0 0 / 70%);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
+.learning-path-banner__zoom--castle.is-sliding {
+  animation: learning-path-home-island-slide 560ms ease-in-out both;
 }
 
 .learning-path-banner__island {
@@ -1237,7 +1214,7 @@
 
 @keyframes learning-path-home-zoom-in {
   from { transform: scale(1); }
-  to { transform: scale(1.16); }
+  to { transform: scale(1.08); }
 }
 
 @keyframes learning-path-home-button-in {
@@ -1245,10 +1222,10 @@
   to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
-@keyframes learning-path-home-shake {
-  0%, 100% { transform: scale(1.16) translateX(0); }
-  20%, 60% { transform: scale(1.16) translateX(-6px); }
-  40%, 80% { transform: scale(1.16) translateX(6px); }
+@keyframes learning-path-home-island-slide {
+  0%, 100% { translate: 0 0; }
+  20%, 60% { translate: -10px 0; }
+  40%, 80% { translate: 10px 0; }
 }
 
 @media (max-width: 639px) {
@@ -1259,15 +1236,15 @@
   .learning-path-banner__zoom--middle {
     --zoom-x: 20%;
     --zoom-y: 58%;
-    --zoom-radius-x: 16%;
-    --zoom-radius-y: 42%;
+    --zoom-radius-x: 24%;
+    --zoom-radius-y: 49%;
   }
 
   .learning-path-banner__zoom--castle {
     --zoom-x: 77%;
     --zoom-y: 55%;
-    --zoom-radius-x: 18%;
-    --zoom-radius-y: 42%;
+    --zoom-radius-x: 25%;
+    --zoom-radius-y: 49%;
   }
 
   .learning-path-banner__island {
@@ -1283,14 +1260,6 @@
   .learning-path-banner__island--castle {
     top: 55%;
     left: 77%;
-  }
-
-  .learning-path-banner__castle-status {
-    top: 69%;
-    left: 77%;
-    width: 16.5%;
-    height: 11.5%;
-    font-size: clamp(.48rem, 2.2vw, .62rem);
   }
 
   .learning-path-banner__learn {
@@ -1814,7 +1783,7 @@
   }
 
   .learning-path-banner__zoom-image,
-  .learning-path-banner__zoom.is-shaking .learning-path-banner__zoom-image,
+  .learning-path-banner__zoom--castle.is-sliding,
   .learning-path-banner__learn {
     animation: none;
   }
