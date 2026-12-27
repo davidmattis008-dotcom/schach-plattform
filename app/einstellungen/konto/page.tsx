@@ -59,10 +59,18 @@ export default function AccountSettingsPage() {
             href="/einstellungen/konto/archivieren"
             title={archived ? "Konto reaktivieren" : "Konto archivieren"}
           />
+          <a
+            href="/api/auth/signout"
+            className="flex items-center justify-between gap-5 border-b border-zinc-800 py-4 text-white transition hover:border-zinc-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
+          >
+            <span className="min-w-0">
+              <span className="block text-sm font-medium">Abmelden</span>
+              <span className="mt-1 block text-sm text-zinc-400">Deine Sitzung auf diesem Gerät beenden.</span>
+            </span>
+          </a>
           <SettingsRow
             href="/einstellungen/konto/loeschen"
             title="Konto löschen"
-            danger
           />
         </div>
       )}

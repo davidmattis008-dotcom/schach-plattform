@@ -41,12 +41,10 @@ export function SettingsRow({
   href,
   title,
   description,
-  danger = false,
 }: {
   href: string;
   title: string;
   description?: string;
-  danger?: boolean;
 }) {
   return (
     <Link
@@ -54,7 +52,7 @@ export function SettingsRow({
       className="flex items-center justify-between gap-5 border-b border-zinc-800 py-4 transition hover:border-zinc-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
     >
       <span className="min-w-0">
-        <span className={`block text-sm font-medium ${danger ? "text-rose-200" : "text-white"}`}>{title}</span>
+        <span className="block text-sm font-medium text-white">{title}</span>
         {description && <span className="mt-1 block text-sm text-zinc-400">{description}</span>}
       </span>
     </Link>
