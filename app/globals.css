@@ -1106,9 +1106,106 @@
   object-fit: cover;
 }
 
+.learning-path-banner__motion {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.learning-path-banner__cloud {
+  fill: rgb(255 255 255 / 18%);
+  animation: learning-path-cloud-drift 34s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.learning-path-banner__cloud--two {
+  animation-duration: 46s;
+  animation-direction: alternate-reverse;
+}
+
+.learning-path-banner__waves {
+  fill: none;
+  stroke: rgb(211 246 255 / 23%);
+  stroke-width: 1.6px;
+  animation: learning-path-water-drift 11s ease-in-out infinite alternate;
+}
+
+.learning-path-banner__tree-layer {
+  display: none;
+}
+
+.learning-path-banner__tree-sway {
+  overflow: visible;
+  fill: rgb(77 132 55 / 30%);
+  animation: learning-path-palm-sway 5.2s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+}
+
+.learning-path-banner__tree-sway--middle {
+  animation-delay: -1.6s;
+}
+
+.learning-path-banner__tree-sway--small {
+  animation-delay: -2.7s;
+}
+
+.learning-path-banner__shore {
+  fill: none;
+  stroke: rgb(240 252 255 / 40%);
+  stroke-width: 1.8px;
+}
+
+.learning-path-banner__shore g ellipse {
+  animation: learning-path-shore-splash 3.6s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.learning-path-banner__shore g ellipse:nth-child(2) {
+  animation-delay: 1.8s;
+}
+
+@keyframes learning-path-cloud-drift {
+  from { transform: translateX(-8px); }
+  to { transform: translateX(8px); }
+}
+
+@keyframes learning-path-water-drift {
+  from { transform: translateX(-1.2%); opacity: 0.35; }
+  to { transform: translateX(1.2%); opacity: 0.8; }
+}
+
+@keyframes learning-path-palm-sway {
+  from { transform: rotate(-1.7deg); }
+  to { transform: rotate(1.7deg); }
+}
+
+@keyframes learning-path-shore-splash {
+  0% { opacity: 0.48; transform: scale(0.72); }
+  100% { opacity: 0; transform: scale(1.28); }
+}
+
 @media (max-width: 639px) {
   .learning-path-banner {
-    aspect-ratio: 8 / 5;
+    aspect-ratio: 3 / 1;
+  }
+
+  .learning-path-banner__tree-layer--mobile,
+  .learning-path-banner__shore--mobile {
+    display: block;
+  }
+}
+
+@media (min-width: 640px) {
+  .learning-path-banner__tree-layer--desktop,
+  .learning-path-banner__shore--desktop {
+    display: block;
   }
 }
 
@@ -1606,6 +1703,13 @@
 
   .island-current-pulse::after,
   .island-route-trail::after {
+    animation: none;
+  }
+
+  .learning-path-banner__cloud,
+  .learning-path-banner__waves,
+  .learning-path-banner__tree-sway,
+  .learning-path-banner__shore g ellipse {
     animation: none;
   }
 
