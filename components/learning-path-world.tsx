@@ -160,28 +160,54 @@ export function LearningPathWorld() {
           </svg>
         </span>
         <div className="learning-world-screen__closed">Geschlossen</div>
+        <button
+          type="button"
+          data-learning-world-control
+          className="learning-world-screen__enter learning-world-screen__enter--castle"
+          aria-label="Betreten der geschlossenen Schlossinsel"
+          onClick={() => {
+            setSelectedIsland(desktopIslands.length - 1);
+            setCastleSlideVersion((version) => version + 1);
+          }}
+        >
+          Betreten
+        </button>
         <span className="learning-world-screen__rules-number">1</span>
         <span className="learning-world-screen__rules">Regeln</span>
+        <button
+          type="button"
+          data-learning-world-control
+          className="learning-world-screen__enter learning-world-screen__enter--rules"
+          aria-label="Betreten der Regelinsel (noch nicht verfügbar)"
+        >
+          Betreten
+        </button>
 
-        {selectedIsland !== null && (
-          <button
-            type="button"
-            data-learning-world-control
-            className="learning-world-screen__enter"
-            aria-label={
-              isCastleSelected
-                ? "Betreten der geschlossenen Schlossinsel"
-                : "Betreten (noch nicht verfügbar)"
-            }
-            onClick={
-              isCastleSelected
-                ? () => setCastleSlideVersion((version) => version + 1)
-                : undefined
-            }
-          >
-            Betreten
-          </button>
-        )}
+        <div className="learning-world-screen__island-enters">
+          {desktopIslands.slice(1, -1).map((island, offset) => {
+            const index = offset + 1;
+            const mobile = mobileIslands[index];
+            return (
+              <button
+                key={index}
+                type="button"
+                data-learning-world-control
+                className="learning-world-screen__enter learning-world-screen__enter--island"
+                aria-label="Betreten (noch nicht verfügbar)"
+                style={
+                  {
+                    "--desktop-enter-x": `${index === 1 ? 68 : island.x}%`,
+                    "--desktop-enter-y": `${island.y + 7}%`,
+                    "--mobile-enter-x": `${mobile.x}%`,
+                    "--mobile-enter-y": `${mobile.y + 7}%`,
+                  } as CSSProperties
+                }
+              >
+                Betreten
+              </button>
+            );
+          })}
+        </div>
       </div>
     </main>
   );
