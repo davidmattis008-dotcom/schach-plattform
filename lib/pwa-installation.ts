@@ -1,13 +1,26 @@
 const INSTALLED_STORAGE_KEY = "schach-plattform-installed-v1";
 
-export function isAppInstalled(): boolean {
+export async function isAppInstalled(): Promise<boolean> {
   const standalone = window.matchMedia("(display-mode: standalone)").matches ||
     ("standalone" in window.navigator && Boolean((window.navigator as Navigator & { standalone?: boolean }).standalone));
 
   try {
-    return standalone || window.localStorage.getItem(INSTALLED_STORAGE_KEY) === "true";
+    if (standalone || window.localStorage.getItem(INSTALLED_STORAGE_KEY) === "true") return true;
   } catch {
-    return standalone;
+    if (standalone) return true;
+  }
+
+  const relatedAppsNavigator = window.navigator as Navigator & {
+    getInstalledRelatedApps?: () => Promise<{ platform: string; url?: string }[]>;
+  };
+  if (typeof relatedAppsNavigator.getInstalledRelatedApps !== "function") return false;
+
+  try {
+    const relatedApps = await relatedAppsNavigator.getInstalledRelatedApps.call(window.navigator);
+    return relatedApps.some((app) => app.platform === "webapp" && app.url === "https://www.chesscage.com/manifest.webmanifest");
+  } catch (error) {
+    console.error("Installationsstatus der PWA konnte nicht geprüft werden:", error);
+    return false;
   }
 }
 

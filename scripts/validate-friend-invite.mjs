@@ -65,5 +65,19 @@ const manifest = manifestRoute();
 assert.equal(manifest.scope, "/");
 assert.equal(manifest.start_url, "/");
 assert.deepEqual(manifest.launch_handler, { client_mode: "navigate-existing" });
+assert.deepEqual(manifest.related_applications, [{ platform: "webapp", url: "https://www.chesscage.com/manifest.webmanifest" }]);
+
+const installation = await readFile(new URL("../lib/pwa-installation.ts", import.meta.url), "utf8");
+assert.match(installation, /getInstalledRelatedApps/);
+assert.match(installation, /https:\/\/www\.chesscage\.com\/manifest\.webmanifest/);
+
+const installLink = await readFile(new URL("../components/install-app-link.tsx", import.meta.url), "utf8");
+assert.match(installLink, /isAppInstalled\(\)\.then/);
+
+const installationPage = await readFile(new URL("../app/installieren/page.tsx", import.meta.url), "utf8");
+assert.match(installationPage, /type Platform = .*"linux"/);
+assert.match(installationPage, /label: "Linux"/);
+assert.match(installationPage, /Chrome, Chromium oder Edge/);
+assert.match(installationPage, /Firefox unterstützt unter Linux derzeit keine native PWA-Installation/);
 
 console.log("Friend invitation, PWA manifest, and registration preview checks passed.");

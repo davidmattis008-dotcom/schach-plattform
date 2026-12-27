@@ -9,6 +9,12 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
+    related_applications: [
+      {
+        platform: "webapp",
+        url: "https://www.chesscage.com/manifest.webmanifest",
+      },
+    ],
     launch_handler: {
       client_mode: "navigate-existing",
     },
