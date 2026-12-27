@@ -32,7 +32,9 @@ assert.match(login, /Benutzername/);
 assert.doesNotMatch(login, /Melde dich mit deinem CHESSCAGE-Benutzernamen oder deiner E-Mail-Adresse an|Weitere Anmeldemöglichkeiten/);
 assert.match(login, /scrollIntoView\(\{ behavior: "smooth", block: "center" \}\)/);
 assert.match(login, /error"\) === "auth-unavailable"/);
-assert.match(login, /Das heißt nicht automatisch, dass du keinen Account hast/);
+assert.match(login, /Diese Meldung sagt nicht aus, ob dein Konto existiert oder ob eine Registrierung abgeschlossen wurde/);
+assert.match(login, /border-red-500\/40 bg-red-950\/30[^"]*text-red-200/);
+assert.match(login, /role="alert"/);
 assert.doesNotMatch(registration, /Wähle zuerst deinen CHESSCAGE-Benutzernamen|Andere Anmeldemöglichkeiten/);
 for (const page of [login, registration]) {
   assert.match(page, /max-w-sm/);
