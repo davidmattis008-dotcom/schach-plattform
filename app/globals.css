@@ -1297,6 +1297,16 @@
     --zoom-radius-y: 49%;
   }
 
+  .learning-path-banner__zoom-image {
+    transform: scale(1.28);
+    animation-name: learning-path-home-zoom-in-mobile;
+  }
+
+  @keyframes learning-path-home-zoom-in-mobile {
+    from { transform: scale(1); }
+    to { transform: scale(1.28); }
+  }
+
   .learning-path-banner__island-badge {
     top: 57%;
     left: 20.7%;
