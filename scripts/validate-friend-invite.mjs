@@ -13,11 +13,8 @@ assert.doesNotMatch(friendsPage, /create_chess_challenge|respond_chess_challenge
 assert.match(friendsPage, /navigator\.share\(/);
 assert.match(friendsPage, /navigator\.clipboard\?\.writeText/);
 assert.match(friendsPage, /Einladungslink wurde kopiert/);
-assert.match(friendsPage, /https:\/\/wa\.me\/\?text=\$\{encodeURIComponent\(invitationText\)\}/);
-assert.match(friendsPage, /https:\/\/discord\.com\/app/);
-assert.match(friendsPage, /Einladung kopiert\. Füge sie in Discord ein\./);
-assert.match(friendsPage, /Weitere Apps …/);
-assert.match(friendsPage, /aria-controls="invite-share-options"/);
+assert.doesNotMatch(friendsPage, /wa\.me|discord\.com\/app|invite-share-options|prepareDiscordInvite/);
+assert.match(friendsPage, /onClick=\{\(\) => void shareRegistrationLink\(\)\}/);
 assert.match(friendsPage, /Teilen und Kopieren werden von diesem Browser nicht unterstützt/);
 assert.match(friendsPage, /Einladungslink konnte nicht geteilt werden/);
 assert.doesNotMatch(friendsPage, /Einladung wurde geteilt|Teilen abgebrochen/);
@@ -73,10 +70,13 @@ assert.match(installation, /https:\/\/www\.chesscage\.com\/manifest\.webmanifest
 
 const installLink = await readFile(new URL("../components/install-app-link.tsx", import.meta.url), "utf8");
 assert.match(installLink, /isAppInstalled\(\)\.then/);
+assert.match(installLink, /Schon installiert\?/);
+assert.match(installLink, /markAppInstalled\(\)/);
 
 const installationPage = await readFile(new URL("../app/installieren/page.tsx", import.meta.url), "utf8");
 assert.match(installationPage, /type Platform = .*"linux"/);
 assert.match(installationPage, /label: "Linux"/);
+assert.match(installationPage, /id: "linux"[\s\S]*?label: "Linux"[\s\S]*?label: "Browser öffnen", href: "https:\/\/www\.chesscage\.com\/installieren", target: "_blank"/);
 assert.match(installationPage, /Chrome, Chromium oder Edge/);
 assert.match(installationPage, /Firefox unterstützt unter Linux derzeit keine native PWA-Installation/);
 

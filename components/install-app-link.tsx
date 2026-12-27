@@ -39,5 +39,21 @@ export function InstallAppLink({ children, className }: InstallAppLinkProps) {
 
   if (!visible) return null;
 
-  return <Link href="/installieren" className={className}>{children}</Link>;
+  return (
+    <div className={className}>
+      <Link href="/installieren" className="min-w-0 flex-1">{children}</Link>
+      <button
+        type="button"
+        onClick={() => {
+          markAppInstalled();
+          setVisible(false);
+        }}
+        className="ml-3 shrink-0 text-xs text-neutral-500 transition-colors hover:text-neutral-200"
+        aria-label="App ist bereits installiert; Installationshinweis ausblenden"
+        title="Schon installiert?"
+      >
+        Schon installiert?
+      </button>
+    </div>
+  );
 }

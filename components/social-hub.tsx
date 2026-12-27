@@ -45,11 +45,8 @@ export function SocialHub() {
   const [error, setError] = useState("");
   const [sharingInvite, setSharingInvite] = useState(false);
   const [inviteMessage, setInviteMessage] = useState("");
-  const [inviteMenuOpen, setInviteMenuOpen] = useState(false);
   const [requestsOpen, setRequestsOpen] = useState(false);
   const registrationUrl = FRIEND_INVITE_URL;
-  const invitationText = getFriendInviteText(registrationUrl);
-  const whatsappInviteUrl = `https://wa.me/?text=${encodeURIComponent(invitationText)}`;
   const supabaseRef = useRef<ReturnType<typeof createClient> | null>(null);
   const getSupabase = useCallback(() => {
     if (!supabaseRef.current) supabaseRef.current = createClient();
@@ -140,7 +137,6 @@ export function SocialHub() {
   }
 
   async function shareRegistrationLink() {
-    setInviteMenuOpen(false);
     setSharingInvite(true);
     setInviteMessage("");
 
@@ -171,22 +167,6 @@ export function SocialHub() {
       setInviteMessage("Einladungslink konnte nicht geteilt werden. Bitte versuche es erneut.");
     } finally {
       setSharingInvite(false);
-    }
-  }
-
-  async function prepareDiscordInvite() {
-    setInviteMenuOpen(false);
-    setInviteMessage("");
-    try {
-      if (typeof navigator.clipboard?.writeText !== "function") {
-        setInviteMessage("Kopieren wird von diesem Browser nicht unterstützt.");
-        return;
-      }
-      await navigator.clipboard.writeText(invitationText);
-      setInviteMessage("Einladung kopiert. Füge sie in Discord ein.");
-    } catch (copyError) {
-      console.error("Einladung konnte nicht für Discord kopiert werden:", copyError);
-      setInviteMessage("Einladung konnte nicht kopiert werden. Bitte versuche es erneut.");
     }
   }
 
@@ -227,15 +207,10 @@ export function SocialHub() {
           </div>
         </div>
         <div className="mt-5 flex flex-col items-center">
-          <button type="button" onClick={() => setInviteMenuOpen((open) => !open)} disabled={sharingInvite} aria-haspopup="true" aria-expanded={inviteMenuOpen} aria-controls="invite-share-options" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#d4af37] px-5 py-3 text-sm font-semibold text-[#090b0e] transition hover:bg-[#e7c95c] disabled:opacity-50">
+          <button type="button" onClick={() => void shareRegistrationLink()} disabled={sharingInvite} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#d4af37] px-5 py-3 text-sm font-semibold text-[#090b0e] transition hover:bg-[#e7c95c] disabled:opacity-50">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5"><path d="M3.75 6.75A2.25 2.25 0 0 1 6 4.5h12a2.25 2.25 0 0 1 2.25 2.25v10.5A2.25 2.25 0 0 1 18 19.5H6a2.25 2.25 0 0 1-2.25-2.25V6.75Z" stroke="currentColor" strokeWidth="1.7" /><path d="m4.5 6 7.5 6 7.5-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            Freunde einladen
+            {sharingInvite ? "Wird geteilt …" : "Freunde einladen"}
           </button>
-          {inviteMenuOpen && <div id="invite-share-options" className="mt-3 flex w-full max-w-xs flex-col gap-2 rounded-xl border border-[#d4af37]/20 bg-[#111315] p-3 shadow-xl" aria-label="Einladungsoptionen">
-            <a href={whatsappInviteUrl} target="_blank" rel="noreferrer" onClick={() => setInviteMenuOpen(false)} className="rounded-lg px-4 py-3 text-left text-sm font-medium text-neutral-200 transition hover:bg-white/[0.06] hover:text-white">WhatsApp</a>
-            <a href="https://discord.com/app" target="_blank" rel="noreferrer" onClick={() => void prepareDiscordInvite()} className="rounded-lg px-4 py-3 text-left text-sm font-medium text-neutral-200 transition hover:bg-white/[0.06] hover:text-white">Discord · Einladung kopieren</a>
-            <button type="button" onClick={() => void shareRegistrationLink()} disabled={sharingInvite} className="rounded-lg px-4 py-3 text-left text-sm font-medium text-neutral-200 transition hover:bg-white/[0.06] hover:text-white disabled:opacity-50">{sharingInvite ? "Wird geteilt …" : "Weitere Apps …"}</button>
-          </div>}
           {inviteMessage && <p role="status" className="mt-3 text-center text-sm text-neutral-300">{inviteMessage}</p>}
         </div>
       </section>
