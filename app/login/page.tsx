@@ -20,7 +20,7 @@ function LoginForm() {
   const visibleMessage = message || (searchParams.get("error") === "oauth"
     ? "Die Anmeldung konnte nicht abgeschlossen werden. Bitte versuche es erneut oder nutze eine andere Anmeldemethode."
     : searchParams.get("error") === "auth-unavailable"
-      ? "Dein Anmeldestatus kann gerade nicht geprüft werden. Das heißt nicht automatisch, dass du keinen Account hast. Bitte versuche es später erneut."
+      ? "Dein Anmeldestatus kann gerade nicht überprüft werden. Diese Meldung sagt nicht aus, ob dein Konto existiert oder ob eine Registrierung abgeschlossen wurde. Bitte lade die Seite neu und versuche es in ein paar Minuten erneut. Wenn du dich gerade registriert hast, prüfe dein Postfach auf eine Bestätigungs-E-Mail."
       : "");
 
   useEffect(() => {
@@ -127,7 +127,7 @@ function LoginForm() {
             setMessage={setMessage}
           />
           <p className="mt-5 border-t border-slate-800 pt-4 text-sm text-slate-400">Noch kein Konto? <Link href="/auth/register" className="font-medium text-slate-200 underline underline-offset-4 hover:text-[#e5c451]">Account erstellen</Link></p>
-          {visibleMessage && <p role="status" className="mt-6 rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm text-slate-300">{visibleMessage}</p>}
+          {visibleMessage && <p role="alert" className="mt-6 rounded-xl border border-red-500/40 bg-red-950/30 p-4 text-sm text-red-200">{visibleMessage}</p>}
         </section>
       </div>
     </main>
