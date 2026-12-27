@@ -1105,6 +1105,17 @@
   outline-offset: 4px;
 }
 
+@media (max-width: 639px) {
+  .learning-path-banner {
+    aspect-ratio: 2.75 / 1;
+  }
+
+  /* Keep the full panorama visible while increasing its height on mobile. */
+  .learning-path-banner__image {
+    object-fit: fill;
+  }
+}
+
 .learning-map-full {
   position: relative;
   isolation: isolate;
