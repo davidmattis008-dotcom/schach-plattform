@@ -100,8 +100,8 @@ export function ClubCommunication({ clubId, canPublishNews }: { clubId: string; 
   return (
     <section className="space-y-3 rounded-xl border border-slate-800 bg-slate-900/50 p-3" aria-label="Vereinskommunikation">
       <div className="flex gap-2">
-        <button type="button" onClick={() => setTab("chat")} aria-pressed={tab === "chat"} className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${tab === "chat" ? "bg-emerald-400 text-slate-950" : "text-slate-300 hover:bg-slate-800"}`}>Chat</button>
-        <button type="button" onClick={() => setTab("news")} aria-pressed={tab === "news"} className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${tab === "news" ? "bg-emerald-400 text-slate-950" : "text-slate-300 hover:bg-slate-800"}`}>Neuigkeiten</button>
+        <button type="button" onClick={() => setTab("chat")} aria-pressed={tab === "chat"} className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${tab === "chat" ? "bg-neutral-700 text-white" : "text-slate-300 hover:bg-slate-800"}`}>Chat</button>
+        <button type="button" onClick={() => setTab("news")} aria-pressed={tab === "news"} className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${tab === "news" ? "bg-neutral-700 text-white" : "text-slate-300 hover:bg-slate-800"}`}>Neuigkeiten</button>
       </div>
 
       {error && <p role="alert" className="rounded-lg border border-red-900/70 bg-red-950/30 p-3 text-sm text-red-200">{error}</p>}
@@ -119,7 +119,7 @@ export function ClubCommunication({ clubId, canPublishNews }: { clubId: string; 
           <form onSubmit={(event) => void sendMessage(event)} className="flex gap-2">
             <label htmlFor="club-chat-message" className="sr-only">Nachricht</label>
             <input id="club-chat-message" value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={500} required placeholder="Nachricht" className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm" />
-            <button type="submit" disabled={sending || !draft.trim()} className="rounded-lg bg-emerald-400 px-4 py-2.5 text-sm font-semibold text-slate-950 disabled:opacity-50">{sending ? "…" : "Senden"}</button>
+            <button type="submit" disabled={sending || !draft.trim()} className="rounded-lg border border-white/15 bg-neutral-800 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-700 disabled:opacity-50">{sending ? "…" : "Senden"}</button>
           </form>
         </>
       ) : (
@@ -129,7 +129,7 @@ export function ClubCommunication({ clubId, canPublishNews }: { clubId: string; 
             <input id="club-news-title" value={newsTitle} onChange={(event) => setNewsTitle(event.target.value)} minLength={1} maxLength={120} required placeholder="Titel" className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm" />
             <label htmlFor="club-news-body" className="sr-only">Neuigkeit</label>
             <textarea id="club-news-body" value={newsBody} onChange={(event) => setNewsBody(event.target.value)} minLength={1} maxLength={2000} required rows={3} placeholder="Neuigkeit" className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm" />
-            <button type="submit" disabled={sending || !newsTitle.trim() || !newsBody.trim()} className="rounded-lg bg-emerald-400 px-4 py-2.5 text-sm font-semibold text-slate-950 disabled:opacity-50">{sending ? "…" : "Veröffentlichen"}</button>
+            <button type="submit" disabled={sending || !newsTitle.trim() || !newsBody.trim()} className="rounded-lg border border-white/15 bg-neutral-800 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-700 disabled:opacity-50">{sending ? "…" : "Veröffentlichen"}</button>
           </form>}
           <div className="space-y-3">
             {news.length ? news.map((item) => (

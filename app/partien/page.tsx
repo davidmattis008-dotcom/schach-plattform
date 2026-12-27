@@ -90,14 +90,14 @@ export default function GameHistoryPage() {
 
         {selectedGame && <section className="mt-5 grid gap-4 rounded-2xl border border-emerald-400/30 bg-slate-900 p-4 sm:grid-cols-[minmax(0,1fr)_minmax(16rem,0.8fr)] sm:p-5" aria-label="Partie nachspielen">
           <div><h2 className="text-lg font-semibold">Partie nachspielen</h2><p className="mt-1 text-sm text-slate-400">{selectedGame.whiteName ?? "Weiß"} – {selectedGame.blackName ?? "Schwarz"}</p><MiniChessboard fen={replayFen} label={`Partie nachspielen, Halbzug ${replayPly}`} orientation={selectedGame.color === "w" ? "white" : "black"} /><div className="mt-3 flex items-center justify-between gap-2"><button type="button" onClick={() => setReplayPly((ply) => Math.max(0, ply - 1))} disabled={replayPly === 0} className="rounded-lg border border-slate-700 px-3 py-2 text-sm disabled:opacity-40">← Zurück</button><span className="text-xs tabular-nums text-slate-400">{replayPly}/{selectedGame.moves.length} Halbzüge</span><button type="button" onClick={() => setReplayPly((ply) => Math.min(selectedGame.moves.length, ply + 1))} disabled={replayPly >= selectedGame.moves.length} className="rounded-lg border border-slate-700 px-3 py-2 text-sm disabled:opacity-40">Weiter →</button><button type="button" onClick={() => setSelectedGameId(null)} className="text-xs text-slate-400 underline">Schließen</button></div></div>
-          <div><h3 className="font-semibold">Zugfolge</h3><div className="mt-3 grid max-h-96 grid-cols-2 gap-1 overflow-y-auto">{selectedGame.moves.map((move, index) => <button key={`${selectedGame.id}-${index}`} type="button" onClick={() => setReplayPly(index + 1)} className={`rounded px-2 py-1.5 text-left text-sm ${replayPly === index + 1 ? "bg-emerald-400/20 text-emerald-200" : "bg-slate-950 text-slate-300"}`}><span className="mr-2 text-slate-500">{move.color === "w" ? `${Math.floor(index / 2) + 1}.` : ""}</span>{move.san}</button>)}</div></div>
+          <div><h3 className="font-semibold">Zugfolge</h3><div className="mt-3 grid max-h-96 grid-cols-2 gap-1 overflow-y-auto">{selectedGame.moves.map((move, index) => <button key={`${selectedGame.id}-${index}`} type="button" onClick={() => setReplayPly(index + 1)} className={`rounded px-2 py-1.5 text-left text-sm ${replayPly === index + 1 ? "bg-neutral-700 text-white" : "bg-slate-950 text-slate-300"}`}><span className="mr-2 text-slate-500">{move.color === "w" ? `${Math.floor(index / 2) + 1}.` : ""}</span>{move.san}</button>)}</div></div>
         </section>}
 
         {games.length === 0 ? (
           <section className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/50 p-8 text-center sm:p-12">
             <div className="text-5xl" aria-hidden="true">♟</div>
             <h2 className="mt-4 text-xl font-bold">Noch keine Partien</h2>
-            <Link href="/freunde" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-emerald-400 px-5 font-semibold text-slate-950 transition hover:bg-emerald-300">Freunde</Link>
+            <Link href="/freunde" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl border border-white/15 bg-neutral-800 px-5 font-semibold text-white transition hover:bg-neutral-700">Freunde</Link>
           </section>
         ) : (
           <section className="mt-6 space-y-3" aria-label="Beendete Partien">
@@ -118,11 +118,11 @@ export default function GameHistoryPage() {
                   </summary>
                   <div className="border-t border-slate-800 px-4 py-4 sm:px-5">
                     <p className="text-sm text-slate-400">{game.reason} · Weiß: {game.whiteName ?? "Gast"} · Schwarz: {game.blackName ?? "Gast"}</p>
-                    <button type="button" onClick={() => { setSelectedGameId(game.id); setReplayPly(0); }} className="mt-3 rounded-lg border border-emerald-400/40 px-3 py-2 text-xs font-semibold text-emerald-200">Partie nachspielen</button>
+                    <button type="button" onClick={() => { setSelectedGameId(game.id); setReplayPly(0); }} className="mt-3 rounded-lg border border-white/15 bg-neutral-800 px-3 py-2 text-xs font-semibold text-white hover:bg-neutral-700">Partie nachspielen</button>
                     {game.moves.length > 0 && <Link href={`/analyse?${new URLSearchParams({
                       pgn: getOnlineGamePgn(game),
                       playerColor: game.color,
-                    }).toString()}`} className="ml-2 mt-3 inline-flex rounded-lg border border-emerald-400/40 px-3 py-2 text-xs font-semibold text-emerald-200">Analyse öffnen</Link>}
+                    }).toString()}`} className="ml-2 mt-3 inline-flex rounded-lg border border-white/15 bg-neutral-800 px-3 py-2 text-xs font-semibold text-white hover:bg-neutral-700">Analyse öffnen</Link>}
                     {game.moves.length === 0 ? (
                       <p className="mt-3 text-sm text-slate-500">In dieser Partie wurden keine Züge gespeichert.</p>
                     ) : (

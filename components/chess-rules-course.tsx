@@ -218,7 +218,7 @@ function RuleLessonWorkspace({
             </ul>
           </section>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-            <button type="button" onClick={onComplete} disabled={completed} className="rounded-lg border border-emerald-300/30 px-3 py-2 text-sm font-semibold text-emerald-100 hover:bg-emerald-300/10 disabled:opacity-50">
+            <button type="button" onClick={onComplete} disabled={completed} className="rounded-lg border border-white/15 bg-neutral-800 px-3 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700 disabled:opacity-50">
               {completed ? "Verstanden ✓" : "Verstanden"}
             </button>
           </div>
