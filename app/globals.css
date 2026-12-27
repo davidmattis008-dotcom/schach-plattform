@@ -1086,9 +1086,9 @@
 
 .learning-path-banner {
   isolation: isolate;
-  min-height: 124px;
-  aspect-ratio: 3.2 / 1;
-  max-height: 238px;
+  min-height: 112px;
+  aspect-ratio: 3.55 / 1;
+  max-height: 22rem;
   background: #155979;
   -webkit-tap-highlight-color: transparent;
 }
@@ -1119,38 +1119,10 @@
 .learning-path-banner__route path {
   fill: none;
   stroke: #e34b43;
-  stroke-width: 4px;
-  stroke-dasharray: 9 11;
+  stroke-width: 4.5px;
+  stroke-dasharray: 10 11;
   stroke-linecap: round;
   filter: drop-shadow(0 1px 2px rgb(52 14 15 / 55%));
-}
-
-.learning-path-banner__heading {
-  position: absolute;
-  z-index: 5;
-  top: 5%;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  gap: .55rem;
-  border: 1px solid rgb(255 255 255 / 28%);
-  border-radius: 999px;
-  background: rgb(5 42 65 / 78%);
-  padding: .3rem .7rem;
-  color: #fff;
-  font-size: clamp(.62rem, 1.5vw, .78rem);
-  font-weight: 900;
-  letter-spacing: .11em;
-  white-space: nowrap;
-  transform: translateX(-50%);
-}
-
-.learning-path-banner__open {
-  border-left: 1px solid rgb(255 255 255 / 30%);
-  padding-left: .55rem;
-  color: #f1d978;
-  font-size: .82em;
-  letter-spacing: 0;
 }
 
 .learning-path-banner__island {
@@ -1170,24 +1142,96 @@
 }
 
 .learning-path-banner__island--rules {
-  bottom: -5%;
-  left: 8%;
-  width: 34%;
+  bottom: 7%;
+  left: 5%;
+  width: 29%;
   height: 82%;
 }
 
 .learning-path-banner__island--middle {
-  top: 20%;
-  left: 44%;
-  width: 25%;
-  height: 75%;
+  top: 11%;
+  left: 40%;
+  width: 30%;
+  height: 82%;
+}
+
+.learning-path-banner__island--middle img {
+  filter: grayscale(1);
+}
+
+.learning-path-banner__island--small {
+  z-index: 3;
+  border-width: 1px;
+  box-shadow: 0 5px 12px rgb(0 0 0 / 30%), 0 0 0 2px rgb(141 204 222 / 25%);
+}
+
+.learning-path-banner__island--small-one {
+  top: 51%;
+  left: 29%;
+  width: 7%;
+  height: 23%;
+}
+
+.learning-path-banner__island--small-two {
+  top: 39%;
+  left: 66%;
+  width: 7%;
+  height: 23%;
+}
+
+.learning-path-banner__island--small-three {
+  top: 61%;
+  right: 15%;
+  width: 7%;
+  height: 23%;
+}
+
+.learning-path-banner__number {
+  position: absolute;
+  z-index: 4;
+  top: 45%;
+  left: 50%;
+  display: grid;
+  width: clamp(2rem, 5vw, 3.4rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 3px solid rgb(239 250 255 / 95%);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #253440, #07141e);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 45%);
+  color: white;
+  font-size: clamp(1.05rem, 2.5vw, 1.6rem);
+  font-weight: 900;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+.learning-path-banner__flag {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 53%;
+  width: 3px;
+  height: 37%;
+  background: linear-gradient(90deg, #694524, #d2a35f, #694524);
+}
+
+.learning-path-banner__flag::before {
+  position: absolute;
+  top: 4%;
+  left: 2px;
+  width: clamp(1.4rem, 4vw, 2.7rem);
+  height: clamp(.85rem, 2.3vw, 1.45rem);
+  background: #ed2634;
+  clip-path: polygon(0 0, 100% 12%, 78% 53%, 100% 100%, 0 91%);
+  content: "";
 }
 
 .learning-path-banner__island--goal {
-  top: 16%;
-  right: 5%;
+  top: 13%;
+  right: 3.5%;
   width: 22%;
-  height: 72%;
+  height: 80%;
   border-color: rgb(226 232 240 / 85%);
 }
 
@@ -1214,8 +1258,9 @@
 
 .learning-path-banner__label {
   position: absolute;
+  z-index: 3;
   right: 13%;
-  bottom: 8%;
+  bottom: 6%;
   left: 13%;
   border: 1px solid #e8bd6d;
   border-radius: .45rem;
@@ -1228,6 +1273,11 @@
   line-height: 1;
   text-align: center;
   text-shadow: 0 2px 2px rgb(65 31 12 / 45%);
+}
+
+.learning-path-banner__label span {
+  margin-left: .25rem;
+  color: #d7f0a2;
 }
 
 .learning-map-full {
@@ -1247,25 +1297,6 @@
 .learning-map-full__art {
   z-index: 0;
   object-fit: cover;
-}
-
-.learning-map-middle-label {
-  position: absolute;
-  z-index: 1;
-  top: 53.5%;
-  left: 73%;
-  border: 1px solid rgb(234 205 152 / 92%);
-  border-radius: .35rem;
-  background: linear-gradient(180deg, #bd7936, #8b4e23);
-  padding: .18rem .45rem;
-  box-shadow: 0 2px 0 #673918;
-  color: #fff6dd;
-  font-size: clamp(.58rem, 2vw, .8rem);
-  font-weight: 900;
-  line-height: 1.1;
-  text-shadow: 0 1px 2px rgb(65 31 12 / 55%);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
 }
 
 .learning-map-hotspot {
@@ -1337,17 +1368,7 @@
 
 @media (max-width: 480px) {
   .learning-path-banner {
-    min-height: 112px;
-  }
-
-  .learning-path-banner__heading {
-    top: 3%;
-    gap: .35rem;
-    padding: .24rem .5rem;
-  }
-
-  .learning-path-banner__open {
-    padding-left: .35rem;
+    min-height: 108px;
   }
 }
 
