@@ -8,6 +8,7 @@ import { PrivacyNoticeGate } from "@/components/privacy-notice-gate";
 import { AccountProgressSync } from "@/components/account-progress-sync";
 import { LastSeenHeartbeat } from "@/components/last-seen-heartbeat";
 import { AuthRequiredDialog } from "@/components/auth-required-dialog";
+import { AppLaunchSplash } from "@/components/app-launch-splash";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="de" className={geistSans.variable + " " + geistMono.variable + " h-full antialiased"}>
       <body className="min-h-full flex flex-col">
+        <AppLaunchSplash />
         <OfflineRegistration />
         <AuthRequiredDialog />
         <AdminCenterProvider>
