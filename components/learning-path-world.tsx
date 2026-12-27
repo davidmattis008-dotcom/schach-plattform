@@ -357,7 +357,6 @@ export function LearningPathWorld() {
                   preload
                   className="learning-map-full__art"
                 />
-                <span className="learning-map-middle-label" aria-hidden="true">Mittelspiel</span>
                 {flatLessonStatuses.map((lessonStatus, lessonIndex) => {
                   const position = learningMapHotspots[lessonIndex];
                   if (!position) return null;
