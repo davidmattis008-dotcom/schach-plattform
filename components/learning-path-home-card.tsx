@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type IslandId = "middle" | "castle";
 
@@ -14,6 +14,19 @@ export function LearningPathHomeCard() {
     setCastleSlideVersion(0);
     setSelectedIsland((current) => current === island ? null : island);
   }
+
+  useEffect(() => {
+    if (!selectedIsland) return;
+
+    function dismissIsland(event: PointerEvent) {
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest("[data-learning-path-control]")) return;
+      setSelectedIsland(null);
+    }
+
+    document.addEventListener("pointerdown", dismissIsland);
+    return () => document.removeEventListener("pointerdown", dismissIsland);
+  }, [selectedIsland]);
 
   return (
     <section aria-labelledby="learning-path-heading">
@@ -56,8 +69,27 @@ export function LearningPathHomeCard() {
           </picture>
         )}
 
+        <span aria-hidden="true" className="learning-path-banner__island-badge learning-path-banner__island-badge--middle">
+          1
+        </span>
+        <span aria-hidden="true" className="learning-path-banner__island-label learning-path-banner__island-label--middle">
+          Mittelspiel
+        </span>
+        <span aria-hidden="true" className="learning-path-banner__island-badge learning-path-banner__island-badge--castle">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            <circle cx="12" cy="15" r="1.5" fill="#334155" />
+            <path d="M12 16v2" stroke="#334155" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
+        </span>
+        <span aria-hidden="true" className="learning-path-banner__island-label learning-path-banner__island-label--castle">
+          Geschlossen
+        </span>
+
         <button
           type="button"
+          data-learning-path-control
           aria-label="Mittelspiel-Insel vergrößern"
           aria-pressed={selectedIsland === "middle"}
           onClick={() => toggleIsland("middle")}
@@ -65,6 +97,7 @@ export function LearningPathHomeCard() {
         />
         <button
           type="button"
+          data-learning-path-control
           aria-label="Geschlossene Schloss-Insel vergrößern"
           aria-pressed={selectedIsland === "castle"}
           onClick={() => toggleIsland("castle")}
@@ -72,13 +105,14 @@ export function LearningPathHomeCard() {
         />
 
         {selectedIsland === "middle" && (
-          <Link href="/lernen/inselwelt" className="learning-path-banner__learn learning-path-banner__learn--middle">
+          <Link href="/lernen/inselwelt" data-learning-path-control className="learning-path-banner__learn learning-path-banner__learn--middle">
             Lernen
           </Link>
         )}
         {selectedIsland === "castle" && (
           <button
             type="button"
+            data-learning-path-control
             aria-label="Lernen auf der Schloss-Insel, gesperrt"
             onClick={() => setCastleSlideVersion((version) => version + 1)}
             className="learning-path-banner__learn learning-path-banner__learn--castle"

@@ -1132,6 +1132,56 @@
   --zoom-radius-y: 48%;
 }
 
+.learning-path-banner__island-badge,
+.learning-path-banner__island-label {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgb(226 242 250 / 90%);
+  background: linear-gradient(145deg, #273744, #0d1d2b);
+  color: #f8fafc;
+  font-weight: 900;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 70%);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 38%), inset 0 1px 3px rgb(255 255 255 / 13%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.learning-path-banner__island-badge {
+  top: 58%;
+  left: 42%;
+  width: 4.4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: clamp(.85rem, 2.4vw, 1.2rem);
+}
+
+.learning-path-banner__island-badge svg {
+  width: 52%;
+}
+
+.learning-path-banner__island-badge--castle {
+  top: 57%;
+  left: 81%;
+  width: 4.6%;
+}
+
+.learning-path-banner__island-label {
+  top: 72%;
+  left: 42%;
+  width: 13.5%;
+  height: 11%;
+  border-radius: 999px;
+  font-size: clamp(.62rem, 1.25vw, .9rem);
+  white-space: nowrap;
+}
+
+.learning-path-banner__island-label--castle {
+  top: 71.5%;
+  left: 81%;
+}
+
 .learning-path-banner__zoom-image {
   object-fit: cover;
   transform: scale(1.08);
@@ -1197,12 +1247,12 @@
 }
 
 .learning-path-banner__learn--middle {
-  top: 72%;
+  top: 88%;
   left: 42%;
 }
 
 .learning-path-banner__learn--castle {
-  top: 72%;
+  top: 88%;
   left: 81%;
   cursor: pointer;
 }
@@ -1247,6 +1297,31 @@
     --zoom-radius-y: 49%;
   }
 
+  .learning-path-banner__island-badge {
+    top: 57%;
+    left: 20%;
+    width: 6.8%;
+    font-size: clamp(.85rem, 4vw, 1.2rem);
+  }
+
+  .learning-path-banner__island-badge--castle {
+    top: 56%;
+    left: 77%;
+  }
+
+  .learning-path-banner__island-label {
+    top: 70%;
+    left: 20%;
+    width: 16%;
+    height: 10.5%;
+    font-size: clamp(.64rem, 2.5vw, .9rem);
+  }
+
+  .learning-path-banner__island-label--castle {
+    top: 70%;
+    left: 77%;
+  }
+
   .learning-path-banner__island {
     width: 38%;
     height: 84%;
@@ -1269,12 +1344,12 @@
   }
 
   .learning-path-banner__learn--middle {
-    top: 70%;
+    top: 86%;
     left: 20%;
   }
 
   .learning-path-banner__learn--castle {
-    top: 69%;
+    top: 87%;
     left: 77%;
   }
 }
