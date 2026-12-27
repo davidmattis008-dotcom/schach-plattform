@@ -7,6 +7,7 @@ const registration = await readFile(new URL("../app/auth/register/page.tsx", imp
 const authMethods = await readFile(new URL("../components/auth-method-buttons.tsx", import.meta.url), "utf8");
 const authBackdrop = await readFile(new URL("../components/auth-brand-backdrop.tsx", import.meta.url), "utf8");
 const callback = await readFile(new URL("../app/auth/callback/route.ts", import.meta.url), "utf8");
+const proxy = await readFile(new URL("../proxy.ts", import.meta.url), "utf8");
 const splash = await readFile(new URL("../components/app-launch-splash.tsx", import.meta.url), "utf8");
 const profileSetup = await readFile(new URL("../app/profile/setup/page.tsx", import.meta.url), "utf8");
 const bfcacheGuard = await readFile(new URL("../components/back-forward-cache-guard.tsx", import.meta.url), "utf8");
@@ -30,6 +31,8 @@ assert.match(login, /Benutzername/);
   assert.doesNotMatch(login, /Bitte gib deinen CHESSCAGE-Benutzernamen ein oder wähle die E-Mail-Anmeldung/);
 assert.doesNotMatch(login, /Melde dich mit deinem CHESSCAGE-Benutzernamen oder deiner E-Mail-Adresse an|Weitere Anmeldemöglichkeiten/);
 assert.match(login, /scrollIntoView\(\{ behavior: "smooth", block: "center" \}\)/);
+assert.match(login, /error"\) === "auth-unavailable"/);
+assert.match(login, /Das heißt nicht automatisch, dass du keinen Account hast/);
 assert.doesNotMatch(registration, /Wähle zuerst deinen CHESSCAGE-Benutzernamen|Andere Anmeldemöglichkeiten/);
 for (const page of [login, registration]) {
   assert.match(page, /max-w-sm/);
@@ -42,6 +45,9 @@ assert.match(registration, /emailRedirectTo: emailRedirectTo\.toString\(\)/);
 assert.doesNotMatch(registration, /register-username|username: normalizedUsername/);
 assert.match(profileSetup, /Wähle einen Benutzernamen/);
 assert.match(profileSetup, /Spielstärke/);
+assert.match(proxy, /searchParams\.set\("error", "auth-unavailable"\)/);
+assert.match(proxy, /searchParams\.set\("next", `\$\{request\.nextUrl\.pathname\}\$\{request\.nextUrl\.search\}`\)/);
+assert.doesNotMatch(proxy, /new NextResponse\(message/);
 assert.match(profileSetup, /user\.user_metadata\?\.username/);
 assert.match(callback, /exchangeCodeForSession\(code\)/);
 assert.match(callback, /\/profile\/setup\?next=/);
