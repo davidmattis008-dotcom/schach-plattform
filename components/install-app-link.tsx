@@ -14,7 +14,12 @@ export function InstallAppLink({ children, className }: InstallAppLinkProps) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const syncInstalledState = () => setVisible(!isAppInstalled());
+    let active = true;
+    const syncInstalledState = () => {
+      void isAppInstalled().then((installed) => {
+        if (active) setVisible(!installed);
+      });
+    };
     const handleInstalled = () => {
       markAppInstalled();
       setVisible(false);
@@ -25,6 +30,7 @@ export function InstallAppLink({ children, className }: InstallAppLinkProps) {
     window.addEventListener("pwa-installed", handleInstalled);
     window.addEventListener("storage", syncInstalledState);
     return () => {
+      active = false;
       window.removeEventListener("appinstalled", handleInstalled);
       window.removeEventListener("pwa-installed", handleInstalled);
       window.removeEventListener("storage", syncInstalledState);

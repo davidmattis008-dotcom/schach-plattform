@@ -13,10 +13,15 @@ assert.doesNotMatch(friendsPage, /create_chess_challenge|respond_chess_challenge
 assert.match(friendsPage, /navigator\.share\(/);
 assert.match(friendsPage, /navigator\.clipboard\?\.writeText/);
 assert.match(friendsPage, /Einladungslink wurde kopiert/);
+assert.match(friendsPage, /https:\/\/wa\.me\/\?text=\$\{encodeURIComponent\(invitationText\)\}/);
+assert.match(friendsPage, /https:\/\/discord\.com\/app/);
+assert.match(friendsPage, /Einladung kopiert\. Füge sie in Discord ein\./);
+assert.match(friendsPage, /Weitere Apps …/);
+assert.match(friendsPage, /aria-controls="invite-share-options"/);
 assert.match(friendsPage, /Teilen und Kopieren werden von diesem Browser nicht unterstützt/);
 assert.match(friendsPage, /Einladungslink konnte nicht geteilt werden/);
 assert.doesNotMatch(friendsPage, /Einladung wurde geteilt|Teilen abgebrochen/);
-assert.doesNotMatch(friendsPage, /execCommand|wa\.me|mailto:|QR-Code scannen|href=\{registrationUrl/);
+assert.doesNotMatch(friendsPage, /execCommand|mailto:|QR-Code scannen|href=\{registrationUrl/);
 assert.doesNotMatch(friendsPage, /bg-green-\d+|hover:bg-green-\d+/);
 assert.match(friendsPage, /size=\{256\}/);
 assert.match(friendsPage, /marginSize=\{4\}/);
@@ -60,5 +65,19 @@ const manifest = manifestRoute();
 assert.equal(manifest.scope, "/");
 assert.equal(manifest.start_url, "/");
 assert.deepEqual(manifest.launch_handler, { client_mode: "navigate-existing" });
+assert.deepEqual(manifest.related_applications, [{ platform: "webapp", url: "https://www.chesscage.com/manifest.webmanifest" }]);
+
+const installation = await readFile(new URL("../lib/pwa-installation.ts", import.meta.url), "utf8");
+assert.match(installation, /getInstalledRelatedApps/);
+assert.match(installation, /https:\/\/www\.chesscage\.com\/manifest\.webmanifest/);
+
+const installLink = await readFile(new URL("../components/install-app-link.tsx", import.meta.url), "utf8");
+assert.match(installLink, /isAppInstalled\(\)\.then/);
+
+const installationPage = await readFile(new URL("../app/installieren/page.tsx", import.meta.url), "utf8");
+assert.match(installationPage, /type Platform = .*"linux"/);
+assert.match(installationPage, /label: "Linux"/);
+assert.match(installationPage, /Chrome, Chromium oder Edge/);
+assert.match(installationPage, /Firefox unterstützt unter Linux derzeit keine native PWA-Installation/);
 
 console.log("Friend invitation, PWA manifest, and registration preview checks passed.");
