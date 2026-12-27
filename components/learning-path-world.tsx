@@ -325,8 +325,8 @@ export function LearningPathWorld() {
             <section className="learning-island-map overflow-hidden rounded-[2rem] border border-sky-100/25 shadow-[0_26px_90px_rgba(0,0,0,0.42)]" aria-label="Dein Lernpfad auf drei Inseln">
               <header className="relative z-10 flex flex-wrap items-start justify-between gap-3 p-4 text-white sm:p-6">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-50/85">Dein Lernpfad · {LEARNING_SKILL_LEVEL_LABELS[skillLevel]}</p>
-                  <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">Die Insel-Lernwelt</h2>
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-50/85">Lernpfad · {LEARNING_SKILL_LEVEL_LABELS[skillLevel]}</p>
+                  <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">Dein Lernpfad</h2>
                   <p className="mt-1 max-w-md text-sm text-white/85">{path.tagline}</p>
                 </div>
                 <div className="rounded-xl border border-white/25 bg-sky-950/25 px-3 py-2 text-right shadow-lg backdrop-blur-sm">
