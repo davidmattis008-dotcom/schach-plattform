@@ -1387,9 +1387,9 @@
   }
 
   .learning-path-banner__learn {
-    min-height: 2.15rem;
-    padding: .32rem .82rem;
-    font-size: .76rem;
+    min-height: 1.8rem;
+    padding: .24rem .65rem;
+    font-size: .7rem;
   }
 
   .learning-path-banner__learn--middle {
