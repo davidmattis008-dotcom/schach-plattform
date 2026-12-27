@@ -137,25 +137,33 @@ export function SocialHub() {
   }
 
   async function shareRegistrationLink() {
-    if (typeof navigator.share !== "function") {
-      setInviteMessage("Teilen wird von diesem Gerät oder Browser nicht unterstützt.");
-      return;
-    }
-
     setSharingInvite(true);
     setInviteMessage("");
 
     try {
-      await navigator.share({
-        title: "CHESSCAGE",
-        text: getFriendInviteText(registrationUrl),
-        url: registrationUrl,
-      });
-    } catch (shareError) {
-      if (shareError instanceof Error && shareError.name === "AbortError") {
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share({
+            title: "CHESSCAGE",
+            text: getFriendInviteText(registrationUrl),
+            url: registrationUrl,
+          });
+          return;
+        } catch (shareError) {
+          if (shareError instanceof Error && shareError.name === "AbortError") return;
+          console.error("System-Teilen nicht verfügbar; kopiere den Einladungslink:", shareError);
+        }
+      }
+
+      if (typeof navigator.clipboard?.writeText !== "function") {
+        setInviteMessage("Teilen und Kopieren werden von diesem Browser nicht unterstützt.");
         return;
       }
-      console.error("Einladungslink konnte nicht geteilt werden:", shareError);
+
+      await navigator.clipboard.writeText(registrationUrl);
+      setInviteMessage("Einladungslink wurde kopiert.");
+    } catch (copyError) {
+      console.error("Einladungslink konnte nicht geteilt oder kopiert werden:", copyError);
       setInviteMessage("Einladungslink konnte nicht geteilt werden. Bitte versuche es erneut.");
     } finally {
       setSharingInvite(false);
@@ -203,7 +211,7 @@ export function SocialHub() {
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5"><path d="M3.75 6.75A2.25 2.25 0 0 1 6 4.5h12a2.25 2.25 0 0 1 2.25 2.25v10.5A2.25 2.25 0 0 1 18 19.5H6a2.25 2.25 0 0 1-2.25-2.25V6.75Z" stroke="currentColor" strokeWidth="1.7" /><path d="m4.5 6 7.5 6 7.5-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
             {sharingInvite ? "Wird geteilt …" : "Freunde einladen"}
           </button>
-          {inviteMessage && <p role="status" className="mt-3 text-center text-sm text-emerald-300">{inviteMessage}</p>}
+          {inviteMessage && <p role="status" className="mt-3 text-center text-sm text-neutral-300">{inviteMessage}</p>}
         </div>
       </section>
 
