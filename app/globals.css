@@ -1090,29 +1090,31 @@
   min-width: 0;
   overflow: hidden;
   isolation: isolate;
-  aspect-ratio: 1600 / 450;
+  aspect-ratio: 11 / 4;
   border-radius: clamp(.75rem, 2vw, 1.25rem);
   background: #155979;
   -webkit-tap-highlight-color: transparent;
+}
+
+.learning-path-banner__picture {
+  position: absolute;
+  inset: 0;
+  display: block;
 }
 
 .learning-path-banner__image {
   object-fit: cover;
 }
 
+@media (max-width: 639px) {
+  .learning-path-banner {
+    aspect-ratio: 8 / 5;
+  }
+}
+
 .learning-path-banner:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 4px;
-}
-
-@media (max-width: 639px) {
-  .learning-path-banner {
-    aspect-ratio: 2.75 / 1;
-  }
-
-  .learning-path-banner__image {
-    object-fit: fill;
-  }
 }
 
 .learning-map-full {
