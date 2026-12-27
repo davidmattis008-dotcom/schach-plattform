@@ -1104,6 +1104,8 @@
 
 .learning-path-banner__image {
   object-fit: cover;
+  transform: scale(1.12);
+  transform-origin: 50% 50%;
 }
 
 .learning-path-banner__zoom {
@@ -1119,15 +1121,19 @@
 }
 
 .learning-path-banner__zoom--middle {
-  --zoom-x: 42%;
-  --zoom-y: 54%;
+  --zoom-x: 41.04%;
+  --zoom-y: 54.48%;
+  --zoom-source-x: 42%;
+  --zoom-source-y: 54%;
   --zoom-radius-x: 18%;
   --zoom-radius-y: 48%;
 }
 
 .learning-path-banner__zoom--castle {
-  --zoom-x: 81%;
-  --zoom-y: 52%;
+  --zoom-x: 84.72%;
+  --zoom-y: 52.24%;
+  --zoom-source-x: 81%;
+  --zoom-source-y: 52%;
   --zoom-radius-x: 18%;
   --zoom-radius-y: 48%;
 }
@@ -1149,12 +1155,12 @@
 }
 
 .learning-path-banner__island-badge {
-  top: 58%;
-  left: 42%;
+  top: 58.96%;
+  left: 41.04%;
   width: 5.2%;
   aspect-ratio: 1;
   border-radius: 50%;
-  font-size: clamp(.85rem, 2.4vw, 1.2rem);
+  font-size: clamp(.9rem, 2.5vw, 1.3rem);
 }
 
 .learning-path-banner__island-badge svg {
@@ -1162,30 +1168,33 @@
 }
 
 .learning-path-banner__island-badge--castle {
-  top: 57%;
-  left: 81%;
+  top: 57.84%;
+  left: 84.72%;
   width: 5.2%;
 }
 
 .learning-path-banner__island-label {
-  top: 71.9%;
-  left: 42%;
+  top: 74.53%;
+  left: 41.04%;
   width: 14.5%;
   height: 15.5%;
   border-radius: 999px;
-  font-size: clamp(.62rem, 1.25vw, .9rem);
+  font-size: clamp(.68rem, 1.4vw, 1rem);
   white-space: nowrap;
 }
 
 .learning-path-banner__island-label--castle {
-  top: 71.9%;
-  left: 81%;
+  top: 74.53%;
+  left: 84.72%;
 }
 
 .learning-path-banner__zoom-image {
   object-fit: cover;
-  transform: scale(1.08);
-  transform-origin: var(--zoom-x) var(--zoom-y);
+  transform: translate(
+    calc(var(--zoom-x) - var(--zoom-source-x, var(--zoom-x))),
+    calc(var(--zoom-y) - var(--zoom-source-y, var(--zoom-y)))
+  ) scale(1.22);
+  transform-origin: var(--zoom-source-x, var(--zoom-x)) var(--zoom-source-y, var(--zoom-y));
   animation: learning-path-home-zoom-in 220ms ease-out both;
 }
 
@@ -1207,13 +1216,13 @@
 }
 
 .learning-path-banner__island--middle {
-  top: 54%;
-  left: 42%;
+  top: 54.48%;
+  left: 41.04%;
 }
 
 .learning-path-banner__island--castle {
-  top: 52%;
-  left: 81%;
+  top: 52.24%;
+  left: 84.72%;
   width: 21%;
 }
 
@@ -1235,7 +1244,7 @@
   background: rgb(5 42 65 / 48%);
   padding: .35rem 1rem;
   color: rgb(255 255 255 / 88%);
-  font-size: .86rem;
+  font-size: .92rem;
   font-weight: 800;
   line-height: 1;
   text-decoration: none;
@@ -1247,13 +1256,13 @@
 }
 
 .learning-path-banner__learn--middle {
-  top: 88%;
-  left: 42%;
+  top: 92.56%;
+  left: 41.04%;
 }
 
 .learning-path-banner__learn--castle {
-  top: 88%;
-  left: 81%;
+  top: 92.56%;
+  left: 84.72%;
   cursor: pointer;
 }
 
@@ -1263,8 +1272,18 @@
 }
 
 @keyframes learning-path-home-zoom-in {
-  from { transform: scale(1); }
-  to { transform: scale(1.08); }
+  from {
+    transform: translate(
+      calc(var(--zoom-x) - var(--zoom-source-x, var(--zoom-x))),
+      calc(var(--zoom-y) - var(--zoom-source-y, var(--zoom-y)))
+    ) scale(1.12);
+  }
+  to {
+    transform: translate(
+      calc(var(--zoom-x) - var(--zoom-source-x, var(--zoom-x))),
+      calc(var(--zoom-y) - var(--zoom-source-y, var(--zoom-y)))
+    ) scale(1.22);
+  }
 }
 
 @keyframes learning-path-home-button-in {
@@ -1286,6 +1305,8 @@
   .learning-path-banner__zoom--middle {
     --zoom-x: 20%;
     --zoom-y: 58%;
+    --zoom-source-x: 20%;
+    --zoom-source-y: 58%;
     --zoom-radius-x: 24%;
     --zoom-radius-y: 49%;
   }
@@ -1293,12 +1314,19 @@
   .learning-path-banner__zoom--castle {
     --zoom-x: 77%;
     --zoom-y: 55%;
+    --zoom-source-x: 77%;
+    --zoom-source-y: 55%;
     --zoom-radius-x: 25%;
     --zoom-radius-y: 49%;
   }
 
+  .learning-path-banner__image {
+    transform: none;
+  }
+
   .learning-path-banner__zoom-image {
     transform: scale(1.28);
+    transform-origin: var(--zoom-source-x) var(--zoom-source-y);
     animation-name: learning-path-home-zoom-in-mobile;
   }
 
@@ -1310,7 +1338,7 @@
   .learning-path-banner__island-badge {
     top: 57%;
     left: 20.7%;
-    width: 7.2%;
+    width: 7.8%;
     font-size: clamp(.85rem, 4vw, 1.2rem);
   }
 
@@ -1322,8 +1350,8 @@
   .learning-path-banner__island-label {
     top: 69%;
     left: 20.7%;
-    width: 18%;
-    height: 14.5%;
+    width: 18.5%;
+    height: 15%;
     font-size: clamp(.64rem, 2.5vw, .9rem);
   }
 
@@ -1356,17 +1384,17 @@
   }
 
   .learning-path-banner__learn {
-    min-height: 2rem;
-    padding: .3rem .75rem;
+    min-height: 2.15rem;
+    padding: .32rem .82rem;
     font-size: .76rem;
   }
 
   .learning-path-banner__learn--middle {
-    top: 86%;
+    top: 88%;
   }
 
   .learning-path-banner__learn--castle {
-    top: 87%;
+    top: 88%;
   }
 }
 
