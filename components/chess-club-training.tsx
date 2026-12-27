@@ -832,7 +832,7 @@ export function ChessClubTraining({ adminMode = false, view = "all" }: { adminMo
     return (
       <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
         <h2 className="font-semibold">Zum Vereinsbereich anmelden</h2>
-        <Link href="/login" className="mt-3 inline-flex rounded-lg bg-emerald-400 px-3 py-2 text-sm font-semibold text-slate-950">Anmelden</Link>
+        <Link href="/login" className="mt-3 inline-flex rounded-lg border border-white/15 bg-neutral-800 px-3 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700">Anmelden</Link>
       </section>
     );
   }
@@ -856,14 +856,14 @@ export function ChessClubTraining({ adminMode = false, view = "all" }: { adminMo
             <label className="block text-sm text-slate-300">Erste Gruppe
               <input required minLength={2} maxLength={80} value={initialGroupName} onChange={(event) => setInitialGroupName(event.target.value)} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5" placeholder="Gruppenname" />
             </label>
-            <button disabled={busy} className="rounded-lg bg-emerald-400 px-3 py-2 text-sm font-semibold text-slate-950 disabled:opacity-50">{busy ? "…" : "Anlegen"}</button>
+            <button disabled={busy} className="rounded-lg border border-white/15 bg-neutral-800 px-3 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700 disabled:opacity-50">{busy ? "…" : "Anlegen"}</button>
           </form>
           <form onSubmit={(event) => void joinGroup(event)} className="space-y-3 rounded-xl border border-slate-800 bg-slate-900/60 p-4">
             <h2 className="font-semibold">Gruppe beitreten</h2>
             <label className="block text-sm text-slate-300">Einladungscode
               <input required minLength={8} maxLength={32} autoCapitalize="characters" value={inviteCode} onChange={(event) => setInviteCode(event.target.value)} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 font-mono uppercase tracking-widest" placeholder="Code" />
             </label>
-            <button disabled={busy} className="rounded-lg border border-emerald-400/50 px-3 py-2 text-sm font-semibold text-emerald-200 disabled:opacity-50">{busy ? "…" : "Beitreten"}</button>
+            <button disabled={busy} className="rounded-lg border border-white/15 bg-neutral-900 px-3 py-2 text-sm font-semibold text-white transition hover:bg-neutral-800 disabled:opacity-50">{busy ? "…" : "Beitreten"}</button>
           </form>
         </div>
       ) : (
@@ -888,7 +888,7 @@ export function ChessClubTraining({ adminMode = false, view = "all" }: { adminMo
               <summary className="cursor-pointer text-sm font-semibold text-slate-300">Weitere Trainingsgruppe anlegen</summary>
               <form onSubmit={(event) => void createGroup(event)} className="mt-3 flex flex-wrap gap-2">
                 <input required minLength={2} maxLength={80} value={newGroupName} onChange={(event) => setNewGroupName(event.target.value)} className="min-w-56 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm" placeholder="Gruppenname" />
-                <button disabled={busy} className="rounded-lg border border-slate-700 px-4 py-2.5 text-sm font-semibold hover:border-emerald-400/70 disabled:opacity-50">Gruppe anlegen</button>
+                <button disabled={busy} className="rounded-lg border border-slate-700 px-4 py-2.5 text-sm font-semibold hover:border-slate-500 disabled:opacity-50">Gruppe anlegen</button>
               </form>
             </details>}
             {showClubs && isClubOwner && selectedGroup && <details className="mt-3 border-t border-slate-800 pt-3">
@@ -935,7 +935,7 @@ export function ChessClubTraining({ adminMode = false, view = "all" }: { adminMo
                   <input type="number" min={1} max={5000} value={planTarget} onChange={(event) => setPlanTarget(event.target.value)} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-200" placeholder="z. B. 20" />
                 </label>
               </div>
-              <button disabled={busy} className="rounded-lg bg-emerald-400 px-3 py-2 text-sm font-semibold text-slate-950 disabled:opacity-50">{busy ? "…" : "Plan veröffentlichen"}</button>
+              <button disabled={busy} className="rounded-lg border border-white/15 bg-neutral-800 px-3 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700 disabled:opacity-50">{busy ? "…" : "Plan veröffentlichen"}</button>
             </form>
 
             <form onSubmit={(event) => void createTask(event)} className="space-y-3 rounded-xl border border-slate-800 bg-slate-900/60 p-4">
@@ -965,7 +965,7 @@ export function ChessClubTraining({ adminMode = false, view = "all" }: { adminMo
                   <input type="datetime-local" value={taskDueAt} onChange={(event) => setTaskDueAt(event.target.value)} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-200" />
                 </label>
               </div>
-              <button disabled={busy || savedPuzzlesLoading || savedPuzzles.length === 0 || !taskPuzzleId} className="rounded-lg bg-emerald-400 px-3 py-2 text-sm font-semibold text-slate-950 disabled:opacity-50">{busy ? "…" : "Aufgabe veröffentlichen"}</button>
+              <button disabled={busy || savedPuzzlesLoading || savedPuzzles.length === 0 || !taskPuzzleId} className="rounded-lg border border-white/15 bg-neutral-800 px-3 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700 disabled:opacity-50">{busy ? "…" : "Aufgabe veröffentlichen"}</button>
             </form>
 
           </div>}
@@ -1023,7 +1023,7 @@ export function ChessClubTraining({ adminMode = false, view = "all" }: { adminMo
                         </label>
                       </div>
                       <div className="flex gap-2">
-                        <button type="submit" disabled={busy} className="rounded-lg bg-emerald-400 px-3 py-2 text-xs font-semibold text-slate-950 disabled:opacity-50">Änderungen speichern</button>
+                        <button type="submit" disabled={busy} className="rounded-lg border border-white/15 bg-neutral-800 px-3 py-2 text-xs font-semibold text-white transition hover:bg-neutral-700 disabled:opacity-50">Änderungen speichern</button>
                         <button type="button" onClick={() => setEditingPlan(null)} className="rounded-lg border border-slate-700 px-3 py-2 text-xs">Abbrechen</button>
                       </div>
                     </form>}
@@ -1061,11 +1061,11 @@ export function ChessClubTraining({ adminMode = false, view = "all" }: { adminMo
                       />
                     </div>}
                     <div className="mt-3 flex flex-wrap items-center gap-3">
-                      {puzzle && !adminMode && <Link href={`/taktik?clubTask=${encodeURIComponent(task.task_id)}&puzzle=${encodeURIComponent(task.puzzle_id)}`} className="rounded-lg bg-emerald-400 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-300">
+                      {puzzle && !adminMode && <Link href={`/taktik?clubTask=${encodeURIComponent(task.task_id)}&puzzle=${encodeURIComponent(task.puzzle_id)}`} className="rounded-lg border border-white/15 bg-neutral-800 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-700">
                         {task.my_solved ? "Noch einmal lösen" : task.my_attempts ? "Weiter üben" : "Aufgabe lösen"} <span aria-hidden="true">→</span>
                       </Link>}
                       <p className="text-xs text-slate-400">{task.solved_count}/{task.participant_count} gelöst · {task.attempted_count} begonnen{task.my_solved ? " · gelöst" : ""}</p>
-                      {isTrainer && <button type="button" onClick={() => void toggleParticipation(task.task_id)} className="ml-auto text-xs font-medium text-emerald-200 underline underline-offset-4">{openParticipationId === task.task_id ? "Teilnahme schließen" : "Teilnahme ansehen"}</button>}
+                      {isTrainer && <button type="button" onClick={() => void toggleParticipation(task.task_id)} className="ml-auto text-xs font-medium text-slate-300 underline underline-offset-4 hover:text-white">{openParticipationId === task.task_id ? "Teilnahme schließen" : "Teilnahme ansehen"}</button>}
                     </div>
                     {openParticipationId === task.task_id && <div className="mt-4 border-t border-slate-800 pt-3">
                       <ul className="space-y-2 text-sm">
@@ -1108,7 +1108,7 @@ export function ChessClubTraining({ adminMode = false, view = "all" }: { adminMo
                         </label>
                       </div>
                       <div className="flex gap-2">
-                        <button type="submit" disabled={busy} className="rounded-lg bg-emerald-400 px-3 py-2 text-xs font-semibold text-slate-950 disabled:opacity-50">Änderungen speichern</button>
+                        <button type="submit" disabled={busy} className="rounded-lg border border-white/15 bg-neutral-800 px-3 py-2 text-xs font-semibold text-white transition hover:bg-neutral-700 disabled:opacity-50">Änderungen speichern</button>
                         <button type="button" onClick={() => setEditingTask(null)} className="rounded-lg border border-slate-700 px-3 py-2 text-xs">Abbrechen</button>
                       </div>
                     </form>}
@@ -1153,7 +1153,7 @@ export function ChessClubTraining({ adminMode = false, view = "all" }: { adminMo
             <summary className="cursor-pointer text-sm font-semibold text-slate-300">Weitere Gruppe beitreten</summary>
             <form onSubmit={(event) => void joinGroup(event)} className="mt-3 flex flex-wrap gap-2">
               <input required minLength={8} maxLength={32} value={inviteCode} onChange={(event) => setInviteCode(event.target.value)} className="min-w-56 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 font-mono text-sm uppercase tracking-widest" placeholder="Einladungscode" aria-label="Einladungscode" />
-              <button disabled={busy} className="rounded-lg border border-slate-700 px-4 py-2.5 text-sm font-semibold hover:border-emerald-400/70 disabled:opacity-50">{busy ? "Wird geprüft …" : "Beitreten"}</button>
+              <button disabled={busy} className="rounded-lg border border-slate-700 px-4 py-2.5 text-sm font-semibold hover:border-slate-500 disabled:opacity-50">{busy ? "Wird geprüft …" : "Beitreten"}</button>
             </form>
           </details>}
         </>

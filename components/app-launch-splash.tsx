@@ -8,7 +8,7 @@ export function AppLaunchSplash() {
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timeout = window.setTimeout(() => setVisible(false), reducedMotion ? 120 : 1450);
+    const timeout = window.setTimeout(() => setVisible(false), reducedMotion ? 120 : 1650);
     return () => window.clearTimeout(timeout);
   }, []);
 

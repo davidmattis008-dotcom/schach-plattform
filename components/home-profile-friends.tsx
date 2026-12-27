@@ -224,15 +224,13 @@ export function HomeProfileFriends({
         </h1>
         {!authLoading && !userId && (
           <div className="flex shrink-0 gap-2">
-            <Link href="/login" className="inline-flex min-h-10 items-center justify-center rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-500">Anmelden</Link>
-            <Link href="/auth/register" className="inline-flex min-h-10 items-center justify-center rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-500">Registrieren</Link>
+            <Link href="/login" className="inline-flex min-h-10 items-center justify-center rounded-lg border border-white/15 bg-neutral-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700">Anmelden</Link>
+            <Link href="/auth/register" className="inline-flex min-h-10 items-center justify-center rounded-lg border border-white/15 bg-neutral-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700">Registrieren</Link>
           </div>
         )}
-        {profileState.error
-          ? <p className="basis-full text-xs text-neutral-500" role="status">{profile?.username ? "" : "Erkunde CHESSCAGE öffentlich und melde dich an, sobald du eine Funktion nutzt."}</p>
-          : !profileState.loading && !profile?.username && userId
-            ? <p className="basis-full text-xs text-neutral-500">Profilname noch nicht hinterlegt · <Link href="/profile/setup" className="underline underline-offset-2 hover:text-white">Profil einrichten</Link></p>
-            : null}
+        {!profileState.loading && !profile?.username && userId
+          ? <p className="basis-full text-xs text-neutral-500">Profilname noch nicht hinterlegt · <Link href="/profile/setup" className="underline underline-offset-2 hover:text-white">Profil einrichten</Link></p>
+          : null}
       </header>
 
       {children}

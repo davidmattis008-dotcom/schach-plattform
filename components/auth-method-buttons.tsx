@@ -5,12 +5,14 @@ import { getSafeNextPath } from "@/lib/auth-next-path";
 import { createClient } from "@/lib/supabase/client";
 
 type AuthMethodButtonsProps = {
-  onEmailClick: () => void;
+  onEmailClick?: () => void;
+  showEmailAction?: boolean;
   setMessage: (message: string) => void;
 };
 
-export function AuthMethodButtons({ onEmailClick, setMessage }: AuthMethodButtonsProps) {
+export function AuthMethodButtons({ onEmailClick, showEmailAction = true, setMessage }: AuthMethodButtonsProps) {
   const [pendingProvider, setPendingProvider] = useState<"apple" | "google" | null>(null);
+  const socialAuthEnabled = process.env.NEXT_PUBLIC_AUTH_SOCIAL_PROVIDERS_ENABLED === "true";
 
   async function continueWith(provider: "apple" | "google") {
     setPendingProvider(provider);
@@ -31,13 +33,18 @@ export function AuthMethodButtons({ onEmailClick, setMessage }: AuthMethodButton
     }
   }
 
-  const buttonClass = "flex min-h-12 w-full items-center justify-center gap-3 rounded-xl px-4 py-3 font-semibold transition disabled:cursor-wait disabled:opacity-60";
+  const buttonClass = "flex min-h-12 w-full items-center justify-center gap-3 rounded-xl px-4 py-3 font-semibold transition disabled:cursor-not-allowed disabled:opacity-60";
 
   return (
     <div className="space-y-3">
+      {!socialAuthEnabled && (
+        <p className="text-center text-xs leading-5 text-neutral-400">
+          Apple- und Google-Anmeldung sind noch nicht im Supabase-Projekt aktiviert.
+        </p>
+      )}
       <button
         type="button"
-        disabled={pendingProvider !== null}
+        disabled={!socialAuthEnabled || pendingProvider !== null}
         onClick={() => void continueWith("apple")}
         className={`${buttonClass} bg-white text-black hover:bg-neutral-200`}
       >
@@ -48,7 +55,7 @@ export function AuthMethodButtons({ onEmailClick, setMessage }: AuthMethodButton
       </button>
       <button
         type="button"
-        disabled={pendingProvider !== null}
+        disabled={!socialAuthEnabled || pendingProvider !== null}
         onClick={() => void continueWith("google")}
         className={`${buttonClass} border border-neutral-300 bg-white text-neutral-900 hover:bg-neutral-100`}
       >
@@ -60,18 +67,20 @@ export function AuthMethodButtons({ onEmailClick, setMessage }: AuthMethodButton
         </svg>
         {pendingProvider === "google" ? "Weiter zu Google …" : "Mit Google fortfahren"}
       </button>
-      <button
-        type="button"
-        disabled={pendingProvider !== null}
-        onClick={onEmailClick}
-        className={`${buttonClass} border border-white/15 bg-white/[0.06] text-white hover:bg-white/[0.11]`}
-      >
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-          <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.8" />
-          <path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        Mit E-Mail fortfahren
-      </button>
+      {showEmailAction && onEmailClick && (
+        <button
+          type="button"
+          disabled={pendingProvider !== null}
+          onClick={onEmailClick}
+          className={`${buttonClass} border border-white/15 bg-white/[0.06] text-white hover:bg-white/[0.11]`}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.8" />
+            <path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          Mit E-Mail fortfahren
+        </button>
+      )}
     </div>
   );
 }

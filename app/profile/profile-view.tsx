@@ -171,7 +171,7 @@ export function PlayerProfileView({ requestedUsername }: { requestedUsername?: s
               <>
                 {relationshipStatus !== "friend" && <div className="mt-6 flex flex-wrap items-center gap-3">
                   {relationshipStatus === "checking" && <span role="status" className="text-sm text-slate-400">Freundschaftsstatus wird geprüft …</span>}
-                  {relationshipStatus === "none" && <button type="button" onClick={() => void addFriend()} disabled={addingFriend} className="rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-50">{addingFriend ? "Wird gesendet …" : "Als Freund hinzufügen"}</button>}
+                  {relationshipStatus === "none" && <button type="button" onClick={() => void addFriend()} disabled={addingFriend} className="rounded-lg border border-white/15 bg-neutral-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700 disabled:opacity-50">{addingFriend ? "Wird gesendet …" : "Als Freund hinzufügen"}</button>}
                   {relationshipStatus === "outgoing" && <span className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300">Anfrage ausstehend</span>}
                   {relationshipStatus === "incoming" && <span className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300">Freundschaftsanfrage erhalten</span>}
                   {relationshipStatus === "unavailable" && <span role="status" className="text-sm text-slate-400">Freundschaftsstatus konnte nicht geladen werden.</span>}
@@ -185,7 +185,7 @@ export function PlayerProfileView({ requestedUsername }: { requestedUsername?: s
         {message && !loading && !profile && (
           <div className="mt-7">
             <p className="text-sm text-slate-300">{message}</p>
-            {message.includes("Benutzernamen") && <Link href="/profile/setup" className="mt-3 inline-flex rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950">Profil einrichten</Link>}
+            {message.includes("Benutzernamen") && <Link href="/profile/setup" className="mt-3 inline-flex rounded-lg border border-white/15 bg-neutral-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700">Profil einrichten</Link>}
           </div>
         )}
       </div>

@@ -95,7 +95,7 @@ export function ProfileGameHistory({ username, profileId, isOwnProfile }: {
                     <p className="truncate text-sm font-medium">Gegen {opponent} · {game.timeControl}</p>
                     <p className="mt-0.5 text-xs text-slate-500">{gameDate(game.playedAt)} · {game.resultText}</p>
                   </div>
-                  {game.moves.length > 0 && <Link href={`/analyse?pgn=${encodeURIComponent(getOnlineGamePgn(game))}`} className="shrink-0 rounded-md border border-emerald-400/40 px-2.5 py-1.5 text-xs font-semibold text-emerald-200">Analyse</Link>}
+                  {game.moves.length > 0 && <Link href={`/analyse?pgn=${encodeURIComponent(getOnlineGamePgn(game))}`} className="shrink-0 rounded-md border border-white/15 bg-neutral-800 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-neutral-700">Analyse</Link>}
                 </li>;
               })}
             </ul>}

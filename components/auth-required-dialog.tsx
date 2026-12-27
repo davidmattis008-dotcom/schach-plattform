@@ -133,8 +133,8 @@ export function AuthRequiredDialog() {
         <h2 id="auth-required-title" className="pr-8 text-xl font-bold">Melde dich an oder registriere dich</h2>
         <p className="mt-2 text-sm leading-6 text-neutral-300">Für diesen Bereich brauchst du ein CHESSCAGE-Konto.</p>
         <div className="mt-6 grid grid-cols-2 gap-3">
-          <Link href={`/login?next=${next}`} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-500">Anmelden</Link>
-          <Link href={`/auth/register?next=${next}`} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-500">Registrieren</Link>
+          <Link href={`/login?next=${next}`} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/15 bg-neutral-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700">Anmelden</Link>
+          <Link href={`/auth/register?next=${next}`} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/15 bg-neutral-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700">Registrieren</Link>
         </div>
       </section>
     </div>

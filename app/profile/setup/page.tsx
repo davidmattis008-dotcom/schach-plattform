@@ -44,6 +44,10 @@ export default function ProfileSetupPage() {
       if (!active) return;
       if (!user) { setUserId(null); setChecking(false); return; }
       setUserId(user.id);
+      const signupUsername = user.user_metadata?.username;
+      if (typeof signupUsername === "string" && usernamePattern.test(signupUsername)) {
+        setUsername(signupUsername);
+      }
       const { data } = await supabase.from("profiles").select("username").eq("id", user.id).maybeSingle();
       if (active && data?.username) setUsername(data.username);
       if (active && data?.username && new URLSearchParams(window.location.search).get("step") === "skill") {
@@ -106,7 +110,7 @@ export default function ProfileSetupPage() {
         ) : !userId ? (
           <div className="mt-8">
             <p className="text-slate-300">Melde dich an, damit wir die Angaben deinem Account zuordnen können.</p>
-            <Link href="/login" className="mt-5 inline-flex rounded-lg bg-emerald-400 px-5 py-3 font-semibold text-slate-950 transition hover:bg-emerald-300">Zum Login</Link>
+            <Link href="/login" className="mt-5 inline-flex rounded-lg border border-white/15 bg-neutral-800 px-5 py-3 font-semibold text-white transition hover:bg-neutral-700">Zum Login</Link>
           </div>
         ) : (
           <form onSubmit={submit} className="space-y-7">
