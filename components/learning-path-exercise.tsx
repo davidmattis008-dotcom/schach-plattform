@@ -333,7 +333,7 @@ export function LearningPathExercise({
             <p className="mt-2 text-xs text-emerald-100/70">Dieses Level ist bereits abgeschlossen. Du kannst es jederzeit erneut lösen.</p>
           )}
           {canContinue && nextLesson && (
-            <Link href={`/lernen/inselwelt#${nextLesson.id}`} onClick={() => onSelectLesson(nextLesson.id)} className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#d4af37] px-4 py-2.5 text-sm font-bold text-[#101113] transition hover:bg-[#e7c95c]">
+            <Link href={`/#${nextLesson.id}`} onClick={() => onSelectLesson(nextLesson.id)} className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#d4af37] px-4 py-2.5 text-sm font-bold text-[#101113] transition hover:bg-[#e7c95c]">
               Nächstes Level: {nextLesson.title} <span aria-hidden="true" className="ml-2">→</span>
             </Link>
           )}
