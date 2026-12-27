@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
@@ -16,9 +16,16 @@ function LoginForm() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [emailMode, setEmailMode] = useState(false);
+  const identifierInputRef = useRef<HTMLInputElement>(null);
   const visibleMessage = message || (searchParams.get("error") === "oauth"
     ? "Die Anmeldung konnte nicht abgeschlossen werden. Bitte versuche es erneut oder nutze eine andere Anmeldemethode."
     : "");
+
+  useEffect(() => {
+    if (!emailMode) return;
+    identifierInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    identifierInputRef.current?.focus({ preventScroll: true });
+  }, [emailMode]);
 
   function getNextPath() {
     return getSafeNextPath(new URLSearchParams(window.location.search).get("next"));
@@ -88,20 +95,19 @@ function LoginForm() {
   }
 
   return (
-    <main className="auth-page relative isolate flex min-h-screen items-center overflow-hidden bg-slate-950 px-5 py-12 text-white">
+    <main className="auth-page relative isolate flex min-h-screen items-center overflow-hidden bg-slate-950 px-4 py-8 text-white sm:px-5 sm:py-10">
       <AuthBrandBackdrop />
-      <div className="relative z-10 mx-auto w-full max-w-md">
-        <Link href="/" aria-label="CHESSCAGE Startseite" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.12em] text-white transition hover:text-slate-200"><Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 rounded-lg object-cover"/><span>CHESS<span className="text-[#d4af37]">CAGE</span></span></Link>
-        <section className="rounded-2xl border border-white/10 bg-[#090b0e]/90 p-6 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-8">
-          <h1 className="text-3xl font-semibold tracking-tight">Einloggen</h1>
-          <p className="mt-2 text-slate-400">Melde dich mit deinem CHESSCAGE-Benutzernamen oder deiner E-Mail-Adresse an.</p>
-          <form onSubmit={handleLogin} className="mt-7 space-y-5">
+      <div className="relative z-10 mx-auto w-full max-w-sm">
+        <Link href="/" aria-label="CHESSCAGE Startseite" className="mb-5 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.12em] text-white transition hover:text-slate-200"><Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 rounded-lg object-cover"/><span>CHESS<span className="text-[#d4af37]">CAGE</span></span></Link>
+        <section className="rounded-2xl border border-white/10 bg-[#090b0e]/80 p-5 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-6">
+          <h1 className="text-2xl font-semibold tracking-tight">Einloggen</h1>
+          <form onSubmit={handleLogin} className="mt-5 space-y-4">
             {emailMode && (
               <button type="button" onClick={() => { setEmailMode(false); setIdentifier(""); setMessage(""); }} className="text-sm text-neutral-400 underline underline-offset-4 transition hover:text-white">Zur Benutzername-Anmeldung</button>
             )}
             <div>
               <label htmlFor="login-identifier" className="mb-2 block text-sm font-medium text-slate-200">{emailMode ? "E-Mail-Adresse" : "Benutzername oder E-Mail-Adresse"}</label>
-              <input id="login-identifier" type={emailMode ? "email" : "text"} autoComplete={emailMode ? "email" : "username"} value={identifier} onChange={(e) => setIdentifier(e.target.value)} required className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition placeholder:text-slate-600 focus:border-[#d4af37]" placeholder={emailMode ? "deine@email.de" : "Benutzername oder E-Mail"} />
+              <input ref={identifierInputRef} id="login-identifier" type={emailMode ? "email" : "text"} autoComplete={emailMode ? "email" : "username"} value={identifier} onChange={(e) => setIdentifier(e.target.value)} required className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition placeholder:text-slate-600 focus:border-[#d4af37]" placeholder={emailMode ? "deine@email.de" : "Benutzername oder E-Mail"} />
             </div>
             <div>
               <label htmlFor="password" className="mb-2 block text-sm font-medium text-slate-200">Passwort</label>
@@ -112,14 +118,13 @@ function LoginForm() {
             </button>
           </form>
           <p className="mt-4 text-sm text-slate-400"><Link href="/forgot-password" className="underline hover:text-white">Passwort vergessen?</Link></p>
-          <div className="my-6 border-t border-slate-800" />
-          <p className="mb-3 text-center text-sm text-neutral-400">Weitere Anmeldemöglichkeiten</p>
+          <div className="my-5 border-t border-slate-800" />
           <AuthMethodButtons
             onEmailClick={() => { setEmailMode(true); setIdentifier(""); setMessage(""); }}
             showEmailAction={!emailMode}
             setMessage={setMessage}
           />
-          <p className="mt-6 border-t border-slate-800 pt-5 text-sm text-slate-400">Noch kein Konto? <Link href="/auth/register" className="font-medium text-slate-200 underline underline-offset-4 hover:text-[#e5c451]">Account erstellen</Link></p>
+          <p className="mt-5 border-t border-slate-800 pt-4 text-sm text-slate-400">Noch kein Konto? <Link href="/auth/register" className="font-medium text-slate-200 underline underline-offset-4 hover:text-[#e5c451]">Account erstellen</Link></p>
           {visibleMessage && <p role="status" className="mt-6 rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm text-slate-300">{visibleMessage}</p>}
         </section>
       </div>

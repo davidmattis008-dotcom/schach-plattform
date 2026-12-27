@@ -12,7 +12,6 @@ type AuthMethodButtonsProps = {
 
 export function AuthMethodButtons({ onEmailClick, showEmailAction = true, setMessage }: AuthMethodButtonsProps) {
   const [googlePending, setGooglePending] = useState(false);
-  const googleAuthEnabled = process.env.NEXT_PUBLIC_AUTH_GOOGLE_ENABLED === "true";
 
   async function continueWithGoogle() {
     setGooglePending(true);
@@ -37,14 +36,9 @@ export function AuthMethodButtons({ onEmailClick, showEmailAction = true, setMes
 
   return (
     <div className="space-y-3">
-      {!googleAuthEnabled && (
-        <p className="text-center text-xs leading-5 text-neutral-400">
-          Google-Anmeldung ist noch nicht im Supabase-Projekt aktiviert.
-        </p>
-      )}
       <button
         type="button"
-        disabled={!googleAuthEnabled || googlePending}
+        disabled={googlePending}
         onClick={() => void continueWithGoogle()}
         className={`${buttonClass} border border-neutral-300 bg-white text-neutral-900 hover:bg-neutral-100`}
       >
