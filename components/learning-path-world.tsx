@@ -37,107 +37,136 @@ export function LearningPathWorld() {
     }
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+    if (selectedIsland === null) {
+      return () => window.removeEventListener("keydown", handleKeyDown);
+    }
+
+    function dismissIsland(event: PointerEvent) {
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest("[data-learning-world-control]")) return;
+      setSelectedIsland(null);
+    }
+
+    document.addEventListener("pointerdown", dismissIsland);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", dismissIsland);
+    };
+  }, [selectedIsland]);
 
   const zoomStyle =
     selectedIsland === null
       ? undefined
-      : ({
-          "--desktop-zoom-shift-x": `calc(50% - ${desktopIslands[selectedIsland].x * 1.7}%)`,
-          "--desktop-zoom-shift-y": `calc(50% - ${desktopIslands[selectedIsland].y * 1.7}%)`,
-          "--mobile-zoom-shift-x": `calc(50% - ${mobileIslands[selectedIsland].x * 1.45}%)`,
-          "--mobile-zoom-shift-y": `calc(50% - ${mobileIslands[selectedIsland].y * 1.45}%)`,
-        } as CSSProperties);
+      : (() => {
+          const isCastle = selectedIsland === desktopIslands.length - 1;
+          return {
+            "--desktop-zoom-x": `${desktopIslands[selectedIsland].x}%`,
+            "--desktop-zoom-y": `${desktopIslands[selectedIsland].y}%`,
+            "--desktop-zoom-scale": isCastle ? "1.5" : "1.8",
+            "--desktop-zoom-radius-x": isCastle ? "24%" : "12%",
+            "--desktop-zoom-radius-y": isCastle ? "24%" : "14%",
+            "--mobile-zoom-x": `${mobileIslands[selectedIsland].x}%`,
+            "--mobile-zoom-y": `${mobileIslands[selectedIsland].y}%`,
+            "--mobile-zoom-scale": isCastle ? "1.25" : "1.4",
+            "--mobile-zoom-radius-x": isCastle ? "32%" : "16%",
+            "--mobile-zoom-radius-y": isCastle ? "19%" : "9%",
+          } as CSSProperties;
+        })();
   const isCastleSelected = selectedIsland === desktopIslands.length - 1;
 
   return (
     <main className="learning-world-screen">
-      <div className="learning-world-screen__stage">
-        {selectedIsland !== null && (
-          <button
-            type="button"
-            className="learning-world-screen__shade"
-            aria-label="Zoom schließen"
-            onClick={() => setSelectedIsland(null)}
+      <div
+        className="learning-world-screen__stage"
+      >
+        <picture className="learning-world-screen__picture">
+          <source
+            media="(max-width: 700px)"
+            srcSet="/learning-path/learning-world-mobile.jpg"
           />
-        )}
+          <Image
+            src="/learning-path/learning-world-desktop.jpg"
+            alt="Inselkarte mit einem Schloss und mehreren Lerninseln"
+            fill
+            priority
+            sizes="100vw"
+            draggable={false}
+          />
+        </picture>
 
-        <div
-          key={isCastleSelected ? castleSlideVersion : "map"}
-          className={`learning-world-screen__map${selectedIsland === null ? "" : " is-zoomed"}${isCastleSelected && castleSlideVersion ? " is-castle-sliding" : ""}`}
-          style={zoomStyle}
-        >
-          <picture className="learning-world-screen__picture">
+        {selectedIsland !== null && (
+          <picture
+            key={`${selectedIsland}-${castleSlideVersion}`}
+            className={`learning-world-screen__zoom${isCastleSelected ? " learning-world-screen__zoom--castle" : ""}${isCastleSelected && castleSlideVersion ? " is-sliding" : ""}`}
+            style={zoomStyle}
+          >
             <source
               media="(max-width: 700px)"
               srcSet="/learning-path/learning-world-mobile.jpg"
             />
             <Image
               src="/learning-path/learning-world-desktop.jpg"
-              alt="Inselkarte mit einem Schloss und mehreren Lerninseln"
+              alt=""
               fill
-              priority
               sizes="100vw"
               draggable={false}
             />
           </picture>
+        )}
 
-          <div className="learning-world-screen__hotspots">
-            {desktopIslands.slice(1).map((island, offset) => {
-              const index = offset + 1;
-              const mobile = mobileIslands[index];
-              return (
-                <button
-                  key={index}
-                  type="button"
-                  className="learning-world-screen__hotspot"
-                  aria-label={
-                    index === desktopIslands.length - 1
-                      ? "Geschlossene Schlossinsel vergrößern"
-                      : "Kleine Lerninsel vergrößern"
-                  }
-                  aria-pressed={selectedIsland === index}
-                  style={
-                    {
-                      "--desktop-x": `${island.x}%`,
-                      "--desktop-y": `${island.y}%`,
-                      "--desktop-width": `${island.width}%`,
-                      "--desktop-height": `${island.height}%`,
-                      "--mobile-x": `${mobile.x}%`,
-                      "--mobile-y": `${mobile.y}%`,
-                      "--mobile-width": `${mobile.width}%`,
-                      "--mobile-height": `${mobile.height}%`,
-                    } as CSSProperties
-                  }
-                  onClick={() => {
-                    setCastleSlideVersion(0);
-                    setSelectedIsland((current) => current === index ? null : index);
-                  }}
-                />
-              );
-            })}
-          </div>
-
-          <span
-            aria-hidden="true"
-            className="learning-world-screen__castle-lock"
-          >
-            <svg viewBox="0 0 24 24" fill="none">
-              <rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor" />
-              <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx="12" cy="15" r="1.5" fill="#334155" />
-              <path d="M12 16v2" stroke="#334155" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          </span>
-          <div className="learning-world-screen__closed">Geschlossen</div>
-          <span className="learning-world-screen__rules-number">1</span>
-          <span className="learning-world-screen__rules">Regeln</span>
+        <div className="learning-world-screen__hotspots">
+          {desktopIslands.slice(1).map((island, offset) => {
+            const index = offset + 1;
+            const mobile = mobileIslands[index];
+            return (
+              <button
+                key={index}
+                type="button"
+                data-learning-world-control
+                className="learning-world-screen__hotspot"
+                aria-label={
+                  index === desktopIslands.length - 1
+                    ? "Geschlossene Schlossinsel vergrößern"
+                    : "Kleine Lerninsel vergrößern"
+                }
+                aria-pressed={selectedIsland === index}
+                style={
+                  {
+                    "--desktop-x": `${island.x}%`,
+                    "--desktop-y": `${island.y}%`,
+                    "--desktop-width": `${island.width}%`,
+                    "--desktop-height": `${island.height}%`,
+                    "--mobile-x": `${mobile.x}%`,
+                    "--mobile-y": `${mobile.y}%`,
+                    "--mobile-width": `${mobile.width}%`,
+                    "--mobile-height": `${mobile.height}%`,
+                  } as CSSProperties
+                }
+                onClick={() => {
+                  setCastleSlideVersion(0);
+                  setSelectedIsland((current) => current === index ? null : index);
+                }}
+              />
+            );
+          })}
         </div>
+
+        <span aria-hidden="true" className="learning-world-screen__castle-lock">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            <circle cx="12" cy="15" r="1.5" fill="#334155" />
+            <path d="M12 16v2" stroke="#334155" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
+        </span>
+        <div className="learning-world-screen__closed">Geschlossen</div>
+        <span className="learning-world-screen__rules-number">1</span>
+        <span className="learning-world-screen__rules">Regeln</span>
 
         {selectedIsland !== null && (
           <button
             type="button"
+            data-learning-world-control
             className="learning-world-screen__enter"
             aria-label={
               isCastleSelected
