@@ -1,4 +1,5 @@
 import { TrainingCourseCards } from "@/components/home-dashboard";
+import { LearningPathWorld } from "@/components/learning-path-world";
 
 export default function LearningPage() {
   return (
@@ -6,6 +7,8 @@ export default function LearningPage() {
       <div className="mx-auto max-w-5xl">
         <section aria-labelledby="training-title">
           <h1 id="training-title" className="sr-only">Training</h1>
+          <LearningPathWorld />
+          <h2 className="mb-3 mt-8 border-b border-[#d4af37]/20 pb-3 text-xl font-bold tracking-tight sm:text-2xl">Weitere Trainingsbereiche</h2>
           <TrainingCourseCards />
         </section>
       </div>
