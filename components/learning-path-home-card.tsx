@@ -10,14 +10,17 @@ export function LearningPathHomeCard() {
         aria-label="Lernpfad-Karte mit den Inseln Regeln, Mittelspiel und Endspiel öffnen"
         className="learning-path-banner relative mb-5 block sm:mb-7"
       >
-        <Image
-          src="/learning-path/home-banner.jpg"
-          alt=""
-          fill
-          preload
-          sizes="(max-width: 1280px) 100vw, 1280px"
-          className="learning-path-banner__image"
-        />
+        <picture className="learning-path-banner__picture">
+          <source media="(max-width: 639px)" srcSet="/learning-path/home-banner-mobile.jpg" />
+          <Image
+            src="/learning-path/home-banner.jpg"
+            alt=""
+            fill
+            fetchPriority="high"
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className="learning-path-banner__image"
+          />
+        </picture>
       </Link>
     </section>
   );
