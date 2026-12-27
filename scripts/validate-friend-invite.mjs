@@ -13,10 +13,15 @@ assert.doesNotMatch(friendsPage, /create_chess_challenge|respond_chess_challenge
 assert.match(friendsPage, /navigator\.share\(/);
 assert.match(friendsPage, /navigator\.clipboard\?\.writeText/);
 assert.match(friendsPage, /Einladungslink wurde kopiert/);
+assert.match(friendsPage, /https:\/\/wa\.me\/\?text=\$\{encodeURIComponent\(invitationText\)\}/);
+assert.match(friendsPage, /https:\/\/discord\.com\/app/);
+assert.match(friendsPage, /Einladung kopiert\. Füge sie in Discord ein\./);
+assert.match(friendsPage, /Weitere Apps …/);
+assert.match(friendsPage, /aria-controls="invite-share-options"/);
 assert.match(friendsPage, /Teilen und Kopieren werden von diesem Browser nicht unterstützt/);
 assert.match(friendsPage, /Einladungslink konnte nicht geteilt werden/);
 assert.doesNotMatch(friendsPage, /Einladung wurde geteilt|Teilen abgebrochen/);
-assert.doesNotMatch(friendsPage, /execCommand|wa\.me|mailto:|QR-Code scannen|href=\{registrationUrl/);
+assert.doesNotMatch(friendsPage, /execCommand|mailto:|QR-Code scannen|href=\{registrationUrl/);
 assert.doesNotMatch(friendsPage, /bg-green-\d+|hover:bg-green-\d+/);
 assert.match(friendsPage, /size=\{256\}/);
 assert.match(friendsPage, /marginSize=\{4\}/);
