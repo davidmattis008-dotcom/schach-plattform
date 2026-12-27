@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
-import { isAppInstalled, markAppInstalled } from "@/lib/pwa-installation";
+import { isAppInstalled } from "@/lib/pwa-installation";
 
 type InstallAppLinkProps = {
   children: ReactNode;
@@ -20,20 +20,13 @@ export function InstallAppLink({ children, className }: InstallAppLinkProps) {
         if (active) setVisible(!installed);
       });
     };
-    const handleInstalled = () => {
-      markAppInstalled();
-      setVisible(false);
-    };
+    const handleInstalled = () => setVisible(false);
 
     syncInstalledState();
     window.addEventListener("appinstalled", handleInstalled);
-    window.addEventListener("pwa-installed", handleInstalled);
-    window.addEventListener("storage", syncInstalledState);
     return () => {
       active = false;
       window.removeEventListener("appinstalled", handleInstalled);
-      window.removeEventListener("pwa-installed", handleInstalled);
-      window.removeEventListener("storage", syncInstalledState);
     };
   }, []);
 

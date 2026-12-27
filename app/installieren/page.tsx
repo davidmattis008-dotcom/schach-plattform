@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { markAppInstalled } from "@/lib/pwa-installation";
 
 type InstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -78,10 +77,7 @@ export default function InstallierenPage() {
       event.preventDefault();
       setInstallPrompt(event as InstallPromptEvent);
     };
-    const handleInstalled = () => {
-      markAppInstalled();
-      setInstallPrompt(null);
-    };
+    const handleInstalled = () => setInstallPrompt(null);
     window.addEventListener("beforeinstallprompt", handlePrompt);
     window.addEventListener("appinstalled", handleInstalled);
     return () => {
@@ -95,8 +91,7 @@ export default function InstallierenPage() {
     const prompt = installPrompt;
     setInstallPrompt(null);
     await prompt.prompt();
-    const choice = await prompt.userChoice;
-    if (choice.outcome === "accepted") markAppInstalled();
+    await prompt.userChoice;
   }
 
   return (
