@@ -1540,6 +1540,10 @@ body:has(.learning-world-screen) {
   transform: translate(var(--desktop-zoom-shift-x), var(--desktop-zoom-shift-y)) scale(1.7);
 }
 
+.learning-world-screen__map.is-castle-sliding {
+  animation: learning-world-island-slide 560ms ease-in-out both;
+}
+
 .learning-world-screen__picture {
   position: absolute;
   z-index: 0;
@@ -1594,6 +1598,7 @@ body:has(.learning-world-screen) {
 
 .learning-world-screen__castle-lock,
 .learning-world-screen__closed,
+.learning-world-screen__rules-number,
 .learning-world-screen__rules,
 .learning-world-screen__enter {
   position: absolute;
@@ -1607,8 +1612,19 @@ body:has(.learning-world-screen) {
 .learning-world-screen__castle-lock {
   top: 14%;
   left: 50%;
-  font-size: clamp(1.4rem, 3vw, 2.4rem);
-  line-height: 1;
+  display: grid;
+  width: clamp(2.5rem, 4vw, 3.5rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 2px solid rgb(226 242 250 / 90%);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #5b6065, #41474c);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 38%), inset 0 1px 3px rgb(255 255 255 / 13%);
+}
+
+.learning-world-screen__castle-lock svg {
+  width: 52%;
+  color: #f8fafc;
 }
 
 .learning-world-screen__closed {
@@ -1622,24 +1638,58 @@ body:has(.learning-world-screen) {
   font-weight: 800;
 }
 
-.learning-world-screen__rules {
-  top: 91%;
+.learning-world-screen__rules-number {
+  top: 83%;
   left: 48%;
-  font-size: clamp(1rem, 2.3vw, 1.7rem);
+  display: grid;
+  width: clamp(2.5rem, 4vw, 3.5rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 2px solid rgb(226 242 250 / 90%);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #5b6065, #41474c);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 38%), inset 0 1px 3px rgb(255 255 255 / 13%);
+  font-size: clamp(1rem, 2vw, 1.3rem);
   font-weight: 900;
 }
 
-.learning-world-screen__enter {
-  top: 97%;
+.learning-world-screen__rules {
+  top: 89%;
   left: 48%;
+  border: 2px solid rgb(226 242 250 / 90%);
+  border-radius: 999px;
+  background: linear-gradient(145deg, #5b6065, #41474c);
+  padding: .35rem .85rem;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 38%), inset 0 1px 3px rgb(255 255 255 / 13%);
+  font-size: clamp(.8rem, 1.5vw, 1.1rem);
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.learning-world-screen__enter {
+  top: 93%;
+  left: 50%;
+  z-index: 6;
+  min-height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid rgb(255 255 255 / 62%);
   border-radius: 999px;
-  background: rgb(10 75 110 / 76%);
+  background: rgb(5 42 65 / 70%);
   padding: .35rem 1rem;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 22%);
   font-size: clamp(.85rem, 1.4vw, 1.05rem);
   font-weight: 800;
+  line-height: 1;
   cursor: default;
   pointer-events: auto;
+}
+
+@keyframes learning-world-island-slide {
+  0%, 100% { translate: 0 0; }
+  20%, 60% { translate: -10px 0; }
+  40%, 80% { translate: 10px 0; }
 }
 
 @media (max-width: 700px) {
@@ -1662,7 +1712,7 @@ body:has(.learning-world-screen) {
 
   .learning-world-screen__castle-lock {
     top: 13%;
-    font-size: 1.5rem;
+    width: 2.8rem;
   }
 
   .learning-world-screen__closed {
@@ -1672,16 +1722,34 @@ body:has(.learning-world-screen) {
   }
 
   .learning-world-screen__rules {
-    top: 91%;
+    top: 89%;
     left: 40%;
+    padding: .25rem .7rem;
+    font-size: .75rem;
+  }
+
+  .learning-world-screen__rules-number {
+    top: 83%;
+    left: 40%;
+    width: clamp(2rem, 9vw, 2.5rem);
     font-size: 1rem;
   }
 
   .learning-world-screen__enter {
-    top: 97%;
-    left: 40%;
+    top: 93%;
     padding: .25rem .75rem;
-    font-size: .78rem;
+    min-height: 1.8rem;
+    font-size: .7rem;
+  }
+
+  .learning-world-screen__map.is-castle-sliding {
+    animation-name: learning-world-island-slide-mobile;
+  }
+
+  @keyframes learning-world-island-slide-mobile {
+    0%, 100% { translate: 0 0; }
+    20%, 60% { translate: -6px 0; }
+    40%, 80% { translate: 6px 0; }
   }
 }
 
