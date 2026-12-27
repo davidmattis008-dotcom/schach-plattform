@@ -61,7 +61,7 @@ assert.match(styles, /app-launch-splash-fade 320ms 1650ms/);
 assert.match(styles, /prefers-reduced-motion: reduce/);
 assert.match(styles, /auth-brand-image/);
 assert.match(styles, /\.auth-brand-backdrop \{[\s\S]*?z-index: 0;[\s\S]*?pointer-events: none;/);
-assert.match(styles, /\.auth-brand-image \{[\s\S]*?opacity: 0\.68;/);
+assert.match(styles, /\.auth-brand-image \{[\s\S]*?top: 70%;[\s\S]*?opacity: 0\.68;/);
 assert.match(styles, /\.app-content:has\(\.auth-page\)/);
 assert.match(bfcacheGuard, /event\.persisted/);
 assert.match(bfcacheGuard, /window\.location\.reload\(\)/);
