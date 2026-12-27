@@ -54,25 +54,31 @@ export function LearningPathWorld() {
     };
   }, [selectedIsland]);
 
+  const isCastleSelected = selectedIsland === desktopIslands.length - 1;
   const zoomStyle =
     selectedIsland === null
       ? undefined
-      : (() => {
-          const isCastle = selectedIsland === desktopIslands.length - 1;
-          return {
-            "--desktop-zoom-x": `${desktopIslands[selectedIsland].x}%`,
-            "--desktop-zoom-y": `${desktopIslands[selectedIsland].y}%`,
-            "--desktop-zoom-scale": isCastle ? "1.5" : "1.8",
-            "--desktop-zoom-radius-x": isCastle ? "24%" : "12%",
-            "--desktop-zoom-radius-y": isCastle ? "24%" : "14%",
-            "--mobile-zoom-x": `${mobileIslands[selectedIsland].x}%`,
-            "--mobile-zoom-y": `${mobileIslands[selectedIsland].y}%`,
-            "--mobile-zoom-scale": isCastle ? "1.25" : "1.4",
-            "--mobile-zoom-radius-x": isCastle ? "32%" : "16%",
-            "--mobile-zoom-radius-y": isCastle ? "19%" : "9%",
-          } as CSSProperties;
-        })();
-  const isCastleSelected = selectedIsland === desktopIslands.length - 1;
+      : {
+          "--desktop-zoom-x": `${desktopIslands[selectedIsland].x}%`,
+          "--desktop-zoom-y": `${desktopIslands[selectedIsland].y}%`,
+          "--desktop-zoom-scale": isCastleSelected ? "1.5" : "1.8",
+          "--desktop-zoom-radius-x": isCastleSelected ? "24%" : "12%",
+          "--desktop-zoom-radius-y": isCastleSelected ? "24%" : "14%",
+          "--mobile-zoom-x": `${mobileIslands[selectedIsland].x}%`,
+          "--mobile-zoom-y": `${mobileIslands[selectedIsland].y}%`,
+          "--mobile-zoom-scale": isCastleSelected ? "1.25" : "1.4",
+          "--mobile-zoom-radius-x": isCastleSelected ? "32%" : "16%",
+          "--mobile-zoom-radius-y": isCastleSelected ? "19%" : "9%",
+        } as CSSProperties;
+  const islandEnterStyle =
+    selectedIsland === null || isCastleSelected
+      ? undefined
+      : ({
+          "--desktop-enter-x": `${desktopIslands[selectedIsland].x}%`,
+          "--desktop-enter-y": `${desktopIslands[selectedIsland].y + 12}%`,
+          "--mobile-enter-x": `${mobileIslands[selectedIsland].x}%`,
+          "--mobile-enter-y": `${mobileIslands[selectedIsland].y + 8.5}%`,
+        } as CSSProperties);
 
   return (
     <main className="learning-world-screen">
@@ -160,54 +166,30 @@ export function LearningPathWorld() {
           </svg>
         </span>
         <div className="learning-world-screen__closed">Geschlossen</div>
-        <button
-          type="button"
-          data-learning-world-control
-          className="learning-world-screen__enter learning-world-screen__enter--castle"
-          aria-label="Betreten der geschlossenen Schlossinsel"
-          onClick={() => {
-            setSelectedIsland(desktopIslands.length - 1);
-            setCastleSlideVersion((version) => version + 1);
-          }}
-        >
-          Betreten
-        </button>
+        {isCastleSelected && (
+          <button
+            type="button"
+            data-learning-world-control
+            className="learning-world-screen__enter learning-world-screen__enter--castle"
+            aria-label="Betreten der geschlossenen Schlossinsel"
+            onClick={() => setCastleSlideVersion((version) => version + 1)}
+          >
+            Betreten
+          </button>
+        )}
         <span className="learning-world-screen__rules-number">1</span>
         <span className="learning-world-screen__rules">Regeln</span>
-        <button
-          type="button"
-          data-learning-world-control
-          className="learning-world-screen__enter learning-world-screen__enter--rules"
-          aria-label="Betreten der Regelinsel (noch nicht verfügbar)"
-        >
-          Betreten
-        </button>
-
-        <div className="learning-world-screen__island-enters">
-          {desktopIslands.slice(1, -1).map((island, offset) => {
-            const index = offset + 1;
-            const mobile = mobileIslands[index];
-            return (
-              <button
-                key={index}
-                type="button"
-                data-learning-world-control
-                className="learning-world-screen__enter learning-world-screen__enter--island"
-                aria-label="Betreten (noch nicht verfügbar)"
-                style={
-                  {
-                    "--desktop-enter-x": `${index === 1 ? 68 : island.x}%`,
-                    "--desktop-enter-y": `${island.y + 7}%`,
-                    "--mobile-enter-x": `${mobile.x}%`,
-                    "--mobile-enter-y": `${mobile.y + 7}%`,
-                  } as CSSProperties
-                }
-              >
-                Betreten
-              </button>
-            );
-          })}
-        </div>
+        {selectedIsland !== null && !isCastleSelected && (
+          <button
+            type="button"
+            data-learning-world-control
+            className="learning-world-screen__enter learning-world-screen__enter--island"
+            aria-label="Betreten (noch nicht verfügbar)"
+            style={islandEnterStyle}
+          >
+            Betreten
+          </button>
+        )}
       </div>
     </main>
   );

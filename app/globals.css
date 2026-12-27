@@ -1703,18 +1703,6 @@ body:has(.learning-world-screen) {
   left: 50%;
 }
 
-.learning-world-screen__enter--rules {
-  top: 95%;
-  left: 48%;
-}
-
-.learning-world-screen__island-enters {
-  position: absolute;
-  z-index: 6;
-  inset: 0;
-  pointer-events: none;
-}
-
 .learning-world-screen__enter--island {
   top: var(--desktop-enter-y);
   left: var(--desktop-enter-x);
@@ -1808,11 +1796,6 @@ body:has(.learning-world-screen) {
 
   .learning-world-screen__enter--castle {
     top: 20.5%;
-  }
-
-  .learning-world-screen__enter--rules {
-    top: 94%;
-    left: 40%;
   }
 
   .learning-world-screen__enter--island {
