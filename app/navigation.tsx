@@ -218,8 +218,7 @@ export default function AppNavigation() {
   }, [open]);
 
   if (
-    pathname === "/lernen/inselwelt"
-    || pathname.startsWith("/login")
+    pathname.startsWith("/login")
     || pathname.startsWith("/auth")
     || pathname.startsWith("/forgot-password")
     || pathname.startsWith("/update-password")
