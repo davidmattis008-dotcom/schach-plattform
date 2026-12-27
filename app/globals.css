@@ -1086,198 +1086,18 @@
 
 .learning-path-banner {
   isolation: isolate;
-  min-height: 112px;
-  aspect-ratio: 3.55 / 1;
-  max-height: 22rem;
+  aspect-ratio: 1600 / 450;
   background: #155979;
   -webkit-tap-highlight-color: transparent;
+}
+
+.learning-path-banner__image {
+  object-fit: cover;
 }
 
 .learning-path-banner:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 4px;
-}
-
-.learning-path-banner__sea {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  background:
-    repeating-radial-gradient(ellipse at 50% 120%, transparent 0 16px, rgb(188 225 241 / 13%) 17px 18px, transparent 19px 33px),
-    linear-gradient(180deg, #287c9d, #15516f 58%, #0b3855);
-}
-
-.learning-path-banner__route {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.learning-path-banner__route path {
-  fill: none;
-  stroke: #e34b43;
-  stroke-width: 4.5px;
-  stroke-dasharray: 10 11;
-  stroke-linecap: round;
-  filter: drop-shadow(0 1px 2px rgb(52 14 15 / 55%));
-}
-
-.learning-path-banner__island {
-  position: absolute;
-  z-index: 2;
-  display: block;
-  overflow: hidden;
-  border: 2px solid rgb(255 229 184 / 88%);
-  border-radius: 48% 52% 43% 57% / 52% 46% 54% 48%;
-  box-shadow: 0 8px 18px rgb(0 0 0 / 28%), 0 0 0 3px rgb(141 204 222 / 25%);
-  transition: transform 180ms ease;
-}
-
-.learning-path-banner:hover .learning-path-banner__island,
-.learning-path-banner:focus-visible .learning-path-banner__island {
-  transform: translateY(-3px);
-}
-
-.learning-path-banner__island--rules {
-  bottom: 7%;
-  left: 5%;
-  width: 29%;
-  height: 82%;
-}
-
-.learning-path-banner__island--middle {
-  top: 11%;
-  left: 40%;
-  width: 30%;
-  height: 82%;
-}
-
-.learning-path-banner__island--middle img {
-  filter: grayscale(1);
-}
-
-.learning-path-banner__island--small {
-  z-index: 3;
-  border-width: 1px;
-  box-shadow: 0 5px 12px rgb(0 0 0 / 30%), 0 0 0 2px rgb(141 204 222 / 25%);
-}
-
-.learning-path-banner__island--small-one {
-  top: 51%;
-  left: 29%;
-  width: 7%;
-  height: 23%;
-}
-
-.learning-path-banner__island--small-two {
-  top: 39%;
-  left: 66%;
-  width: 7%;
-  height: 23%;
-}
-
-.learning-path-banner__island--small-three {
-  top: 61%;
-  right: 15%;
-  width: 7%;
-  height: 23%;
-}
-
-.learning-path-banner__number {
-  position: absolute;
-  z-index: 4;
-  top: 45%;
-  left: 50%;
-  display: grid;
-  width: clamp(2rem, 5vw, 3.4rem);
-  aspect-ratio: 1;
-  place-items: center;
-  border: 3px solid rgb(239 250 255 / 95%);
-  border-radius: 50%;
-  background: linear-gradient(145deg, #253440, #07141e);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 45%);
-  color: white;
-  font-size: clamp(1.05rem, 2.5vw, 1.6rem);
-  font-weight: 900;
-  line-height: 1;
-  transform: translateX(-50%);
-}
-
-.learning-path-banner__flag {
-  position: absolute;
-  z-index: 3;
-  top: 0;
-  left: 53%;
-  width: 3px;
-  height: 37%;
-  background: linear-gradient(90deg, #694524, #d2a35f, #694524);
-}
-
-.learning-path-banner__flag::before {
-  position: absolute;
-  top: 4%;
-  left: 2px;
-  width: clamp(1.4rem, 4vw, 2.7rem);
-  height: clamp(.85rem, 2.3vw, 1.45rem);
-  background: #ed2634;
-  clip-path: polygon(0 0, 100% 12%, 78% 53%, 100% 100%, 0 91%);
-  content: "";
-}
-
-.learning-path-banner__island--goal {
-  top: 13%;
-  right: 3.5%;
-  width: 22%;
-  height: 80%;
-  border-color: rgb(226 232 240 / 85%);
-}
-
-.learning-path-banner__goal-lock {
-  position: absolute;
-  z-index: 2;
-  top: 58%;
-  left: 50%;
-  display: grid;
-  width: 68%;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 2px solid rgb(226 232 240 / 92%);
-  border-radius: 50%;
-  background: linear-gradient(145deg, #273744, #0d1d2b);
-  box-shadow: 0 5px 13px rgb(0 0 0 / 45%), inset 0 1px 4px rgb(255 255 255 / 15%);
-  color: #f8fafc;
-  transform: translate(-50%, -50%);
-}
-
-.learning-path-banner__goal-lock svg {
-  width: 48%;
-}
-
-.learning-path-banner__label {
-  position: absolute;
-  z-index: 3;
-  right: 13%;
-  bottom: 6%;
-  left: 13%;
-  border: 1px solid #e8bd6d;
-  border-radius: .45rem;
-  background: linear-gradient(180deg, #bd7936, #8b4e23);
-  padding: .3rem .4rem;
-  box-shadow: 0 3px 0 #673918, inset 0 1px 0 rgb(255 227 174 / 45%);
-  color: #fff6dd;
-  font-size: clamp(.68rem, 1.65vw, .95rem);
-  font-weight: 900;
-  line-height: 1;
-  text-align: center;
-  text-shadow: 0 2px 2px rgb(65 31 12 / 45%);
-}
-
-.learning-path-banner__label span {
-  margin-left: .25rem;
-  color: #d7f0a2;
 }
 
 .learning-map-full {
@@ -1364,12 +1184,6 @@
 
 .learning-map-lock-badge svg {
   width: 48%;
-}
-
-@media (max-width: 480px) {
-  .learning-path-banner {
-    min-height: 108px;
-  }
 }
 
 .learning-island-map {
