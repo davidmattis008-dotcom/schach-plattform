@@ -26,7 +26,7 @@ Für den Zugriff aller angemeldeten Konten muss zusätzlich `20261033000000_publ
 
 ### Google-Anmeldung (optional)
 
-Aktiviere Google unter **Authentication → Sign In / Providers** in Supabase und setze `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED=true` in den Umgebungsvariablen des Deployments, damit der Google-Button angezeigt wird. Ohne diese Einstellung bleiben E-Mail-Anmeldung und Registrierung verfügbar. Apple-Anmeldung wird nicht angeboten.
+Aktiviere Google unter **Authentication → Sign In / Providers** in Supabase und hinterlege dort die Google-OAuth-Clientdaten. Der Google-Button ist auf den Anmeldeseiten verfügbar; falls die Supabase-Konfiguration fehlt, wird beim Starten der Anmeldung ein Fehler angezeigt. Apple-Anmeldung wird nicht angeboten.
 
 ### Fortschritt auf mehreren Geräten
 
