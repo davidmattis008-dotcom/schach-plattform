@@ -9,7 +9,7 @@ type InstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
-type Platform = "apple-mobile" | "android" | "windows" | "mac" | "linux";
+type Platform = "apple-mobile" | "android" | "windows" | "mac";
 
 function PlatformIcon({ kind }: { kind: Platform }) {
   if (kind === "apple-mobile" || kind === "mac") {
@@ -34,20 +34,6 @@ function PlatformIcon({ kind }: { kind: Platform }) {
     return (
       <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6">
         <path fill="#42a5f5" d="M2 5.3 10.7 4v7.7H2V5.3Zm10.1-1.5L22 2.3v9.4h-9.9V3.8ZM2 12.9h8.7v7.7L2 19.3v-6.4Zm10.1 0H22v9.4l-9.9-1.5v-7.9Z" />
-      </svg>
-    );
-  }
-  if (kind === "linux") {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6">
-        <ellipse cx="12" cy="15" rx="8" ry="7" fill="#f4f4f5" />
-        <ellipse cx="12" cy="8.5" rx="4.6" ry="5.5" fill="#f4f4f5" />
-        <ellipse cx="12" cy="9.5" rx="3" ry="3.5" fill="#111315" />
-        <circle cx="10.9" cy="8.6" r=".55" fill="white" />
-        <circle cx="13.1" cy="8.6" r=".55" fill="white" />
-        <path d="m11 10.5 1-.6 1 .6-1 1.1-1-1.1Z" fill="#e7a72f" />
-        <ellipse cx="12" cy="16" rx="4.5" ry="5" fill="white" />
-        <path d="M7.2 20.2 5.5 22h4l1-1.7m6.3-.1 1 1.8h4l-1.7-1.8" fill="#e7a72f" />
       </svg>
     );
   }
@@ -76,15 +62,6 @@ const platforms: { id: Platform; label: string; actions?: { label: string; href:
     actions: [
       { label: "Safari öffnen", href: "https://www.chesscage.com/installieren", target: "_blank" },
       { label: "Browser öffnen", href: "https://www.chesscage.com/installieren", target: "_blank" },
-    ],
-  },
-  {
-    id: "linux",
-    label: "Linux",
-    actions: [{ label: "Browser öffnen", href: "https://www.chesscage.com/installieren", target: "_blank" }],
-    instructions: [
-      "Öffne CHESSCAGE in Chrome, Chromium oder Edge und wähle das Installationssymbol in der Adressleiste oder im Browsermenü „App installieren“ bzw. „Diese Seite als App installieren“.",
-      "Firefox unterstützt unter Linux derzeit keine native PWA-Installation; dort kannst du CHESSCAGE weiterhin im Browser verwenden.",
     ],
   },
 ];
