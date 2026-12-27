@@ -62,22 +62,22 @@ const manifest = manifestRoute();
 assert.equal(manifest.scope, "/");
 assert.equal(manifest.start_url, "/");
 assert.deepEqual(manifest.launch_handler, { client_mode: "navigate-existing" });
-assert.deepEqual(manifest.related_applications, [{ platform: "webapp", url: "https://www.chesscage.com/manifest.webmanifest" }]);
+assert.deepEqual(manifest.related_applications, [{
+  platform: "webapp",
+  url: "https://www.chesscage.com/manifest.webmanifest",
+  id: "https://www.chesscage.com/",
+}]);
 
 const installation = await readFile(new URL("../lib/pwa-installation.ts", import.meta.url), "utf8");
 assert.match(installation, /getInstalledRelatedApps/);
+assert.match(installation, /app\.id === PWA_APP_ID/);
 assert.match(installation, /https:\/\/www\.chesscage\.com\/manifest\.webmanifest/);
 
 const installLink = await readFile(new URL("../components/install-app-link.tsx", import.meta.url), "utf8");
 assert.match(installLink, /isAppInstalled\(\)\.then/);
-assert.match(installLink, /Schon installiert\?/);
-assert.match(installLink, /markAppInstalled\(\)/);
+assert.doesNotMatch(installLink, /Schon installiert\?/);
 
 const installationPage = await readFile(new URL("../app/installieren/page.tsx", import.meta.url), "utf8");
-assert.match(installationPage, /type Platform = .*"linux"/);
-assert.match(installationPage, /label: "Linux"/);
-assert.match(installationPage, /id: "linux"[\s\S]*?label: "Linux"[\s\S]*?label: "Browser öffnen", href: "https:\/\/www\.chesscage\.com\/installieren", target: "_blank"/);
-assert.match(installationPage, /Chrome, Chromium oder Edge/);
-assert.match(installationPage, /Firefox unterstützt unter Linux derzeit keine native PWA-Installation/);
+assert.doesNotMatch(installationPage, /Linux|linux|Tux|Chrome, Chromium oder Edge/);
 
 console.log("Friend invitation, PWA manifest, and registration preview checks passed.");

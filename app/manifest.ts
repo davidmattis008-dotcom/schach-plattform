@@ -13,6 +13,7 @@ export default function manifest(): MetadataRoute.Manifest {
       {
         platform: "webapp",
         url: "https://www.chesscage.com/manifest.webmanifest",
+        id: "https://www.chesscage.com/",
       },
     ],
     launch_handler: {
