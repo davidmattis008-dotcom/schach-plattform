@@ -16,23 +16,8 @@ export function LearningPathHomeCard() {
           fill
           preload
           sizes="(max-width: 1280px) 100vw, 1280px"
-          className="learning-path-banner__desktop-image"
+          className="learning-path-banner__image"
         />
-        <span className="learning-path-banner__mobile-scene" aria-hidden="true">
-          <svg viewBox="0 0 1000 260" preserveAspectRatio="none" className="learning-path-banner__mobile-route">
-            <path d="M310 130 C320 105 340 105 350 130" />
-            <path d="M650 130 C670 105 680 105 690 130" />
-          </svg>
-          <span className="learning-path-banner__mobile-island learning-path-banner__mobile-island--rules">
-            <Image src="/learning-path/home-banner.jpg" alt="" fill sizes="30vw" style={{ objectFit: "cover", objectPosition: "0% 50%" }} />
-          </span>
-          <span className="learning-path-banner__mobile-island learning-path-banner__mobile-island--middle">
-            <Image src="/learning-path/home-banner.jpg" alt="" fill sizes="30vw" style={{ objectFit: "cover", objectPosition: "50% 50%" }} />
-          </span>
-          <span className="learning-path-banner__mobile-island learning-path-banner__mobile-island--goal">
-            <Image src="/learning-path/home-banner.jpg" alt="" fill sizes="30vw" style={{ objectFit: "cover", objectPosition: "100% 50%" }} />
-          </span>
-        </span>
       </Link>
     </section>
   );
