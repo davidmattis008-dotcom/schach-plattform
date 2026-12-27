@@ -19,7 +19,9 @@ function LoginForm() {
   const identifierInputRef = useRef<HTMLInputElement>(null);
   const visibleMessage = message || (searchParams.get("error") === "oauth"
     ? "Die Anmeldung konnte nicht abgeschlossen werden. Bitte versuche es erneut oder nutze eine andere Anmeldemethode."
-    : "");
+    : searchParams.get("error") === "auth-unavailable"
+      ? "Dein Anmeldestatus kann gerade nicht geprüft werden. Das heißt nicht automatisch, dass du keinen Account hast. Bitte versuche es später erneut."
+      : "");
 
   useEffect(() => {
     if (!emailMode) return;

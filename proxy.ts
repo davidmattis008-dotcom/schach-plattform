@@ -10,12 +10,14 @@ function apiDenied(status: number, error: string) {
 
 function unavailable(request: NextRequest) {
   const message = "Anmeldung ist vorübergehend nicht verfügbar.";
-  return request.nextUrl.pathname.startsWith("/api/")
-    ? apiDenied(503, message)
-    : new NextResponse(message, {
-      status: 503,
-      headers: { "Cache-Control": "private, no-store, max-age=0" },
-    });
+  if (request.nextUrl.pathname.startsWith("/api/")) return apiDenied(503, message);
+
+  const loginUrl = request.nextUrl.clone();
+  loginUrl.pathname = "/login";
+  loginUrl.search = "";
+  loginUrl.searchParams.set("error", "auth-unavailable");
+  loginUrl.searchParams.set("next", `${request.nextUrl.pathname}${request.nextUrl.search}`);
+  return NextResponse.redirect(loginUrl);
 }
 
 function isPublicRoute(pathname: string) {
