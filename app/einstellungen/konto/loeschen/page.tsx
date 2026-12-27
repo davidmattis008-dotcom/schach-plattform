@@ -74,7 +74,7 @@ export default function DeleteAccountPage() {
         <div className="flex flex-wrap gap-3">
           <button
             type="submit"
-            className="rounded-lg border border-rose-800 px-4 py-2.5 text-sm font-medium text-rose-200 transition hover:bg-rose-950/40 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-lg border border-zinc-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
             disabled={busy || confirmation !== "LÖSCHEN"}
           >
             {busy ? "Konto wird gelöscht …" : "Endgültig löschen"}
