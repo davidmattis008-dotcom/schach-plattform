@@ -33,7 +33,7 @@ export function LearningPathHomeCard() {
       <h2 id="learning-path-heading" className="mb-2 text-xl font-bold tracking-tight text-white sm:mb-3 sm:text-2xl">Dein Lernpfad</h2>
       <div
         role="group"
-        aria-label="Lernpfad-Karte mit Mittelspiel-Insel und Schloss-Insel"
+        aria-label="Lernpfad-Karte mit Regel-Insel und Schloss-Insel"
         className="learning-path-banner relative mb-5 sm:mb-7"
         onKeyDown={(event) => {
           if (event.key === "Escape") setSelectedIsland(null);
@@ -42,7 +42,7 @@ export function LearningPathHomeCard() {
         <picture className="learning-path-banner__picture">
           <source media="(max-width: 639px)" srcSet="/learning-path/home-banner-mobile.jpg" />
           <Image
-            src="/learning-path/home-banner-desktop.png"
+            src="/learning-path/home-banner-desktop.jpg"
             alt=""
             fill
             fetchPriority="high"
@@ -59,7 +59,7 @@ export function LearningPathHomeCard() {
           >
             <source media="(max-width: 639px)" srcSet="/learning-path/home-banner-mobile.jpg" />
             <Image
-              src="/learning-path/home-banner-desktop.png"
+              src="/learning-path/home-banner-desktop.jpg"
               alt=""
               fill
               quality={100}
@@ -73,7 +73,7 @@ export function LearningPathHomeCard() {
           1
         </span>
         <span aria-hidden="true" className="learning-path-banner__island-label learning-path-banner__island-label--middle">
-          Mittelspiel
+          Regeln
         </span>
         <span aria-hidden="true" className="learning-path-banner__island-badge learning-path-banner__island-badge--castle">
           <svg viewBox="0 0 24 24" fill="none">
@@ -93,7 +93,7 @@ export function LearningPathHomeCard() {
         <button
           type="button"
           data-learning-path-control
-          aria-label="Mittelspiel-Insel vergrößern"
+          aria-label="Regel-Insel vergrößern"
           aria-pressed={selectedIsland === "middle"}
           onClick={() => toggleIsland("middle")}
           className="learning-path-banner__island learning-path-banner__island--middle"
