@@ -81,9 +81,9 @@ const platforms: { id: Platform; label: string; actions?: { label: string; href:
   {
     id: "linux",
     label: "Linux",
+    actions: [{ label: "Browser öffnen", href: "https://www.chesscage.com/installieren", target: "_blank" }],
     instructions: [
-      "Öffne CHESSCAGE in Chrome, Chromium oder Edge.",
-      "Wähle das Installationssymbol in der Adressleiste oder im Browsermenü „App installieren“ bzw. „Diese Seite als App installieren“.",
+      "Öffne CHESSCAGE in Chrome, Chromium oder Edge und wähle das Installationssymbol in der Adressleiste oder im Browsermenü „App installieren“ bzw. „Diese Seite als App installieren“.",
       "Firefox unterstützt unter Linux derzeit keine native PWA-Installation; dort kannst du CHESSCAGE weiterhin im Browser verwenden.",
     ],
   },
