@@ -1085,8 +1085,13 @@
 }
 
 .learning-path-banner {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
   isolation: isolate;
   aspect-ratio: 1600 / 450;
+  border-radius: clamp(.75rem, 2vw, 1.25rem);
   background: #155979;
   -webkit-tap-highlight-color: transparent;
 }
