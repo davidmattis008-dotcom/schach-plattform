@@ -72,10 +72,13 @@ const installation = await readFile(new URL("../lib/pwa-installation.ts", import
 assert.match(installation, /getInstalledRelatedApps/);
 assert.match(installation, /app\.id === PWA_APP_ID/);
 assert.match(installation, /https:\/\/www\.chesscage\.com\/manifest\.webmanifest/);
+assert.doesNotMatch(installation, /localStorage|INSTALLED_STORAGE_KEY/);
 
 const installLink = await readFile(new URL("../components/install-app-link.tsx", import.meta.url), "utf8");
 assert.match(installLink, /isAppInstalled\(\)\.then/);
+assert.match(installLink, /appinstalled/);
 assert.doesNotMatch(installLink, /Schon installiert\?/);
+assert.doesNotMatch(installLink, /markAppInstalled|pwa-installed/);
 
 const installationPage = await readFile(new URL("../app/installieren/page.tsx", import.meta.url), "utf8");
 assert.doesNotMatch(installationPage, /Linux|linux|Tux|Chrome, Chromium oder Edge/);
