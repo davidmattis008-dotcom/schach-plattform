@@ -83,7 +83,10 @@ export function LearningPathHomeCard() {
             <path d="M12 16v2" stroke="#334155" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
         </span>
-        <span aria-hidden="true" className="learning-path-banner__island-label learning-path-banner__island-label--castle">
+        <span
+          aria-hidden="true"
+          className={`learning-path-banner__island-label learning-path-banner__island-label--castle${selectedIsland === "castle" ? " is-zoomed" : ""}`}
+        >
           Geschlossen
         </span>
 

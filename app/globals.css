@@ -1358,6 +1358,11 @@
   .learning-path-banner__island-label--castle {
     top: 69%;
     left: 78.2%;
+    width: 24%;
+  }
+
+  .learning-path-banner__island-label--castle.is-zoomed {
+    width: 36%;
   }
 
   .learning-path-banner__learn--middle {
