@@ -30,10 +30,10 @@ export function LearningPathHomeCard() {
 
   return (
     <section aria-labelledby="learning-path-heading">
-      <h2 id="learning-path-heading" className="mb-2 text-xl font-bold tracking-tight text-white sm:mb-3 sm:text-2xl">Dein Lernpfad</h2>
+      <h2 id="learning-path-heading" className="mb-2 text-xl font-bold tracking-tight text-white sm:mb-3 sm:text-2xl">Dein Weg</h2>
       <div
         role="group"
-        aria-label="Lernpfad-Karte mit Regel-Insel und Schloss-Insel"
+        aria-label="Dein Weg mit Regel-Insel und Schloss-Insel"
         className="learning-path-banner relative mb-5 sm:mb-7"
         onKeyDown={(event) => {
           if (event.key === "Escape") setSelectedIsland(null);
@@ -109,18 +109,18 @@ export function LearningPathHomeCard() {
 
         {selectedIsland === "middle" && (
           <Link href="/lernen/inselwelt" data-learning-path-control className="learning-path-banner__learn learning-path-banner__learn--middle">
-            Lernen
+            Betreten
           </Link>
         )}
         {selectedIsland === "castle" && (
           <button
             type="button"
             data-learning-path-control
-            aria-label="Lernen auf der Schloss-Insel, gesperrt"
+            aria-label="Betreten der Schloss-Insel, gesperrt"
             onClick={() => setCastleSlideVersion((version) => version + 1)}
             className="learning-path-banner__learn learning-path-banner__learn--castle"
           >
-            Lernen
+            Betreten
           </button>
         )}
       </div>
