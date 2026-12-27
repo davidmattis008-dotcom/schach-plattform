@@ -13,10 +13,11 @@ export function LearningPathHomeCard() {
         <picture className="learning-path-banner__picture">
           <source media="(max-width: 639px)" srcSet="/learning-path/home-banner-mobile.jpg" />
           <Image
-            src="/learning-path/home-banner.jpg"
+            src="/learning-path/home-banner-desktop.png"
             alt=""
             fill
             fetchPriority="high"
+            quality={100}
             sizes="(max-width: 1280px) 100vw, 1280px"
             className="learning-path-banner__image"
           />
