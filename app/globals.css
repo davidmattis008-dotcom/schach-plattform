@@ -1155,7 +1155,7 @@
 }
 
 .learning-path-banner__island-badge {
-  top: 58.96%;
+  top: 55.5%;
   left: 41.04%;
   width: 5.2%;
   aspect-ratio: 1;
@@ -1168,7 +1168,7 @@
 }
 
 .learning-path-banner__island-badge--castle {
-  top: 57.84%;
+  top: 54.4%;
   left: 84.72%;
   width: 5.2%;
 }
@@ -1336,14 +1336,14 @@
   }
 
   .learning-path-banner__island-badge {
-    top: 57%;
+    top: 51.5%;
     left: 20.7%;
     width: 7.8%;
     font-size: clamp(.85rem, 4vw, 1.2rem);
   }
 
   .learning-path-banner__island-badge--castle {
-    top: 56%;
+    top: 50.5%;
     left: 78.2%;
   }
 
@@ -1351,7 +1351,7 @@
     top: 69%;
     left: 20.7%;
     width: 18.5%;
-    height: 15%;
+    height: 14.5%;
     font-size: clamp(.64rem, 2.5vw, .9rem);
   }
 
