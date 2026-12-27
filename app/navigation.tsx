@@ -217,7 +217,13 @@ export default function AppNavigation() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [open]);
 
-  if (pathname.startsWith("/login") || pathname.startsWith("/auth") || pathname.startsWith("/forgot-password") || pathname.startsWith("/update-password")) return null;
+  if (
+    pathname === "/lernen/inselwelt"
+    || pathname.startsWith("/login")
+    || pathname.startsWith("/auth")
+    || pathname.startsWith("/forgot-password")
+    || pathname.startsWith("/update-password")
+  ) return null;
 
   function isActive(item: MenuItem) {
     const [route] = item.href.split(/[?#]/);

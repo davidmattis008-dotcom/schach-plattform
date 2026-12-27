@@ -1492,6 +1492,199 @@
   width: 48%;
 }
 
+html:has(.learning-world-screen),
+body:has(.learning-world-screen) {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.app-content:has(.learning-world-screen) {
+  width: 100%;
+  min-height: 100dvh;
+  padding: 0 !important;
+}
+
+.learning-world-screen {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  background: #0788bd;
+  color: #fff;
+  touch-action: manipulation;
+}
+
+.learning-world-screen__stage {
+  position: relative;
+  isolation: isolate;
+  width: min(100vw, 266.22296dvh);
+  height: min(100dvh, 37.5625vw);
+  overflow: hidden;
+  aspect-ratio: 1600 / 601;
+}
+
+.learning-world-screen__map {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  transform-origin: top left;
+  transition: transform 300ms ease;
+  pointer-events: none;
+}
+
+.learning-world-screen__map.is-zoomed {
+  z-index: 3;
+  transform: translate(var(--desktop-zoom-shift-x), var(--desktop-zoom-shift-y)) scale(1.7);
+}
+
+.learning-world-screen__picture {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+}
+
+.learning-world-screen__picture img {
+  object-fit: cover;
+  user-select: none;
+}
+
+.learning-world-screen__shade {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgb(0 20 34 / 48%);
+  cursor: zoom-out;
+}
+
+.learning-world-screen__hotspots {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.learning-world-screen__hotspot {
+  position: absolute;
+  top: var(--desktop-y);
+  left: var(--desktop-x);
+  width: var(--desktop-width);
+  height: var(--desktop-height);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  padding: 0;
+  cursor: zoom-in;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.learning-world-screen__hotspot:focus-visible,
+.learning-world-screen__shade:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+
+.learning-world-screen__castle-lock,
+.learning-world-screen__closed,
+.learning-world-screen__rules,
+.learning-world-screen__enter {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  text-align: center;
+  text-shadow: 0 2px 6px rgb(0 0 0 / 85%);
+}
+
+.learning-world-screen__castle-lock {
+  top: 14%;
+  left: 50%;
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  line-height: 1;
+}
+
+.learning-world-screen__closed {
+  top: 22%;
+  left: 50%;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 999px;
+  background: rgb(30 41 59 / 78%);
+  padding: .35rem .85rem;
+  font-size: clamp(.85rem, 1.5vw, 1.15rem);
+  font-weight: 800;
+}
+
+.learning-world-screen__rules {
+  top: 91%;
+  left: 48%;
+  font-size: clamp(1rem, 2.3vw, 1.7rem);
+  font-weight: 900;
+}
+
+.learning-world-screen__enter {
+  top: 97%;
+  left: 48%;
+  border: 1px solid rgb(255 255 255 / 62%);
+  border-radius: 999px;
+  background: rgb(10 75 110 / 76%);
+  padding: .35rem 1rem;
+  font-size: clamp(.85rem, 1.4vw, 1.05rem);
+  font-weight: 800;
+  cursor: default;
+  pointer-events: auto;
+}
+
+@media (max-width: 700px) {
+  .learning-world-screen__stage {
+    width: min(100vw, 66.62069dvh);
+    height: min(100dvh, 150.10352vw);
+    aspect-ratio: 483 / 725;
+  }
+
+  .learning-world-screen__map.is-zoomed {
+    transform: translate(var(--mobile-zoom-shift-x), var(--mobile-zoom-shift-y)) scale(1.45);
+  }
+
+  .learning-world-screen__hotspot {
+    top: var(--mobile-y);
+    left: var(--mobile-x);
+    width: var(--mobile-width);
+    height: var(--mobile-height);
+  }
+
+  .learning-world-screen__castle-lock {
+    top: 13%;
+    font-size: 1.5rem;
+  }
+
+  .learning-world-screen__closed {
+    top: 20%;
+    padding: .25rem .7rem;
+    font-size: .85rem;
+  }
+
+  .learning-world-screen__rules {
+    top: 91%;
+    left: 40%;
+    font-size: 1rem;
+  }
+
+  .learning-world-screen__enter {
+    top: 97%;
+    left: 40%;
+    padding: .25rem .75rem;
+    font-size: .78rem;
+  }
+}
+
 .learning-island-map {
   position: relative;
   isolation: isolate;
@@ -1906,8 +2099,10 @@
 
   .learning-path-banner__zoom-image,
   .learning-path-banner__zoom--castle.is-sliding,
-  .learning-path-banner__learn {
+  .learning-path-banner__learn,
+  .learning-world-screen__map {
     animation: none;
+    transition: none;
   }
 
   .island-hover-lift:hover,
