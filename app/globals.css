@@ -1698,6 +1698,31 @@ body:has(.learning-world-screen) {
   pointer-events: auto;
 }
 
+.learning-world-screen__enter--castle {
+  top: 24%;
+  left: 50%;
+}
+
+.learning-world-screen__enter--rules {
+  top: 95%;
+  left: 48%;
+}
+
+.learning-world-screen__island-enters {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  pointer-events: none;
+}
+
+.learning-world-screen__enter--island {
+  top: var(--desktop-enter-y);
+  left: var(--desktop-enter-x);
+  min-height: 1.65rem;
+  padding: .2rem .55rem;
+  font-size: .68rem;
+}
+
 @keyframes learning-world-island-slide {
   0%, 100% { translate: 0 0; }
   20%, 60% { translate: -10px 0; }
@@ -1779,6 +1804,23 @@ body:has(.learning-world-screen) {
     padding: .25rem .75rem;
     min-height: 1.8rem;
     font-size: .7rem;
+  }
+
+  .learning-world-screen__enter--castle {
+    top: 20.5%;
+  }
+
+  .learning-world-screen__enter--rules {
+    top: 94%;
+    left: 40%;
+  }
+
+  .learning-world-screen__enter--island {
+    top: var(--mobile-enter-y);
+    left: var(--mobile-enter-x);
+    min-height: 1.4rem;
+    padding: .18rem .42rem;
+    font-size: .62rem;
   }
 
   .learning-world-screen__zoom--castle.is-sliding {
