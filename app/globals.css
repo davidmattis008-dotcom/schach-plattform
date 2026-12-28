@@ -161,15 +161,15 @@
   }
 
   :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
-    border: 1px solid var(--line);
+    border: 1px solid #d4d4d8;
     border-radius: 0.75rem;
-    background-color: var(--surface-1);
+    background-color: #ffffff;
     color: var(--foreground);
     transition: border-color 160ms ease, box-shadow 160ms ease;
   }
 
   :where(input, select, textarea)::placeholder {
-    color: #737780;
+    color: #71717a;
   }
 
   :where(input, select, textarea):focus-visible {
@@ -217,7 +217,7 @@
 }
 
 .home-header-action:hover {
-  background-color: rgb(255 255 255 / 4%);
+  background-color: rgb(212 175 55 / 14%);
 }
 
 .dashboard-card-art {
@@ -1360,7 +1360,7 @@
   }
 
   .learning-path-banner__island-label--castle.is-zoomed {
-    width: 36%;
+    width: 26%;
   }
 
   .learning-path-banner__learn--middle {

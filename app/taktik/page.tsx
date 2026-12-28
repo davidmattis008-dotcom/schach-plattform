@@ -330,13 +330,13 @@ export default function TacticsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-transparent px-3 pb-28 pt-5 text-white sm:px-7 md:px-8 md:pb-10 md:pt-8">
+    <main className="min-h-screen bg-transparent px-3 pb-28 pt-5 text-neutral-950 sm:px-7 md:px-8 md:pb-10 md:pt-8">
       <div className="mx-auto max-w-4xl">
         <header className="mb-5 text-center">
-          <h1 aria-live="polite" className="text-lg font-semibold tracking-tight text-white sm:text-xl">
+          <h1 aria-live="polite" className="text-lg font-semibold tracking-tight text-neutral-950 sm:text-xl">
             {message || "Finde den besten Zug."}
           </h1>
-          {clubTaskError && <p role="alert" className="mt-2 text-sm text-amber-200">{clubTaskError}</p>}
+          {clubTaskError && <p role="alert" className="mt-2 text-sm text-amber-800">{clubTaskError}</p>}
         </header>
 
         <div className="mx-auto w-full max-w-3xl">
