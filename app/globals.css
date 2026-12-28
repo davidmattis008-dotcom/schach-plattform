@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light;
-  --background: #ffffff;
-  --foreground: #18181b;
+  color-scheme: dark;
+  --background: #08090b;
+  --foreground: #f4f4f5;
   --gold: #d4af37;
   --gold-light: #e7c95c;
   --gold-dark: #9b791f;
@@ -129,15 +129,15 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scrollbar-color: #a1a1aa #ffffff;
+    scrollbar-color: #3a3d42 var(--surface-0);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
 
   body {
     min-height: 100%;
-    background-color: #ffffff;
-    background-image: none;
+    background-color: #0b0c0d;
+    background-image: linear-gradient(180deg, #101112 0%, #0b0c0d 38%, #0b0c0d 100%);
     background-attachment: scroll;
     color: var(--foreground);
     font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -147,7 +147,7 @@
   }
 
   body.profile-setup-background {
-    background: #ffffff;
+    background: #000;
   }
 
   :is(h1, h2, h3, h4) {
@@ -161,15 +161,15 @@
   }
 
   :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
-    border: 1px solid #d4d4d8;
+    border: 1px solid var(--line);
     border-radius: 0.75rem;
-    background-color: #ffffff;
+    background-color: var(--surface-1);
     color: var(--foreground);
     transition: border-color 160ms ease, box-shadow 160ms ease;
   }
 
   :where(input, select, textarea)::placeholder {
-    color: #71717a;
+    color: #737780;
   }
 
   :where(input, select, textarea):focus-visible {
@@ -217,7 +217,7 @@
 }
 
 .home-header-action:hover {
-  background-color: rgb(212 175 55 / 14%);
+  background-color: rgb(255 255 255 / 4%);
 }
 
 .dashboard-card-art {
@@ -1356,10 +1356,6 @@
   .learning-path-banner__island-label--castle {
     top: 69%;
     left: 79.5%;
-    width: 24%;
-  }
-
-  .learning-path-banner__island-label--castle.is-zoomed {
     width: 26%;
   }
 

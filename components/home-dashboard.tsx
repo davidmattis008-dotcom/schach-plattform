@@ -573,7 +573,7 @@ export function HomeDashboard({
   const activeSlide = slides[carouselIndex];
 
   return (
-    <main className="min-h-screen bg-transparent px-4 pb-8 pt-5 text-neutral-950 sm:px-7 md:px-8 md:pt-8">
+    <main className="min-h-screen bg-transparent px-4 pb-8 pt-5 text-white sm:px-7 md:px-8 md:pt-8">
       <HomeProfileFriends onAccountProgressReady={setAccountProgressReady}>
         <LearningPathHomeCard />
         <section aria-labelledby="learning-heading" className="dashboard-enter" style={{ animationDelay: "90ms" }}>
