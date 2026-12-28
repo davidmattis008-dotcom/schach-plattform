@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  --background: #08090b;
-  --foreground: #f4f4f5;
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #18181b;
   --gold: #d4af37;
   --gold-light: #e7c95c;
   --gold-dark: #9b791f;
@@ -129,15 +129,15 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scrollbar-color: #3a3d42 var(--surface-0);
+    scrollbar-color: #a1a1aa #ffffff;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
 
   body {
     min-height: 100%;
-    background-color: #0b0c0d;
-    background-image: linear-gradient(180deg, #101112 0%, #0b0c0d 38%, #0b0c0d 100%);
+    background-color: #ffffff;
+    background-image: none;
     background-attachment: scroll;
     color: var(--foreground);
     font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -147,7 +147,7 @@
   }
 
   body.profile-setup-background {
-    background: #000;
+    background: #ffffff;
   }
 
   :is(h1, h2, h3, h4) {
