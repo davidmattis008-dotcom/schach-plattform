@@ -2289,6 +2289,11 @@ input[type="date"], input[type="time"], input[type="datetime-local"] { accent-co
   background-color: #dfcca6 !important;
 }
 
+.friend-list-card {
+  border: 1px solid rgb(116 82 39 / 38%) !important;
+  background-color: #e4d1aa !important;
+}
+
 .bg-black { background-color: var(--surface-0) !important; }
 .bg-slate-950 { background-color: var(--surface-0) !important; }
 .bg-slate-900 { background-color: var(--surface-1) !important; }

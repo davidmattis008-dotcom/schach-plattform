@@ -340,16 +340,18 @@ export default function TacticsPage() {
         </header>
 
         <div className="mx-auto w-full max-w-3xl">
-          <MiniChessboard
-            fen={positionFen}
-            label={`Taktikaufgabe, ${chess.turn() === "w" ? "Weiß" : "Schwarz"} am Zug`}
-            onSquareClick={canPlay ? selectSquare : undefined}
-            selected={selected}
-            targets={targets}
-            orientation={playerColor === "w" ? "white" : "black"}
-            variant="tactics"
-            animationMove={animationMove}
-          />
+          <div className="flex justify-center">
+            <MiniChessboard
+              fen={positionFen}
+              label={`Taktikaufgabe, ${chess.turn() === "w" ? "Weiß" : "Schwarz"} am Zug`}
+              onSquareClick={canPlay ? selectSquare : undefined}
+              selected={selected}
+              targets={targets}
+              orientation={playerColor === "w" ? "white" : "black"}
+              variant="tactics"
+              animationMove={animationMove}
+            />
+          </div>
 
           {outcome && (
             <div className="mt-4 flex flex-col items-center gap-3">

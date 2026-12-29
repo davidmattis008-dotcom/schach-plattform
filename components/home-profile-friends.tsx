@@ -270,7 +270,7 @@ export function HomeProfileFriends({
               ];
               return (
                 <li key={friend.id}>
-                  <Link href={`/profile/${encodeURIComponent(friend.username)}`} className="parchment-paper group -mx-2 flex items-center gap-3 rounded-xl px-2 py-3 text-neutral-900 transition-colors hover:bg-[#dfcca6]">
+                  <Link href={`/profile/${encodeURIComponent(friend.username)}`} className="parchment-paper friend-list-card group -mx-2 flex items-center gap-3 rounded-xl px-2 py-3 text-neutral-900 transition-colors hover:bg-[#dfcca6]">
                     {image
                       ? <AvatarImage src={image} alt="" className="h-11 w-11 shrink-0 rounded-full border border-neutral-500 bg-neutral-900 object-cover" />
                       : <ProfileAvatarPlaceholder className="h-11 w-11 shrink-0 rounded-full border border-neutral-500" />}
