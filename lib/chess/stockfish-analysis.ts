@@ -36,8 +36,8 @@ export type AnalyzedMove = {
 };
 
 export type RatingEstimate = {
-  dwz: number;
-  fideElo: number;
+  dwz: number | null;
+  fideElo: number | null;
   confidence: "Sehr unsicher" | "Unsicher";
 };
 
@@ -133,9 +133,18 @@ export function estimatePlayerRatings(
   color: "w" | "b",
 ): RatingEstimate {
   const playerMoves = moves.filter((move) => move.color === color);
-  const averageLoss = playerMoves.length === 0
-    ? 0
-    : playerMoves.reduce((total, move) => total + Math.max(0, Math.min(move.centipawnLoss, 1000)), 0) / playerMoves.length;
+  if (playerMoves.length < 20) {
+    return {
+      dwz: null,
+      fideElo: null,
+      confidence: "Sehr unsicher",
+    };
+  }
+
+  const averageLoss = playerMoves.reduce(
+    (total, move) => total + Math.max(0, Math.min(move.centipawnLoss, 1000)),
+    0,
+  ) / playerMoves.length;
   const sampleWeight = playerMoves.length / (playerMoves.length + 24);
   const shrinkEstimate = (prior: number, baseline: number, slope: number) => {
     const engineEstimate = Math.max(400, Math.min(2800, baseline - slope * Math.log1p(averageLoss / 25)));
@@ -145,7 +154,7 @@ export function estimatePlayerRatings(
   return {
     dwz: shrinkEstimate(1200, 2400, 300),
     fideElo: shrinkEstimate(1250, 2450, 310),
-    confidence: playerMoves.length < 20 ? "Sehr unsicher" : "Unsicher",
+    confidence: "Unsicher",
   };
 }
 

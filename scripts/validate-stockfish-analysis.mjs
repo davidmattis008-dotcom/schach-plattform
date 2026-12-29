@@ -39,8 +39,8 @@ assert.equal(getMoveQualityLabel({ quality: "mistake", centipawnLoss: 140, bestM
 assert.equal(getMoveQualityLabel({ quality: "blunder", centipawnLoss: 240, bestMove: "Nf3", san: "a3" }), "Schwerer Fehler");
 assert.equal(calculateMoveAccuracy([], "w"), null);
 assert.deepEqual(estimatePlayerRatings([], "w"), {
-  dwz: 1200,
-  fideElo: 1250,
+  dwz: null,
+  fideElo: null,
   confidence: "Sehr unsicher",
 });
 assert.deepEqual(uciLineToSan(new Chess().fen(), ["e2e4", "e7e5", "g1f3"]), ["e4", "e5", "Nf3"]);
@@ -71,18 +71,26 @@ assert.equal(calculateMoveAccuracy(moveAnalysis, "w"), 100);
 assert.equal(calculateMoveAccuracy(moveAnalysis, "b"), 0);
 const shortRatingEstimate = estimatePlayerRatings(moveAnalysis, "w");
 assert.equal(shortRatingEstimate.confidence, "Sehr unsicher");
-assert.notEqual(shortRatingEstimate.dwz, shortRatingEstimate.fideElo);
-assert.ok(shortRatingEstimate.dwz >= 1200 && shortRatingEstimate.dwz < 1500);
+assert.equal(shortRatingEstimate.dwz, null);
+assert.equal(shortRatingEstimate.fideElo, null);
+const shortPoorEstimate = estimatePlayerRatings([
+  ...Array.from({ length: 19 }, () => ({ color: "w", centipawnLoss: 500 })),
+], "w");
+assert.equal(shortPoorEstimate.confidence, "Sehr unsicher");
+assert.equal(shortPoorEstimate.dwz, null);
+assert.equal(shortPoorEstimate.fideElo, null);
 const longAccurateEstimate = estimatePlayerRatings([
   ...Array.from({ length: 20 }, () => ({ color: "w", centipawnLoss: 0 })),
 ], "w");
 assert.equal(longAccurateEstimate.confidence, "Unsicher");
-assert.ok(longAccurateEstimate.dwz > shortRatingEstimate.dwz);
-assert.ok(estimatePlayerRatings([
+assert.equal(typeof longAccurateEstimate.dwz, "number");
+assert.equal(typeof longAccurateEstimate.fideElo, "number");
+const longPoorEstimate = estimatePlayerRatings([
   ...Array.from({ length: 20 }, () => ({ color: "w", centipawnLoss: 200 })),
-], "w").dwz < estimatePlayerRatings([
-  ...Array.from({ length: 20 }, () => ({ color: "w", centipawnLoss: 0 })),
-], "w").dwz);
+], "w");
+assert.equal(longPoorEstimate.confidence, "Unsicher");
+assert.equal(typeof longPoorEstimate.dwz, "number");
+assert.ok(longPoorEstimate.dwz < longAccurateEstimate.dwz);
 
 const activationGame = new Chess();
 activationGame.move("Nf3");
