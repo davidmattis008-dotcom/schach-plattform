@@ -85,6 +85,7 @@ export default function AnalysePage() {
   const [liveAnalysis, setLiveAnalysis] = useState<{ key: string; analysis: PositionAnalysis } | null>(null);
   const detailVisitedRef = useRef(false);
   const selectedDesktopMoveRef = useRef<HTMLButtonElement | null>(null);
+  const desktopMoveListRef = useRef<HTMLDivElement | null>(null);
   const workerRef = useRef<Worker | null>(null);
   const engineReadyRef = useRef(false);
   const activeAnalysisRef = useRef<ActiveAnalysis | null>(null);
@@ -98,7 +99,17 @@ export default function AnalysePage() {
   const summaryRunningRef = useRef(false);
 
   useEffect(() => {
-    selectedDesktopMoveRef.current?.scrollIntoView({ block: "nearest" });
+    const moveList = desktopMoveListRef.current;
+    const selectedMove = selectedDesktopMoveRef.current;
+    if (!moveList || !selectedMove) return;
+
+    const listBounds = moveList.getBoundingClientRect();
+    const moveBounds = selectedMove.getBoundingClientRect();
+    if (moveBounds.top < listBounds.top) {
+      moveList.scrollTop -= listBounds.top - moveBounds.top;
+    } else if (moveBounds.bottom > listBounds.bottom) {
+      moveList.scrollTop += moveBounds.bottom - listBounds.bottom;
+    }
   }, [moveIndex, view]);
 
   const currentFen = positions[moveIndex] ?? START_FEN;
@@ -730,7 +741,7 @@ export default function AnalysePage() {
                 <>
                   <div className="hidden min-h-0 flex-col self-start rounded-lg border border-[#76521f]/45 bg-[#dfcca6] p-2 shadow-inner shadow-[#76521f]/10 lg:col-start-2 lg:row-start-3 lg:flex">
                     <span className="mb-1 shrink-0 px-3 text-xs font-medium uppercase tracking-wide text-[#59452f] lg:text-base">Züge</span>
-                    <div role="list" aria-label="Partiezüge" className="max-h-[45dvh] overflow-y-auto overscroll-contain [scrollbar-color:#9a7c54_#dfcca6] [scrollbar-width:thin]">
+                    <div ref={desktopMoveListRef} role="list" aria-label="Partiezüge" className="max-h-[12.5rem] overflow-y-auto overscroll-contain [scrollbar-color:#9a7c54_#dfcca6] [scrollbar-width:thin]">
                       {Array.from({ length: Math.ceil(moves.length / 2) }, (_, moveRow) => {
                         const moveNumber = moveRow + 1;
                         const whiteIndex = moveRow * 2;
@@ -761,7 +772,7 @@ export default function AnalysePage() {
                       })}
                     </div>
                   </div>
-                  <div className="flex min-h-14 shrink-0 items-center justify-center gap-3 rounded-lg border border-[#76521f]/45 bg-[#dfcca6] p-2 shadow-inner shadow-[#76521f]/10 lg:col-start-2 lg:row-start-4 lg:gap-5 lg:p-3">
+                  <div className="flex min-h-14 shrink-0 items-center justify-center gap-3 lg:col-start-2 lg:row-start-4 lg:gap-5 lg:rounded-lg lg:border lg:border-[#76521f]/45 lg:bg-[#dfcca6] lg:p-3 lg:shadow-inner lg:shadow-[#76521f]/10">
                     <button
                       type="button"
                       onClick={() => navigateToMove(moveIndex - 1)}
