@@ -30,7 +30,7 @@ export function LearningPathHomeCard() {
 
   return (
     <section aria-labelledby="learning-path-heading">
-      <h2 id="learning-path-heading" className="mb-2 text-xl font-bold tracking-tight text-white sm:mb-3 sm:text-2xl">Dein Weg</h2>
+      <h2 id="learning-path-heading" className="mb-2 text-xl font-bold tracking-tight text-[#38291b] sm:mb-3 sm:text-2xl">Dein Weg</h2>
       <div
         role="group"
         aria-label="Dein Weg mit Regel-Insel und Schloss-Insel"

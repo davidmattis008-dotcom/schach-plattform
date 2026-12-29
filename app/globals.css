@@ -1,12 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  --background: #08090b;
-  --foreground: #f4f4f5;
-  --gold: #d4af37;
-  --gold-light: #e7c95c;
-  --gold-dark: #9b791f;
+  color-scheme: light;
+  --background: #d9c49a;
+  --foreground: #38291b;
+  --ink: #38291b;
+  --paper: #ead9b5;
+  --gold: #a8792d;
+  --gold-light: #d2ad60;
+  --gold-dark: #76521f;
+  --paper-texture:
+    radial-gradient(ellipse at 18% 12%, rgb(255 250 231 / 48%), transparent 42%),
+    radial-gradient(ellipse at 86% 78%, rgb(128 89 47 / 8%), transparent 45%),
+    linear-gradient(116deg, transparent 0 22.8%, rgb(111 76 41 / 7%) 23%, rgb(255 251 235 / 28%) 23.45%, transparent 24.2%),
+    linear-gradient(164deg, transparent 0 60%, rgb(111 76 41 / 6%) 60.2%, rgb(255 251 235 / 24%) 60.65%, transparent 61.3%),
+    repeating-linear-gradient(3deg, rgb(92 65 36 / 2%) 0 1px, transparent 1px 5px);
   --surface-0: #090b0e;
   --surface-1: #101317;
   --surface-2: #171b20;
@@ -136,18 +144,19 @@
 
   body {
     min-height: 100%;
-    background-color: #0b0c0d;
-    background-image: linear-gradient(180deg, #101112 0%, #0b0c0d 38%, #0b0c0d 100%);
-    background-attachment: scroll;
+    background-color: var(--background);
+    background-image: var(--paper-texture);
+    background-attachment: fixed;
     color: var(--foreground);
-    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-family: Georgia, "Times New Roman", serif;
     font-feature-settings: "ss01" on;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
 
   body.profile-setup-background {
-    background: #000;
+    background-color: var(--background);
+    background-image: var(--paper-texture);
   }
 
   :is(h1, h2, h3, h4) {
@@ -189,6 +198,7 @@
 
 .mobile-bottom-nav {
   padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  background-color: #050505 !important;
 }
 
 .dashboard-carousel {
@@ -2240,6 +2250,37 @@ body:has(.learning-world-screen) {
 ::selection { color: #090b0e; background: var(--gold-light); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 input[type="date"], input[type="time"], input[type="datetime-local"] { accent-color: var(--gold); color-scheme: dark; }
+
+.app-content > main:not(.auth-page) {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+}
+
+.app-content > main:not(.auth-page) h1 {
+  color: var(--ink) !important;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.auth-page {
+  background: transparent !important;
+  color: var(--ink) !important;
+}
+
+.parchment-paper {
+  border-color: rgb(116 82 39 / 38%) !important;
+  background-color: var(--paper) !important;
+  background-image:
+    radial-gradient(ellipse at 15% 12%, rgb(255 252 239 / 55%), transparent 46%),
+    linear-gradient(118deg, transparent 0 35%, rgb(111 76 41 / 9%) 35.2%, rgb(255 251 235 / 35%) 35.7%, transparent 36.5%),
+    linear-gradient(164deg, transparent 0 72%, rgb(111 76 41 / 7%) 72.2%, rgb(255 251 235 / 30%) 72.7%, transparent 73.4%),
+    repeating-linear-gradient(3deg, rgb(92 65 36 / 2%) 0 1px, transparent 1px 5px) !important;
+  color: var(--ink);
+}
+
+.parchment-paper.group:hover {
+  background-color: #dfcca6 !important;
+}
 
 .bg-black { background-color: var(--surface-0) !important; }
 .bg-slate-950 { background-color: var(--surface-0) !important; }

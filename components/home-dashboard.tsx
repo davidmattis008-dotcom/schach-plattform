@@ -357,7 +357,7 @@ function LearningCardView({
       </span>
     </div>
   );
-  const className = "dashboard-enter dashboard-card relative isolate flex h-44 w-full items-center overflow-hidden rounded-lg border border-[#b5aaa0] bg-[#e7e7e3] p-3 text-left shadow-lg shadow-black/20 sm:h-48 sm:p-4 md:px-6";
+  const className = "parchment-paper dashboard-enter dashboard-card relative isolate flex h-44 w-full items-center overflow-hidden rounded-lg border border-[#b5aaa0] p-3 text-left shadow-lg shadow-black/20 sm:h-48 sm:p-4 md:px-6";
   const openingNotation = opening && (
     <>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -562,7 +562,7 @@ export function HomeDashboard({
   const activeSlide = slides[carouselIndex];
 
   return (
-    <main className="min-h-screen bg-transparent px-4 pb-8 pt-5 text-white sm:px-7 md:px-8 md:pt-8">
+    <main className="min-h-screen bg-transparent px-4 pb-8 pt-5 text-[#38291b] sm:px-7 md:px-8 md:pt-8">
       <HomeProfileFriends onAccountProgressReady={setAccountProgressReady}>
         <LearningPathHomeCard />
         <section aria-labelledby="learning-heading" className="dashboard-enter" style={{ animationDelay: "90ms" }}>

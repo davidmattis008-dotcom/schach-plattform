@@ -128,13 +128,13 @@ export function AuthRequiredDialog() {
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
       <button type="button" aria-label="Fenster schließen" onClick={closeDialog} className="absolute inset-0 cursor-default" />
-      <section role="dialog" aria-modal="true" aria-labelledby="auth-required-title" className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-[#111315] p-6 text-white shadow-2xl">
-        <button type="button" aria-label="Fenster schließen" onClick={closeDialog} className="absolute right-3 top-3 rounded-lg px-2 py-1 text-xl text-neutral-400 transition hover:bg-white/10 hover:text-white">×</button>
+      <section role="dialog" aria-modal="true" aria-labelledby="auth-required-title" className="parchment-paper relative z-10 w-full max-w-md rounded-2xl p-6 shadow-2xl">
+        <button type="button" aria-label="Fenster schließen" onClick={closeDialog} className="absolute right-3 top-3 rounded-lg px-2 py-1 text-xl text-[#6d5233] transition hover:bg-black/10 hover:text-[#38291b]">×</button>
         <h2 id="auth-required-title" className="pr-8 text-xl font-bold">Melde dich an oder registriere dich</h2>
-        <p className="mt-2 text-sm leading-6 text-neutral-300">Für diesen Bereich brauchst du ein CHESSCAGE-Konto.</p>
+        <p className="mt-2 text-sm leading-6 text-[#59452f]">Für diesen Bereich brauchst du ein CHESSCAGE-Konto.</p>
         <div className="mt-6 grid grid-cols-2 gap-3">
-          <Link href={`/login?next=${next}`} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/15 bg-neutral-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700">Anmelden</Link>
-          <Link href={`/auth/register?next=${next}`} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/15 bg-neutral-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700">Registrieren</Link>
+          <Link href={`/login?next=${next}`} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#76521f] bg-[#80582b] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#694522]">Anmelden</Link>
+          <Link href={`/auth/register?next=${next}`} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#76521f] bg-[#80582b] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#694522]">Registrieren</Link>
         </div>
       </section>
     </div>

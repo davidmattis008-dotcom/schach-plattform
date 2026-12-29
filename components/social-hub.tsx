@@ -196,18 +196,18 @@ export function SocialHub() {
 
   return (
     <div className="mx-auto min-w-0 max-w-7xl space-y-6">
-      <section className="relative rounded-2xl bg-[#e7e7e3] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] sm:p-6">
+      <section className="parchment-paper relative rounded-2xl p-4 shadow-[0_8px_24px_rgba(0,0,0,0.22)] sm:p-6">
         <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight text-neutral-900">
           <FriendsNavIcon compact />
           Dein Freundeslink
         </h2>
         <div className="mt-5 flex justify-center">
-          <div className="w-full max-w-[272px] rounded-xl bg-white p-2 shadow-lg">
+          <div className="w-full max-w-[272px] rounded-xl bg-[#fffdf6] p-2 shadow-lg">
             <QRCodeSVG value={registrationUrl} size={256} level="M" marginSize={4} className="block h-auto w-full" title="QR-Code deines CHESSCAGE-Freundeslinks" />
           </div>
         </div>
         <div className="mt-5 flex flex-col items-center">
-          <button type="button" onClick={() => void shareRegistrationLink()} disabled={sharingInvite} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#d4af37] px-5 py-3 text-sm font-semibold text-[#090b0e] transition hover:bg-[#e7c95c] disabled:opacity-50">
+          <button type="button" onClick={() => void shareRegistrationLink()} disabled={sharingInvite} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#a8792d] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#8f6527] disabled:opacity-50">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5"><path d="M3.75 6.75A2.25 2.25 0 0 1 6 4.5h12a2.25 2.25 0 0 1 2.25 2.25v10.5A2.25 2.25 0 0 1 18 19.5H6a2.25 2.25 0 0 1-2.25-2.25V6.75Z" stroke="currentColor" strokeWidth="1.7" /><path d="m4.5 6 7.5 6 7.5-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
             {sharingInvite ? "Wird geteilt …" : "Freunde einladen"}
           </button>
@@ -215,26 +215,26 @@ export function SocialHub() {
         </div>
       </section>
 
-      {error && <p role="status" className="rounded-xl border border-amber-200/15 bg-[#090b0e]/95 p-3 text-sm text-amber-100/80">{error}</p>}
+      {error && <p role="status" className="rounded-xl border border-[#a8792d]/40 bg-[#f5e8ca] p-3 text-sm text-[#543b20]">{error}</p>}
 
       {loading ? (
-        <p role="status" className="rounded-2xl bg-[#e7e7e3] p-5 text-sm text-neutral-700">Freunde werden geladen …</p>
+        <p role="status" className="parchment-paper rounded-2xl p-5 text-sm text-neutral-700">Freunde werden geladen …</p>
       ) : !userId ? (
-        <section className="rounded-2xl bg-[#e7e7e3] p-5">
+        <section className="parchment-paper rounded-2xl p-5">
           <h2 className="text-lg font-semibold text-neutral-900">Melde dich an, um Freunde zu finden</h2>
           <p className="mt-2 text-sm text-neutral-700">Melde dich an, um Freunde zu finden und Anfragen zu verwalten.</p>
           <Link href="/login" className="mt-4 inline-flex rounded-xl bg-[#d4af37] px-4 py-2.5 text-sm font-semibold text-[#090b0e] hover:bg-[#e7c95c]">Zum Login</Link>
         </section>
       ) : (
         <>
-          <form onSubmit={searchProfiles} className="rounded-2xl bg-[#e7e7e3] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] sm:p-5">
+          <form onSubmit={searchProfiles} className="parchment-paper rounded-2xl p-4 shadow-[0_8px_24px_rgba(0,0,0,0.22)] sm:p-5">
             <h2 className="text-lg font-bold tracking-tight text-neutral-900">Spieler finden</h2>
             <label htmlFor="player-search" className="sr-only">Nach Spielernamen suchen</label>
             <div className="mt-3 flex gap-2">
-              <input id="player-search" value={search} onChange={(event) => setSearch(event.target.value)} maxLength={20} placeholder="Benutzername eingeben" className="min-w-0 flex-1 rounded-xl border border-neutral-500 bg-[#f5f5f2] px-4 py-3 text-sm text-neutral-900 outline-none placeholder:text-neutral-600 focus:border-neutral-700" />
-              <button type="submit" disabled={searching} aria-label="Spieler suchen" className="rounded-xl border border-neutral-600 px-4 py-3 text-sm font-semibold text-neutral-900 transition hover:bg-black/[0.05] disabled:opacity-50">{searching ? "Sucht …" : "Suchen"}</button>
+              <input id="player-search" value={search} onChange={(event) => setSearch(event.target.value)} maxLength={20} placeholder="Benutzername eingeben" className="min-w-0 flex-1 rounded-xl border border-[#9a7c54] bg-[#f7efd9] px-4 py-3 text-sm text-neutral-900 outline-none placeholder:text-neutral-600 focus:border-[#76521f]" />
+              <button type="submit" disabled={searching} aria-label="Spieler suchen" className="rounded-xl border border-[#9a7c54] px-4 py-3 text-sm font-semibold text-neutral-900 transition hover:bg-black/[0.05] disabled:opacity-50">{searching ? "Sucht …" : "Suchen"}</button>
             </div>
-            {results.length > 0 && <ul className="mt-3 space-y-2">{results.map((person) => <li key={person.id} className="flex items-center gap-3 rounded-xl bg-[#e7e7e3] p-2">
+            {results.length > 0 && <ul className="mt-3 space-y-2">{results.map((person) => <li key={person.id} className="parchment-paper flex items-center gap-3 rounded-xl p-2">
               <Link href={`/profile/${encodeURIComponent(person.username)}`} className="group flex min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-2 transition hover:bg-black/[0.05]">
                 <Avatar person={person} userId={person.id} size="h-11 w-11 shrink-0 rounded-full border border-neutral-500" />
                 <span className="min-w-0 truncate text-sm font-semibold text-neutral-900 group-hover:text-black">{person.username}</span>
@@ -244,7 +244,7 @@ export function SocialHub() {
             {!searching && !error && search.trim().length >= 3 && results.length === 0 && <p className="mt-3 text-sm text-neutral-500">Keine Spieler gefunden.</p>}
           </form>
 
-          <section aria-labelledby="friends-heading" className="rounded-2xl bg-[#c9c9c5] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] sm:p-5">
+          <section aria-labelledby="friends-heading" className="parchment-paper rounded-2xl p-4 shadow-[0_8px_24px_rgba(0,0,0,0.22)] sm:p-5">
             <div className="flex items-start justify-between gap-3">
               <h2 id="friends-heading" className="flex items-center gap-2 text-lg font-bold tracking-tight text-neutral-900"><FriendsNavIcon compact />Freunde</h2>
               <div className="relative">
@@ -252,20 +252,20 @@ export function SocialHub() {
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
                 </button>
                 {requestsOpen && (
-                  <div id="friend-requests-menu" className="absolute right-0 top-full z-20 mt-2 w-[min(22rem,calc(100vw-3rem))] rounded-xl border border-[#d4af37]/20 bg-[#111315] p-3 shadow-xl" aria-label="Freundschaftsanfragen">
-                    <h3 className="px-1 pb-2 text-sm font-semibold text-white">Freundschaftsanfragen</h3>
-                    {!userId ? <p className="px-1 py-2 text-sm text-neutral-400">Melde dich an, um Anfragen zu sehen.</p>
-                      : requests.length === 0 ? <p className="px-1 py-2 text-sm text-neutral-400">Keine offenen Anfragen.</p>
-                        : <ul className="max-h-72 divide-y divide-white/[0.07] overflow-y-auto">{requests.map((request) => <li key={request.request_id} className="flex min-w-0 flex-wrap items-center gap-2 py-3">
-                          <Link href={`/profile/${encodeURIComponent(request.username)}`} className="flex min-w-0 flex-1 items-center gap-2"><Avatar person={request} userId={request.user_id} size="h-9 w-9" /><span className="truncate text-sm text-neutral-200">{request.username}</span></Link>
-                          {request.direction === "incoming" ? <><button type="button" onClick={() => void respondToRequest(request, true)} className="rounded-lg bg-[#d4af37] px-3 py-2 text-xs font-semibold text-[#090b0e] hover:bg-[#e7c95c]">Annehmen</button><button type="button" onClick={() => void respondToRequest(request, false)} className="rounded-lg border border-white/[0.12] px-3 py-2 text-xs text-neutral-300 hover:bg-white/[0.06]">Ablehnen</button></> : <span className="text-xs text-neutral-500">Ausstehend</span>}
+                  <div id="friend-requests-menu" className="parchment-paper absolute right-0 top-full z-20 mt-2 w-[min(22rem,calc(100vw-3rem))] rounded-xl p-3 shadow-xl" aria-label="Freundschaftsanfragen">
+                    <h3 className="px-1 pb-2 text-sm font-semibold text-[#38291b]">Freundschaftsanfragen</h3>
+                    {!userId ? <p className="px-1 py-2 text-sm text-neutral-700">Melde dich an, um Anfragen zu sehen.</p>
+                      : requests.length === 0 ? <p className="px-1 py-2 text-sm text-neutral-700">Keine offenen Anfragen.</p>
+                        : <ul className="max-h-72 divide-y divide-[#745227]/15 overflow-y-auto">{requests.map((request) => <li key={request.request_id} className="flex min-w-0 flex-wrap items-center gap-2 py-3">
+                          <Link href={`/profile/${encodeURIComponent(request.username)}`} className="flex min-w-0 flex-1 items-center gap-2"><Avatar person={request} userId={request.user_id} size="h-9 w-9" /><span className="truncate text-sm text-neutral-900">{request.username}</span></Link>
+                          {request.direction === "incoming" ? <><button type="button" onClick={() => void respondToRequest(request, true)} className="rounded-lg bg-[#a8792d] px-3 py-2 text-xs font-semibold text-white hover:bg-[#8f6527]">Annehmen</button><button type="button" onClick={() => void respondToRequest(request, false)} className="rounded-lg border border-[#9a7c54] px-3 py-2 text-xs text-neutral-800 hover:bg-black/[0.05]">Ablehnen</button></> : <span className="text-xs text-neutral-700">Ausstehend</span>}
                         </li>)}</ul>}
                   </div>
                 )}
               </div>
             </div>
             {friends.length === 0 ? (
-              <div className="mt-4 rounded-xl border border-dashed border-neutral-600 bg-[#e7e7e3] p-4">
+              <div className="parchment-paper mt-4 rounded-xl border border-dashed border-neutral-600 p-4">
                 <p className="text-sm text-neutral-800">Noch keine Freunde in deiner Liste.</p>
                 <p className="mt-1 text-xs text-neutral-600">Suche oben nach einem Spielernamen, um eine Anfrage zu senden.</p>
               </div>
@@ -284,7 +284,7 @@ export function SocialHub() {
                   ];
                   return (
                     <li key={friend.id}>
-                      <Link href={`/profile/${encodeURIComponent(friend.username)}`} className="group -mx-2 flex items-center gap-3 rounded-xl bg-[#e7e7e3] px-2 py-3 text-neutral-900 transition-colors hover:bg-[#dcdcd7]">
+                      <Link href={`/profile/${encodeURIComponent(friend.username)}`} className="parchment-paper group -mx-2 flex items-center gap-3 rounded-xl px-2 py-3 text-neutral-900 transition-colors hover:bg-[#dfcca6]">
                         <ProfileAvatarImage userId={friend.id} avatarUrl={friend.avatar_url ?? null} alt="" className="h-11 w-11 shrink-0 rounded-full border border-neutral-500 bg-neutral-900 object-cover" />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-semibold text-neutral-900 transition-colors group-hover:text-black">{friend.username}</span>

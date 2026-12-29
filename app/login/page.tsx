@@ -101,32 +101,32 @@ function LoginForm() {
       <AuthBrandBackdrop />
       <div className="relative z-10 mx-auto w-full max-w-sm">
         <Link href="/" aria-label="CHESSCAGE Startseite" className="mb-5 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.12em] text-white transition hover:text-slate-200"><Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 rounded-lg object-cover"/><span>CHESS<span className="text-[#d4af37]">CAGE</span></span></Link>
-        <section className="rounded-2xl border border-white/10 bg-[#090b0e]/80 p-5 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-6">
+        <section className="parchment-paper rounded-2xl border p-5 shadow-2xl shadow-black/25 sm:p-6">
           <h1 className="text-2xl font-semibold tracking-tight">Einloggen</h1>
           <form onSubmit={handleLogin} className="mt-5 space-y-4">
             {emailMode && (
-              <button type="button" onClick={() => { setEmailMode(false); setIdentifier(""); setMessage(""); }} className="text-sm text-neutral-400 underline underline-offset-4 transition hover:text-white">Zur Benutzername-Anmeldung</button>
+              <button type="button" onClick={() => { setEmailMode(false); setIdentifier(""); setMessage(""); }} className="text-sm text-[#6b5438] underline underline-offset-4 transition hover:text-[#38291b]">Zur Benutzername-Anmeldung</button>
             )}
             <div>
-              <label htmlFor="login-identifier" className="mb-2 block text-sm font-medium text-slate-200">{emailMode ? "E-Mail-Adresse" : "Benutzername oder E-Mail-Adresse"}</label>
-              <input ref={identifierInputRef} id="login-identifier" type={emailMode ? "email" : "text"} autoComplete={emailMode ? "email" : "username"} value={identifier} onChange={(e) => setIdentifier(e.target.value)} required className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition placeholder:text-slate-600 focus:border-[#d4af37]" placeholder={emailMode ? "deine@email.de" : "Benutzername oder E-Mail"} />
+              <label htmlFor="login-identifier" className="mb-2 block text-sm font-medium text-[#493722]">{emailMode ? "E-Mail-Adresse" : "Benutzername oder E-Mail-Adresse"}</label>
+              <input ref={identifierInputRef} id="login-identifier" type={emailMode ? "email" : "text"} autoComplete={emailMode ? "email" : "username"} value={identifier} onChange={(e) => setIdentifier(e.target.value)} required className="w-full rounded-lg border border-[#9a7c54] bg-[#f7efd9] px-4 py-3 text-[#38291b] outline-none transition placeholder:text-[#806b50] focus:border-[#76521f]" placeholder={emailMode ? "deine@email.de" : "Benutzername oder E-Mail"} />
             </div>
             <div>
-              <label htmlFor="password" className="mb-2 block text-sm font-medium text-slate-200">Passwort</label>
-              <input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition placeholder:text-slate-600 focus:border-[#d4af37]" placeholder="Dein Passwort" />
+              <label htmlFor="password" className="mb-2 block text-sm font-medium text-[#493722]">Passwort</label>
+              <input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required className="w-full rounded-lg border border-[#9a7c54] bg-[#f7efd9] px-4 py-3 text-[#38291b] outline-none transition placeholder:text-[#806b50] focus:border-[#76521f]" placeholder="Dein Passwort" />
             </div>
             <button type="submit" disabled={loading} className="w-full rounded-lg bg-[#d4af37] px-4 py-3 font-semibold text-slate-950 transition hover:bg-[#e5c451] disabled:opacity-50">
               {loading ? "Einloggen..." : "Einloggen"}
             </button>
           </form>
-          <p className="mt-4 text-sm text-slate-400"><Link href="/forgot-password" className="underline hover:text-white">Passwort vergessen?</Link></p>
-          <div className="my-5 border-t border-slate-800" />
+          <p className="mt-4 text-sm text-[#6b5438]"><Link href="/forgot-password" className="underline hover:text-[#38291b]">Passwort vergessen?</Link></p>
+          <div className="my-5 border-t border-[#745227]/25" />
           <AuthMethodButtons
             onEmailClick={() => { setEmailMode(true); setIdentifier(""); setMessage(""); }}
             showEmailAction={!emailMode}
             setMessage={setMessage}
           />
-          <p className="mt-5 border-t border-slate-800 pt-4 text-sm text-slate-400">Noch kein Konto? <Link href="/auth/register" className="font-medium text-slate-200 underline underline-offset-4 hover:text-[#e5c451]">Account erstellen</Link></p>
+          <p className="mt-5 border-t border-[#745227]/25 pt-4 text-sm text-[#6b5438]">Noch kein Konto? <Link href="/auth/register" className="font-medium text-[#493722] underline underline-offset-4 hover:text-[#76521f]">Account erstellen</Link></p>
           {visibleMessage && <p role="alert" className="mt-6 rounded-xl border border-red-500/40 bg-red-950/30 p-4 text-sm text-red-200">{visibleMessage}</p>}
         </section>
       </div>
