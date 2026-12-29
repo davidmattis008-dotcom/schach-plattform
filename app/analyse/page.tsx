@@ -729,8 +729,14 @@ export default function AnalysePage() {
               {isDetailView && (
                 <>
                   <div className="my-1 flex shrink-0 items-center justify-center gap-8 lg:col-start-2 lg:row-start-3 lg:my-0">
-                    <button type="button" onClick={() => navigateToMove(moveIndex - 1)} disabled={moveIndex === 0} className="rounded px-2 py-2 text-sm text-[#59452f] hover:text-[#38291b] disabled:opacity-40 sm:px-3 sm:text-base lg:text-lg">← Zug zurück</button>
-                    <button type="button" onClick={() => navigateToMove(moveIndex + 1)} disabled={moveIndex >= moves.length} className="rounded px-2 py-2 text-sm text-[#59452f] hover:text-[#38291b] disabled:opacity-40 sm:px-3 sm:text-base lg:text-lg">Zug weiter →</button>
+                    {moveIndex === 0 ? (
+                      <button type="button" onClick={() => navigateToMove(0)} aria-current="step" aria-label="Startstellung anzeigen" className="rounded px-2 py-2 font-mono text-sm text-[#76521f] underline decoration-[#9a7c54] underline-offset-4 hover:text-[#38291b] sm:px-3 sm:text-base lg:text-lg">Start</button>
+                    ) : (
+                      <button type="button" onClick={() => navigateToMove(moveIndex)} aria-current="step" aria-label={`Stellung nach ${moves[moveIndex - 1]} anzeigen`} className="rounded px-2 py-2 font-mono text-sm text-[#76521f] underline decoration-[#9a7c54] underline-offset-4 hover:text-[#38291b] sm:px-3 sm:text-base lg:text-lg">{moves[moveIndex - 1]}</button>
+                    )}
+                    {moveIndex < moves.length && (
+                      <button type="button" onClick={() => navigateToMove(moveIndex + 1)} aria-label={`Stellung nach ${moves[moveIndex]} anzeigen`} className="rounded px-2 py-2 font-mono text-sm text-[#76521f] underline decoration-[#9a7c54] underline-offset-4 hover:text-[#38291b] sm:px-3 sm:text-base lg:text-lg">{moves[moveIndex]}</button>
+                    )}
                   </div>
                   <div className="hidden min-h-0 flex-col self-start rounded-lg border border-[#76521f]/45 bg-[#dfcca6] p-2 shadow-inner shadow-[#76521f]/10 lg:col-start-2 lg:row-start-4 lg:flex">
                     <span className="mb-1 shrink-0 px-3 text-xs font-medium uppercase tracking-wide text-[#59452f] lg:text-base">Züge</span>
