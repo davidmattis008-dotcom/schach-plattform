@@ -235,13 +235,13 @@ export function HomeProfileFriends({
 
       {children}
 
-      <section aria-labelledby="friends-heading" className="rounded-2xl bg-[#090b0e]/95 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-5">
+      <section aria-labelledby="friends-heading" className="rounded-2xl bg-[#c9c9c5] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-5">
         <div className="flex items-center justify-between gap-3">
-          <h2 id="friends-heading" className="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
+          <h2 id="friends-heading" className="flex items-center gap-2 text-lg font-bold tracking-tight text-neutral-900">
             <FriendsNavIcon compact />
             Freunde
           </h2>
-          <Link href="/freunde" className="shrink-0 rounded-xl px-3 py-2 text-xs font-semibold text-neutral-300 transition hover:bg-white/[0.05] hover:text-[#e7c95c]">
+          <Link href="/freunde" className="shrink-0 rounded-xl px-3 py-2 text-xs font-semibold text-neutral-800 transition hover:bg-black/[0.05] hover:text-black">
             Alle ansehen <span aria-hidden="true">→</span>
           </Link>
         </div>
