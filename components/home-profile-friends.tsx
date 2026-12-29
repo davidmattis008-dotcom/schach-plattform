@@ -235,7 +235,7 @@ export function HomeProfileFriends({
 
       {children}
 
-      <section aria-labelledby="friends-heading" className="rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-5">
+      <section aria-labelledby="friends-heading" className="rounded-2xl bg-[#090b0e]/95 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <h2 id="friends-heading" className="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
             <FriendsNavIcon compact />
@@ -250,12 +250,12 @@ export function HomeProfileFriends({
         ) : friendsState.error ? (
           <p role="status" className="mt-4 text-sm text-amber-100/80">{friendsState.error}</p>
         ) : friends.length === 0 ? (
-          <div className="mt-4 rounded-xl border border-dashed border-[#d4af37]/20 bg-white/[0.02] p-4">
-            <p className="text-sm text-neutral-300">Noch keine Freunde in deiner Liste.</p>
-            <Link href="/freunde" className="mt-2 inline-flex text-xs font-semibold text-[#e7c95c] underline underline-offset-4">Freunde finden</Link>
+          <div className="mt-4 rounded-xl border border-dashed border-neutral-600 bg-[#e7e7e3] p-4">
+            <p className="text-sm text-neutral-800">Noch keine Freunde in deiner Liste.</p>
+            <Link href="/freunde" className="mt-2 inline-flex text-xs font-semibold text-neutral-900 underline underline-offset-4">Freunde finden</Link>
           </div>
         ) : (
-          <ul className="mt-3 divide-y divide-white/[0.07]">
+          <ul className="mt-3 space-y-2">
             {friends.slice(0, 4).map((friend) => {
               const image = getProfileAvatarSrc(friend.id, friend.avatar_url ?? null);
               const lastSeen = formatLastSeen(friend.last_seen_at);
@@ -270,25 +270,25 @@ export function HomeProfileFriends({
               ];
               return (
                 <li key={friend.id}>
-                  <Link href={`/profile/${encodeURIComponent(friend.username)}`} className="group -mx-2 flex items-center gap-3 rounded-xl bg-white/[0.05] px-2 py-3 transition-colors hover:bg-white/[0.08]">
+                  <Link href={`/profile/${encodeURIComponent(friend.username)}`} className="group -mx-2 flex items-center gap-3 rounded-xl bg-[#e7e7e3] px-2 py-3 text-neutral-900 transition-colors hover:bg-[#dcdcd7]">
                     {image
-                      ? <AvatarImage src={image} alt="" className="h-11 w-11 shrink-0 rounded-full border border-[#d4af37]/15 bg-neutral-900 object-cover" />
-                      : <ProfileAvatarPlaceholder className="h-11 w-11 shrink-0 rounded-full border border-[#d4af37]/15" />}
+                      ? <AvatarImage src={image} alt="" className="h-11 w-11 shrink-0 rounded-full border border-neutral-500 bg-neutral-900 object-cover" />
+                      : <ProfileAvatarPlaceholder className="h-11 w-11 shrink-0 rounded-full border border-neutral-500" />}
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold text-neutral-100 transition-colors group-hover:text-white">{friend.username}</span>
-                      <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-[#fffef9]">
+                      <span className="block truncate text-sm font-semibold text-neutral-900 transition-colors group-hover:text-black">{friend.username}</span>
+                      <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-neutral-800">
                         {profileDetails.map((detail) => (
                           <span key={detail.key} aria-label={"label" in detail ? detail.label : undefined} title={"label" in detail ? detail.label : undefined}>
                             {detail.value}
                           </span>
                         ))}
                       </span>
-                      <span className="mt-1 flex items-center gap-1.5 text-[11px] text-neutral-500">
+                      <span className="mt-1 flex items-center gap-1.5 text-[11px] text-neutral-600">
                         <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${isOnline ? "bg-emerald-400" : "bg-neutral-600"}`} />
                         <span>{lastSeen}</span>
                       </span>
                     </span>
-                    <span aria-hidden="true" className="text-lg text-neutral-600 transition-transform group-hover:translate-x-1 group-hover:text-[#e7c95c]">›</span>
+                    <span aria-hidden="true" className="text-lg text-neutral-600 transition-transform group-hover:translate-x-1 group-hover:text-neutral-900">›</span>
                   </Link>
                 </li>
               );
