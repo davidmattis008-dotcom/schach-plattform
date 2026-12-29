@@ -2333,8 +2333,8 @@ input[type="date"], input[type="time"], input[type="datetime-local"] { accent-co
   }
 
   .analysis-detail-board {
-    width: min(calc(100vw - 1.25rem), 36rem, calc(100dvh - 23rem));
-    height: min(calc(100vw - 1.25rem), 36rem, calc(100dvh - 23rem));
+    width: min(calc(100vw - 3.75rem), 36rem, calc(100dvh - 23rem));
+    height: min(calc(100vw - 3.75rem), 36rem, calc(100dvh - 23rem));
   }
 }
 
