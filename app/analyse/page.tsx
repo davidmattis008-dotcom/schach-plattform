@@ -628,20 +628,16 @@ export default function AnalysePage() {
                       <span className="text-[10px] text-[#76521f] md:text-xs">{player.ratings.confidence}</span>
                     </div>
                   </div>
-                  {player.ratings.dwz === null || player.ratings.fideElo === null ? (
-                    <p className="mt-3 text-sm text-[#59452f] md:mt-6">Zu wenige Züge für eine sinnvolle Schätzung</p>
-                  ) : (
-                    <div className="mt-3 grid grid-cols-2 gap-4 md:mt-6 md:gap-8">
-                      <div>
-                        <p className="text-xs text-neutral-500 md:text-base">DWZ</p>
-                        <p className="mt-0.5 text-lg tabular-nums text-[#59452f] md:text-3xl">≈ {player.ratings.dwz}</p>
-                      </div>
-                      <div>
-                        <p className="text-xs text-neutral-500 md:text-base">FIDE-Elo</p>
-                        <p className="mt-0.5 text-lg tabular-nums text-[#59452f] md:text-3xl">≈ {player.ratings.fideElo}</p>
-                      </div>
+                  <div className="mt-3 grid grid-cols-2 gap-4 md:mt-6 md:gap-8">
+                    <div>
+                      <p className="text-xs text-neutral-500 md:text-base">DWZ</p>
+                      <p className="mt-0.5 text-lg tabular-nums text-[#59452f] md:text-3xl">≈ {player.ratings.dwz}</p>
                     </div>
-                  )}
+                    <div>
+                      <p className="text-xs text-neutral-500 md:text-base">FIDE-Elo</p>
+                      <p className="mt-0.5 text-lg tabular-nums text-[#59452f] md:text-3xl">≈ {player.ratings.fideElo}</p>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>

@@ -39,8 +39,8 @@ assert.equal(getMoveQualityLabel({ quality: "mistake", centipawnLoss: 140, bestM
 assert.equal(getMoveQualityLabel({ quality: "blunder", centipawnLoss: 240, bestMove: "Nf3", san: "a3" }), "Schwerer Fehler");
 assert.equal(calculateMoveAccuracy([], "w"), null);
 assert.deepEqual(estimatePlayerRatings([], "w"), {
-  dwz: null,
-  fideElo: null,
+  dwz: 1200,
+  fideElo: 1250,
   confidence: "Sehr unsicher",
 });
 assert.deepEqual(uciLineToSan(new Chess().fen(), ["e2e4", "e7e5", "g1f3"]), ["e4", "e5", "Nf3"]);
@@ -71,14 +71,19 @@ assert.equal(calculateMoveAccuracy(moveAnalysis, "w"), 100);
 assert.equal(calculateMoveAccuracy(moveAnalysis, "b"), 0);
 const shortRatingEstimate = estimatePlayerRatings(moveAnalysis, "w");
 assert.equal(shortRatingEstimate.confidence, "Sehr unsicher");
-assert.equal(shortRatingEstimate.dwz, null);
-assert.equal(shortRatingEstimate.fideElo, null);
+assert.equal(typeof shortRatingEstimate.dwz, "number");
+assert.equal(typeof shortRatingEstimate.fideElo, "number");
+assert.ok(shortRatingEstimate.dwz > 1200);
 const shortPoorEstimate = estimatePlayerRatings([
-  ...Array.from({ length: 19 }, () => ({ color: "w", centipawnLoss: 500 })),
+  ...Array.from({ length: 9 }, () => ({ color: "w", centipawnLoss: 300 })),
 ], "w");
 assert.equal(shortPoorEstimate.confidence, "Sehr unsicher");
-assert.equal(shortPoorEstimate.dwz, null);
-assert.equal(shortPoorEstimate.fideElo, null);
+assert.equal(typeof shortPoorEstimate.dwz, "number");
+assert.equal(typeof shortPoorEstimate.fideElo, "number");
+assert.ok(shortPoorEstimate.dwz < 1200);
+assert.ok(shortPoorEstimate.fideElo < 1250);
+assert.ok(shortPoorEstimate.dwz < 1500);
+assert.ok(shortPoorEstimate.dwz < shortRatingEstimate.dwz);
 const longAccurateEstimate = estimatePlayerRatings([
   ...Array.from({ length: 20 }, () => ({ color: "w", centipawnLoss: 0 })),
 ], "w");
