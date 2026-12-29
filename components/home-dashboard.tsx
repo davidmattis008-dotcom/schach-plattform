@@ -331,9 +331,9 @@ function LearningCardView({
   const contents = (
     <div className="relative z-10 flex h-full w-full items-center justify-between gap-1 sm:gap-2">
       <div className="min-w-0">
-        <h3 className={`${opening ? "text-[clamp(1rem,4.9vw,1.125rem)]" : mate ? "text-[clamp(1rem,5.3vw,1.25rem)]" : "text-xl"} font-bold tracking-tight text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.7)] sm:text-2xl`}>{card.title}</h3>
+        <h3 className={`${opening ? "text-[clamp(1rem,4.9vw,1.125rem)]" : mate ? "text-[clamp(1rem,5.3vw,1.25rem)]" : "text-xl"} font-bold tracking-tight text-neutral-900 sm:text-2xl`}>{card.title}</h3>
         {!opening && !endgame && !basics && !mate && (
-          <p className={`mt-2 text-sm font-medium ${planned ? "text-neutral-500" : "text-[#e7c95c]/80"}`}>
+          <p className="mt-2 text-sm font-medium text-neutral-700">
             {planned
               ? "Geplant"
               : `${progress === null ? "–" : progress.toLocaleString("de-DE")}/${total.toLocaleString("de-DE")}`}
@@ -357,37 +357,27 @@ function LearningCardView({
       </span>
     </div>
   );
-  const className = opening
-    ? "dashboard-enter dashboard-card relative isolate flex h-44 w-full items-center overflow-hidden rounded-lg border border-[#b5aaa0] bg-[#e7e7e3] p-3 text-left shadow-lg shadow-black/20 sm:h-48 sm:p-4 md:px-6"
-    : endgame
-      ? "dashboard-enter dashboard-card relative isolate flex h-44 w-full items-center overflow-hidden rounded-lg border border-[#b87878] bg-gradient-to-br from-[#a83e48] via-[#7b2630] to-[#3c111a] p-3 text-left shadow-lg shadow-black/20 sm:h-48 sm:p-4 md:px-6"
-      : basics
-        ? "dashboard-enter dashboard-card relative isolate flex h-44 w-full items-center overflow-hidden rounded-lg border border-[#75a6cf] bg-gradient-to-br from-[#79b8df] via-[#397dad] to-[#12345f] p-3 text-left shadow-lg shadow-black/20 sm:h-48 sm:p-4 md:px-6"
-        : mate
-          ? "dashboard-enter dashboard-card relative isolate flex h-44 w-full items-center overflow-hidden rounded-lg border border-[#d2d4d9] bg-gradient-to-br from-[#c5c8ce] via-[#898e98] to-[#464b55] p-3 text-left shadow-lg shadow-black/20 sm:h-48 sm:p-4 md:px-6"
-      : `dashboard-enter dashboard-card flex h-44 w-full items-center rounded-lg border border-[#d4af37]/15 bg-gradient-to-br from-neutral-900 to-neutral-950 p-4 text-left shadow-lg shadow-black/20 sm:h-48 sm:px-6 ${planned ? "cursor-default" : "cursor-default"}`;
+  const className = "dashboard-enter dashboard-card relative isolate flex h-44 w-full items-center overflow-hidden rounded-lg border border-[#b5aaa0] bg-[#e7e7e3] p-3 text-left shadow-lg shadow-black/20 sm:h-48 sm:p-4 md:px-6";
   const openingNotation = opening && (
     <>
-      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-neutral-950/85 via-neutral-900/65 to-transparent" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <span className="absolute left-[8%] top-[15%] -rotate-6 font-serif text-base text-white/20 sm:text-lg">1. e4 e5</span>
-        <span className="absolute left-[12%] bottom-[14%] rotate-3 font-serif text-sm text-white/20 sm:text-base">2. d4 d5</span>
-        <span className="absolute left-[38%] top-[18%] -rotate-3 font-serif text-sm text-white/20 sm:text-base">3. Sf3 Sc6</span>
+        <span className="absolute left-[8%] top-[15%] -rotate-6 font-serif text-base text-neutral-700/25 sm:text-lg">1. e4 e5</span>
+        <span className="absolute left-[12%] bottom-[14%] rotate-3 font-serif text-sm text-neutral-700/25 sm:text-base">2. d4 d5</span>
+        <span className="absolute left-[38%] top-[18%] -rotate-3 font-serif text-sm text-neutral-700/25 sm:text-base">3. Sf3 Sc6</span>
       </div>
     </>
   );
   const endgameNotation = endgame && (
     <>
-      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-[#3b2024]/55 via-[#4a242a]/25 to-transparent" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <span className="absolute left-[9%] top-[14%] -rotate-6 font-serif text-sm text-[#ffe5d8]/25 sm:text-base">1. Kf4 Kf6</span>
-        <span className="absolute left-[18%] bottom-[13%] rotate-3 font-serif text-xs text-[#ffe5d8]/20 sm:text-sm">2. Ke4 Ke6</span>
-        <span className="absolute left-[42%] top-[18%] -rotate-3 font-serif text-xs text-[#ffe5d8]/20 sm:text-sm">3. Kd5 Kd7</span>
+        <span className="absolute left-[9%] top-[14%] -rotate-6 font-serif text-sm text-neutral-700/25 sm:text-base">1. Kf4 Kf6</span>
+        <span className="absolute left-[18%] bottom-[13%] rotate-3 font-serif text-xs text-neutral-700/25 sm:text-sm">2. Ke4 Ke6</span>
+        <span className="absolute left-[42%] top-[18%] -rotate-3 font-serif text-xs text-neutral-700/25 sm:text-sm">3. Kd5 Kd7</span>
       </div>
     </>
   );
   const basicsPatterns = basics && (
-    <svg aria-hidden="true" viewBox="0 0 320 176" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full fill-[#e8f5ff] opacity-[0.13]">
+    <svg aria-hidden="true" viewBox="0 0 320 176" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full fill-neutral-600 opacity-[0.13]">
       <g fontFamily="Georgia, serif" fontSize="15">
         <text x="16" y="35">♘</text>
         <text x="44" y="25">♜</text>
@@ -399,7 +389,7 @@ function LearningCardView({
         <text x="266" y="146">♚</text>
         <text x="296" y="146">♕</text>
       </g>
-      <g fill="none" stroke="#e8f5ff" strokeLinecap="round" strokeWidth="1.2">
+      <g fill="none" stroke="#525252" strokeLinecap="round" strokeWidth="1.2">
         <path d="m29 31 13-7m-13 7 18 15M117 29h36m-4-4 4 4-4 4m98 106h51m-5-4 5 4-5 4" />
         <path d="M83 91c20-8 32-9 49-4m-7-5 7 5-8 3" />
         <path d="M191 48c18 9 24 19 29 36m-6-7 6 7 1-9" />
@@ -408,8 +398,7 @@ function LearningCardView({
   );
   const matePatterns = mate && (
     <>
-      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-[#343941]/65 via-[#4b5058]/30 to-transparent" />
-      <svg aria-hidden="true" viewBox="0 0 320 176" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full fill-[#f7f8fa] opacity-[0.14]">
+      <svg aria-hidden="true" viewBox="0 0 320 176" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full fill-neutral-600 opacity-[0.13]">
         <g fontFamily="Georgia, serif" fontSize="15">
           <text x="18" y="36">♖</text>
           <text x="43" y="36">♖</text>
@@ -421,7 +410,7 @@ function LearningCardView({
           <text x="260" y="53">♗</text>
           <text x="286" y="35">♚</text>
         </g>
-        <g fill="none" stroke="#f7f8fa" strokeLinecap="round" strokeWidth="1.2">
+        <g fill="none" stroke="#525252" strokeLinecap="round" strokeWidth="1.2">
           <path d="M27 42v19m-4-4 4 4 4-4M52 42v19m-4-4 4 4 4-4M247 39l10 10m-5-1 5 1-1-5m18-9-10 16m6-4 4 1-1-5" />
           <path d="M108 132h82m-5-4 5 4-5 4M226 25l15 15m-6-2 6 2-2-6" />
         </g>

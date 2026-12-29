@@ -196,8 +196,8 @@ export function SocialHub() {
 
   return (
     <div className="mx-auto min-w-0 max-w-7xl space-y-6">
-      <section className="relative rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] sm:p-6">
-        <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
+      <section className="relative rounded-2xl bg-[#e7e7e3] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] sm:p-6">
+        <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight text-neutral-900">
           <FriendsNavIcon compact />
           Dein Freundeslink
         </h2>
@@ -211,44 +211,44 @@ export function SocialHub() {
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5"><path d="M3.75 6.75A2.25 2.25 0 0 1 6 4.5h12a2.25 2.25 0 0 1 2.25 2.25v10.5A2.25 2.25 0 0 1 18 19.5H6a2.25 2.25 0 0 1-2.25-2.25V6.75Z" stroke="currentColor" strokeWidth="1.7" /><path d="m4.5 6 7.5 6 7.5-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
             {sharingInvite ? "Wird geteilt …" : "Freunde einladen"}
           </button>
-          {inviteMessage && <p role="status" className="mt-3 text-center text-sm text-neutral-300">{inviteMessage}</p>}
+          {inviteMessage && <p role="status" className="mt-3 text-center text-sm text-neutral-800">{inviteMessage}</p>}
         </div>
       </section>
 
       {error && <p role="status" className="rounded-xl border border-amber-200/15 bg-[#090b0e]/95 p-3 text-sm text-amber-100/80">{error}</p>}
 
       {loading ? (
-        <p role="status" className="rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-5 text-sm text-neutral-400">Freunde werden geladen …</p>
+        <p role="status" className="rounded-2xl bg-[#e7e7e3] p-5 text-sm text-neutral-700">Freunde werden geladen …</p>
       ) : !userId ? (
-        <section className="rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-5">
-          <h2 className="text-lg font-semibold text-white">Melde dich an, um Freunde zu finden</h2>
-          <p className="mt-2 text-sm text-neutral-400">Melde dich an, um Freunde zu finden und Anfragen zu verwalten.</p>
+        <section className="rounded-2xl bg-[#e7e7e3] p-5">
+          <h2 className="text-lg font-semibold text-neutral-900">Melde dich an, um Freunde zu finden</h2>
+          <p className="mt-2 text-sm text-neutral-700">Melde dich an, um Freunde zu finden und Anfragen zu verwalten.</p>
           <Link href="/login" className="mt-4 inline-flex rounded-xl bg-[#d4af37] px-4 py-2.5 text-sm font-semibold text-[#090b0e] hover:bg-[#e7c95c]">Zum Login</Link>
         </section>
       ) : (
         <>
-          <form onSubmit={searchProfiles} className="rounded-2xl border border-[#d4af37]/15 bg-[#090b0e]/95 p-4 sm:p-5">
-            <h2 className="text-lg font-bold tracking-tight text-white">Spieler finden</h2>
+          <form onSubmit={searchProfiles} className="rounded-2xl bg-[#e7e7e3] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] sm:p-5">
+            <h2 className="text-lg font-bold tracking-tight text-neutral-900">Spieler finden</h2>
             <label htmlFor="player-search" className="sr-only">Nach Spielernamen suchen</label>
             <div className="mt-3 flex gap-2">
-              <input id="player-search" value={search} onChange={(event) => setSearch(event.target.value)} maxLength={20} placeholder="Benutzername eingeben" className="min-w-0 flex-1 rounded-xl border border-white/[0.12] bg-black/40 px-4 py-3 text-sm text-white outline-none placeholder:text-neutral-500 focus:border-[#d4af37]/60" />
-              <button type="submit" disabled={searching} aria-label="Spieler suchen" className="rounded-xl border border-[#d4af37]/40 px-4 py-3 text-sm font-semibold text-[#e7c95c] transition hover:bg-white/[0.05] disabled:opacity-50">{searching ? "Sucht …" : "Suchen"}</button>
+              <input id="player-search" value={search} onChange={(event) => setSearch(event.target.value)} maxLength={20} placeholder="Benutzername eingeben" className="min-w-0 flex-1 rounded-xl border border-neutral-500 bg-[#f5f5f2] px-4 py-3 text-sm text-neutral-900 outline-none placeholder:text-neutral-600 focus:border-neutral-700" />
+              <button type="submit" disabled={searching} aria-label="Spieler suchen" className="rounded-xl border border-neutral-600 px-4 py-3 text-sm font-semibold text-neutral-900 transition hover:bg-black/[0.05] disabled:opacity-50">{searching ? "Sucht …" : "Suchen"}</button>
             </div>
-            {results.length > 0 && <ul className="mt-3 divide-y divide-white/[0.07]">{results.map((person) => <li key={person.id} className="flex items-center gap-3 py-3">
-              <Link href={`/profile/${encodeURIComponent(person.username)}`} className="group flex min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-2 transition hover:bg-white/[0.06]">
-                <Avatar person={person} userId={person.id} size="h-11 w-11 shrink-0 rounded-full border border-[#d4af37]/15" />
-                <span className="min-w-0 truncate text-sm font-semibold text-neutral-100 group-hover:text-white">{person.username}</span>
+            {results.length > 0 && <ul className="mt-3 space-y-2">{results.map((person) => <li key={person.id} className="flex items-center gap-3 rounded-xl bg-[#e7e7e3] p-2">
+              <Link href={`/profile/${encodeURIComponent(person.username)}`} className="group flex min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-2 transition hover:bg-black/[0.05]">
+                <Avatar person={person} userId={person.id} size="h-11 w-11 shrink-0 rounded-full border border-neutral-500" />
+                <span className="min-w-0 truncate text-sm font-semibold text-neutral-900 group-hover:text-black">{person.username}</span>
               </Link>
               <button type="button" onClick={() => void requestFriend(person.username)} className="shrink-0 rounded-lg bg-[#d4af37] px-3 py-2 text-xs font-semibold text-[#090b0e] hover:bg-[#e7c95c]">Hinzufügen</button>
             </li>)}</ul>}
             {!searching && !error && search.trim().length >= 3 && results.length === 0 && <p className="mt-3 text-sm text-neutral-500">Keine Spieler gefunden.</p>}
           </form>
 
-          <section aria-labelledby="friends-heading" className="rounded-2xl bg-[#090b0e]/95 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] sm:p-5">
+          <section aria-labelledby="friends-heading" className="rounded-2xl bg-[#c9c9c5] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] sm:p-5">
             <div className="flex items-start justify-between gap-3">
-              <h2 id="friends-heading" className="flex items-center gap-2 text-lg font-bold tracking-tight text-white"><FriendsNavIcon compact />Freunde</h2>
+              <h2 id="friends-heading" className="flex items-center gap-2 text-lg font-bold tracking-tight text-neutral-900"><FriendsNavIcon compact />Freunde</h2>
               <div className="relative">
-                <button type="button" onClick={() => setRequestsOpen((open) => !open)} aria-label="Freundschaftsanfragen öffnen" aria-expanded={requestsOpen} aria-controls="friend-requests-menu" className="rounded-lg p-2 text-neutral-300 transition hover:bg-white/[0.06] hover:text-white">
+                <button type="button" onClick={() => setRequestsOpen((open) => !open)} aria-label="Freundschaftsanfragen öffnen" aria-expanded={requestsOpen} aria-controls="friend-requests-menu" className="rounded-lg p-2 text-neutral-800 transition hover:bg-black/[0.05] hover:text-black">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
                 </button>
                 {requestsOpen && (
