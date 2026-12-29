@@ -6,6 +6,7 @@
   --foreground: #38291b;
   --ink: #38291b;
   --paper: #ead9b5;
+  --app-background-image: url("/medieval-parchment.jpg");
   --gold: #a8792d;
   --gold-light: #d2ad60;
   --gold-dark: #76521f;
@@ -145,7 +146,10 @@
   body {
     min-height: 100%;
     background-color: var(--background);
-    background-image: var(--paper-texture);
+    background-image: var(--app-background-image);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
     background-attachment: fixed;
     color: var(--foreground);
     font-family: Georgia, "Times New Roman", serif;
@@ -156,7 +160,10 @@
 
   body.profile-setup-background {
     background-color: var(--background);
-    background-image: var(--paper-texture);
+    background-image: var(--app-background-image);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
   }
 
   :is(h1, h2, h3, h4) {
@@ -1624,6 +1631,8 @@ body:has(.learning-world-screen) {
   transform: translate(-50%, -50%);
   pointer-events: none;
   text-align: center;
+  color: #fffdf6;
+  font-family: Georgia, "Times New Roman", serif;
   text-shadow: 0 2px 6px rgb(0 0 0 / 85%);
 }
 
@@ -2254,11 +2263,9 @@ input[type="date"], input[type="time"], input[type="datetime-local"] { accent-co
 .app-content > main:not(.auth-page) {
   background-color: transparent !important;
   background-image: none !important;
-  color: var(--ink) !important;
 }
 
 .app-content > main:not(.auth-page) h1 {
-  color: var(--ink) !important;
   font-family: Georgia, "Times New Roman", serif;
 }
 

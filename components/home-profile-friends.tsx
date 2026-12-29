@@ -219,7 +219,7 @@ export function HomeProfileFriends({
   return (
     <div className="mx-auto max-w-7xl space-y-7">
       <header className="dashboard-enter flex min-w-0 flex-wrap items-center justify-between gap-3">
-        <h1 className="whitespace-nowrap text-[clamp(0.875rem,5.2vw,1.875rem)] font-bold leading-tight tracking-tight text-white">
+        <h1 className="whitespace-nowrap text-[clamp(0.875rem,5.2vw,1.875rem)] font-bold leading-tight tracking-tight text-[#38291b]">
           Hallo{profile?.username ? `, ${profile.username}` : ", Nutzer"}!
         </h1>
         {!authLoading && !userId && (
@@ -229,13 +229,13 @@ export function HomeProfileFriends({
           </div>
         )}
         {!profileState.loading && !profile?.username && userId
-          ? <p className="basis-full text-xs text-neutral-500">Profilname noch nicht hinterlegt · <Link href="/profile/setup" className="underline underline-offset-2 hover:text-white">Profil einrichten</Link></p>
+          ? <p className="basis-full text-xs text-[#59452f]">Profilname noch nicht hinterlegt · <Link href="/profile/setup" className="underline underline-offset-2 hover:text-[#38291b]">Profil einrichten</Link></p>
           : null}
       </header>
 
       {children}
 
-      <section aria-labelledby="friends-heading" className="rounded-2xl bg-[#c9c9c5] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-5">
+      <section aria-labelledby="friends-heading" className="parchment-paper rounded-2xl p-4 shadow-[0_8px_24px_rgba(0,0,0,0.22)] sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <h2 id="friends-heading" className="flex items-center gap-2 text-lg font-bold tracking-tight text-neutral-900">
             <FriendsNavIcon compact />
@@ -246,11 +246,11 @@ export function HomeProfileFriends({
           </Link>
         </div>
         {friendsState.loading ? (
-          <p role="status" className="mt-4 text-sm text-neutral-400">Freunde werden geladen …</p>
+          <p role="status" className="mt-4 text-sm text-[#59452f]">Freunde werden geladen …</p>
         ) : friendsState.error ? (
-          <p role="status" className="mt-4 text-sm text-amber-100/80">{friendsState.error}</p>
+          <p role="status" className="mt-4 text-sm text-[#7f1d1d]">{friendsState.error}</p>
         ) : friends.length === 0 ? (
-          <div className="mt-4 rounded-xl border border-dashed border-neutral-600 bg-[#e7e7e3] p-4">
+          <div className="parchment-paper mt-4 rounded-xl border border-dashed border-neutral-600 p-4">
             <p className="text-sm text-neutral-800">Noch keine Freunde in deiner Liste.</p>
             <Link href="/freunde" className="mt-2 inline-flex text-xs font-semibold text-neutral-900 underline underline-offset-4">Freunde finden</Link>
           </div>
@@ -270,7 +270,7 @@ export function HomeProfileFriends({
               ];
               return (
                 <li key={friend.id}>
-                  <Link href={`/profile/${encodeURIComponent(friend.username)}`} className="group -mx-2 flex items-center gap-3 rounded-xl bg-[#e7e7e3] px-2 py-3 text-neutral-900 transition-colors hover:bg-[#dcdcd7]">
+                  <Link href={`/profile/${encodeURIComponent(friend.username)}`} className="parchment-paper group -mx-2 flex items-center gap-3 rounded-xl px-2 py-3 text-neutral-900 transition-colors hover:bg-[#dfcca6]">
                     {image
                       ? <AvatarImage src={image} alt="" className="h-11 w-11 shrink-0 rounded-full border border-neutral-500 bg-neutral-900 object-cover" />
                       : <ProfileAvatarPlaceholder className="h-11 w-11 shrink-0 rounded-full border border-neutral-500" />}
