@@ -330,13 +330,13 @@ export default function TacticsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-transparent px-3 pb-28 pt-5 text-white sm:px-7 md:px-8 md:pb-10 md:pt-8">
+    <main className="min-h-screen bg-transparent px-3 pb-28 pt-5 text-[#38291b] sm:px-7 md:px-8 md:pb-10 md:pt-8">
       <div className="mx-auto max-w-4xl">
         <header className="mb-5 text-center">
-          <h1 aria-live="polite" className="text-lg font-semibold tracking-tight text-white sm:text-xl">
+          <h1 aria-live="polite" className="font-serif text-lg font-semibold tracking-tight text-[#38291b] sm:text-xl">
             {message || "Finde den besten Zug."}
           </h1>
-          {clubTaskError && <p role="alert" className="mt-2 text-sm text-amber-200">{clubTaskError}</p>}
+          {clubTaskError && <p role="alert" className="mt-2 text-sm text-[#7f1d1d]">{clubTaskError}</p>}
         </header>
 
         <div className="mx-auto w-full max-w-3xl">
@@ -353,11 +353,11 @@ export default function TacticsPage() {
 
           {outcome && (
             <div className="mt-4 flex flex-col items-center gap-3">
-              {clubTaskMessage && <p role="status" className="text-center text-sm text-neutral-300">{clubTaskMessage}</p>}
+              {clubTaskMessage && <p role="status" className="text-center text-sm text-[#59452f]">{clubTaskMessage}</p>}
               {clubTaskId
-                ? <Link href="/verein" className="rounded-lg border border-[#d4af37]/35 px-5 py-2.5 text-sm font-semibold text-[#f0d978] transition hover:bg-[#d4af37]/10">Zur Vereinsgruppe</Link>
+                ? <Link href="/verein" className="rounded-lg border border-[#9a7c54] px-5 py-2.5 text-sm font-semibold text-[#59452f] transition hover:bg-[#ead9b5]">Zur Vereinsgruppe</Link>
                 : dailyExercise
-                  ? <Link href="/lernen" className="rounded-lg border border-[#d4af37]/35 px-5 py-2.5 text-sm font-semibold text-[#f0d978] transition hover:bg-[#d4af37]/10">Zurück zum Lernpfad</Link>
+                  ? <Link href="/lernen" className="rounded-lg border border-[#9a7c54] px-5 py-2.5 text-sm font-semibold text-[#59452f] transition hover:bg-[#ead9b5]">Zurück zum Lernpfad</Link>
                   : <button
                     type="button"
                     onClick={nextPuzzle}
@@ -377,21 +377,21 @@ export default function TacticsPage() {
               onClick={() => navigateMoveHistory(-1)}
               disabled={!canNavigateBackward}
               aria-label="Einen Zug zurück"
-              className="grid size-10 place-items-center rounded-full border border-slate-700 text-neutral-200 transition hover:border-[#d4af37]/60 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+              className="grid size-10 place-items-center rounded-full border border-[#9a7c54] bg-[#eee1c5] text-[#593f26] transition hover:border-[#76521f] hover:bg-[#e2d0ad] hover:text-[#38291b] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-5">
                 <path d="m15 18-6-6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <p className="text-center text-sm text-neutral-300">
-              Taktik-Elo <span className="ml-1 font-bold tabular-nums text-white">{progress.rating}</span>
+            <p className="font-serif text-center text-sm text-[#59452f]">
+              Taktik-Elo <span className="ml-1 font-bold tabular-nums text-[#38291b]">{progress.rating}</span>
             </p>
             <button
               type="button"
               onClick={() => navigateMoveHistory(1)}
               disabled={!canNavigateForward}
               aria-label="Einen Zug vor"
-              className="grid size-10 place-items-center rounded-full border border-slate-700 text-neutral-200 transition hover:border-[#d4af37]/60 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+              className="grid size-10 place-items-center rounded-full border border-[#9a7c54] bg-[#eee1c5] text-[#593f26] transition hover:border-[#76521f] hover:bg-[#e2d0ad] hover:text-[#38291b] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-5">
                 <path d="m9 18 6-6-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -406,7 +406,7 @@ export default function TacticsPage() {
                 aria-expanded={difficultyMenuOpen}
                 onClick={() => setDifficultyMenuOpen((open) => !open)}
                 disabled={!canChangeDifficulty}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#d4af37]/35 px-4 py-2 text-sm font-semibold text-[#f0d978] transition hover:bg-[#d4af37]/10 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#9a7c54] bg-[#eee1c5] px-4 py-2 text-sm font-semibold text-[#593f26] transition hover:bg-[#e2d0ad] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Schwierigkeit: {difficultyOption.label}
                 <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={`size-4 transition-transform ${difficultyMenuOpen ? "rotate-180" : ""}`}>
@@ -429,9 +429,9 @@ export default function TacticsPage() {
                 </div>
               )}
             </div>
-            <p aria-live="polite" className="text-center text-sm text-neutral-300">
+            <p aria-live="polite" className="font-serif text-center text-sm text-[#59452f]">
               {ratingChangeResult === null ? "Bei Lösung:" : "Elo-Änderung:"}{" "}
-              <span className="font-bold tabular-nums text-white">{potentialElo > 0 ? "+" : ""}{potentialElo} Elo</span>
+              <span className="font-bold tabular-nums text-[#38291b]">{potentialElo > 0 ? "+" : ""}{potentialElo} Elo</span>
             </p>
           </div>
         </div>
