@@ -557,10 +557,6 @@ export default function AnalysePage() {
   const whiteRatings = estimatePlayerRatings(summaryMoves, "w");
   const blackRatings = estimatePlayerRatings(summaryMoves, "b");
   const isDetailView = view === "detail";
-  const entryBoardSizeStyle = {
-    width: "min(calc(100vw - 3rem), 42rem, calc(100dvh - 15rem))",
-    height: "min(calc(100vw - 3rem), 42rem, calc(100dvh - 15rem))",
-  };
   const currentMovePairStart = Math.floor(Math.max(0, moveIndex - 1) / 2) * 2;
   const lastMove = moveIndex > 0
     ? new Chess(positions[moveIndex - 1]).move(moves[moveIndex - 1])
@@ -581,8 +577,8 @@ export default function AnalysePage() {
 
   return (
     <main className={isDetailView
-      ? "min-h-[calc(100dvh-5rem)] overflow-x-hidden overflow-y-auto bg-[#090b0e] px-2 pb-20 pt-2 text-white sm:px-4 lg:h-[calc(100dvh-4rem)] lg:min-h-0 lg:overflow-hidden lg:pb-4"
-      : "min-h-screen bg-[#090b0e] px-3 pb-28 pt-4 text-white sm:px-5 sm:pt-6 md:pb-8"}>
+      ? "min-h-[calc(100dvh-5rem)] overflow-x-hidden overflow-y-auto bg-[#090b0e] px-2 pb-20 pt-2 text-[#38291b] sm:px-4 lg:h-[calc(100dvh-4rem)] lg:min-h-0 lg:overflow-hidden lg:pb-4"
+      : "min-h-screen bg-[#090b0e] px-3 pb-28 pt-4 text-[#38291b] sm:px-5 sm:pt-6 md:pb-8"}>
       <div className={isDetailView ? "mx-auto flex min-h-[calc(100dvh-10.5rem)] w-full max-w-6xl flex-col lg:h-full lg:min-h-0" : "mx-auto max-w-6xl"}>
         {promotionPending && (
           <div className="fixed inset-0 z-50 grid place-items-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="analysis-promotion-title">
@@ -603,8 +599,8 @@ export default function AnalysePage() {
         )}
 
         <header className="mb-2 flex shrink-0 items-center justify-between">
-          <h1 className="text-lg font-semibold tracking-tight sm:text-xl">Analyse</h1>
-          {isDetailView && <button type="button" onClick={() => void openOverview()} className="text-xs text-neutral-400 hover:text-[#e7ca66]">← Zurück</button>}
+          <h1 className="font-serif text-lg font-semibold tracking-tight text-[#38291b] sm:text-xl">Analyse</h1>
+          {isDetailView && <button type="button" onClick={() => void openOverview()} className="text-xs text-[#59452f] hover:text-[#38291b]">← Zurück</button>}
         </header>
 
         {view === "overview" ? (
@@ -618,27 +614,27 @@ export default function AnalysePage() {
                   <div className="flex items-baseline justify-between gap-3">
                     <h2 className="truncate text-base font-medium md:text-2xl">{player.name}</h2>
                     <div className="flex shrink-0 items-baseline gap-2">
-                      <span className="text-lg tabular-nums text-[#e7ca66] md:text-3xl">{player.accuracy === null ? "—" : `${player.accuracy.toFixed(1)} %`}</span>
-                      <span className="text-[10px] text-amber-200/70 md:text-xs">{player.ratings.confidence}</span>
+                      <span className="font-serif text-lg tabular-nums text-[#76521f] md:text-3xl">{player.accuracy === null ? "—" : `${player.accuracy.toFixed(1)} %`}</span>
+                      <span className="text-[10px] text-[#76521f] md:text-xs">{player.ratings.confidence}</span>
                     </div>
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-4 md:mt-6 md:gap-8">
                     <div>
                       <p className="text-xs text-neutral-500 md:text-base">DWZ</p>
-                      <p className="mt-0.5 text-lg tabular-nums text-neutral-200 md:text-3xl">≈ {player.ratings.dwz}</p>
+                      <p className="mt-0.5 text-lg tabular-nums text-[#59452f] md:text-3xl">≈ {player.ratings.dwz}</p>
                     </div>
                     <div>
                       <p className="text-xs text-neutral-500 md:text-base">FIDE-Elo</p>
-                      <p className="mt-0.5 text-lg tabular-nums text-neutral-200 md:text-3xl">≈ {player.ratings.fideElo}</p>
+                      <p className="mt-0.5 text-lg tabular-nums text-[#59452f] md:text-3xl">≈ {player.ratings.fideElo}</p>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
-            {summaryProgress && <p role="status" className="mt-3 text-xs text-neutral-400">Stockfish {summaryProgress.current}/{summaryProgress.total}</p>}
-            {summaryError && <p role="alert" className="mt-3 text-sm text-red-300">{summaryError}</p>}
+            {summaryProgress && <p role="status" className="mt-3 text-xs text-[#59452f]">Stockfish {summaryProgress.current}/{summaryProgress.total}</p>}
+            {summaryError && <p role="alert" className="mt-3 text-sm text-red-800">{summaryError}</p>}
             <div className="mt-5 flex justify-between gap-4 md:mt-10">
-              <button type="button" onClick={() => setView("start")} className="rounded border border-white/10 px-5 py-2.5 text-sm text-neutral-300 hover:border-[#d4af37]/50 md:px-8 md:py-4 md:text-base">← Zurück</button>
+              <button type="button" onClick={() => setView("start")} className="rounded border border-[#9a7c54] px-5 py-2.5 text-sm text-[#59452f] hover:border-[#76521f] md:px-8 md:py-4 md:text-base">← Zurück</button>
               <button type="button" onClick={openDetail} className="rounded bg-[#c4a341] px-8 py-2.5 text-sm font-semibold text-[#11100b] hover:bg-[#ddc46a] md:px-12 md:py-4 md:text-base">Weiter →</button>
             </div>
           </section>
@@ -661,9 +657,9 @@ export default function AnalysePage() {
                 </div>
               )}
 
-              <div style={isDetailView ? undefined : { width: entryBoardSizeStyle.width, maxWidth: "100%" }} className={isDetailView ? "mx-auto mb-1 w-3/4 shrink-0 sm:w-4/5 lg:col-start-2 lg:row-start-2 lg:mb-0 lg:w-full" : "mx-auto mb-2 shrink-0"}>
+              <div className={isDetailView ? "mx-auto mb-1 w-3/4 shrink-0 sm:w-4/5 lg:col-start-2 lg:row-start-2 lg:mb-0 lg:w-full" : "mx-auto mb-2 shrink-0"}>
                 <div className="mb-1 flex items-baseline justify-between gap-3">
-                  <span className="text-lg font-medium tabular-nums text-[#e7ca66] sm:text-xl lg:text-3xl" aria-live="polite">{scoreText}</span>
+                  <span className="font-serif text-lg font-medium tabular-nums text-[#76521f] sm:text-xl lg:text-3xl" aria-live="polite">{scoreText}</span>
                   <span className="text-[10px] text-neutral-600">{isCurrentPositionAnalyzing ? `Stockfish · ${currentLines[0]?.depth ?? "…"}` : engineReady ? "Stockfish" : "Stockfish …"}</span>
                 </div>
                 <EvaluationBar score={currentLines[0]?.score ?? null} sideToMove={currentTurn} compact={isDetailView} />
@@ -671,7 +667,7 @@ export default function AnalysePage() {
               </div>
 
               <div className={isDetailView ? "flex shrink-0 items-center justify-center lg:col-start-1 lg:row-start-2 lg:row-span-3" : "flex justify-center"}>
-                <div className={`chessboard-frame relative grid flex-none grid-cols-8 grid-rows-8 overflow-hidden${isDetailView ? " analysis-board-size" : ""}`} style={isDetailView ? undefined : entryBoardSizeStyle}>
+                <div className="chessboard-frame chessboard-responsive-size relative grid flex-none grid-cols-8 grid-rows-8 overflow-hidden">
                   {board.flatMap((row, rowIndex) => row.map((piece, colIndex) => {
                     const light = (rowIndex + colIndex) % 2 === 0;
                     const square = `${String.fromCharCode(97 + colIndex)}${8 - rowIndex}` as Square;
@@ -693,7 +689,7 @@ export default function AnalysePage() {
                         }}
                         onDragOver={(event) => event.preventDefault()}
                         onDrop={(event) => handleDrop(event, square)}
-                        className={`relative flex aspect-square select-none items-center justify-center ${light ? "chessboard-light" : "chessboard-dark"}${isLastMove ? " ring-2 ring-inset ring-[#d4af37]/70" : ""}${isSelected ? " ring-4 ring-inset ring-amber-300" : ""}`}
+                        className={`relative flex aspect-square select-none items-center justify-center ${light ? "chessboard-light" : "chessboard-dark"}${isLastMove ? " chessboard-last-move" : ""}${isSelected ? " ring-4 ring-inset ring-[#d2ad60]" : ""}`}
                       >
                         {piece && (
                           <span
@@ -709,8 +705,8 @@ export default function AnalysePage() {
                           </span>
                         )}
                         {isTarget && <span aria-hidden="true" className={`pointer-events-none absolute h-3 w-3 rounded-full ${piece ? "chessboard-capture-target" : "chessboard-move-target"}`} />}
-                        {colIndex === 0 && <span aria-hidden="true" className={`pointer-events-none absolute left-1 top-0.5 text-[9px] font-bold ${light ? "text-[#8a7028]" : "text-white"}`}>{8 - rowIndex}</span>}
-                        {rowIndex === 7 && <span aria-hidden="true" className={`pointer-events-none absolute bottom-0 right-1 text-[9px] font-bold ${light ? "text-[#8a7028]" : "text-white"}`}>{String.fromCharCode(65 + colIndex)}</span>}
+                        {colIndex === 0 && <span aria-hidden="true" className={`chessboard-coordinate chessboard-coordinate--${light ? "light" : "dark"} pointer-events-none absolute left-1 top-0.5`}>{8 - rowIndex}</span>}
+                        {rowIndex === 7 && <span aria-hidden="true" className={`chessboard-coordinate chessboard-coordinate--${light ? "light" : "dark"} pointer-events-none absolute bottom-0 right-1`}>{String.fromCharCode(65 + colIndex)}</span>}
                       </div>
                     );
                   }))}
@@ -735,8 +731,8 @@ export default function AnalysePage() {
               {isDetailView && (
                 <>
                   <div className="my-1 flex shrink-0 items-center justify-center gap-8 lg:col-start-2 lg:row-start-3 lg:my-0">
-                    <button type="button" onClick={() => navigateToMove(moveIndex - 1)} disabled={moveIndex === 0} className="rounded px-2 py-2 text-sm text-neutral-300 hover:text-[#e7ca66] disabled:opacity-40 sm:px-3 sm:text-base">← Zug zurück</button>
-                    <button type="button" onClick={() => navigateToMove(moveIndex + 1)} disabled={moveIndex >= moves.length} className="rounded px-2 py-2 text-sm text-neutral-300 hover:text-[#e7ca66] disabled:opacity-40 sm:px-3 sm:text-base">Zug weiter →</button>
+                    <button type="button" onClick={() => navigateToMove(moveIndex - 1)} disabled={moveIndex === 0} className="rounded px-2 py-2 text-sm text-[#59452f] hover:text-[#38291b] disabled:opacity-40 sm:px-3 sm:text-base">← Zug zurück</button>
+                    <button type="button" onClick={() => navigateToMove(moveIndex + 1)} disabled={moveIndex >= moves.length} className="rounded px-2 py-2 text-sm text-[#59452f] hover:text-[#38291b] disabled:opacity-40 sm:px-3 sm:text-base">Zug weiter →</button>
                   </div>
                   <div role="list" aria-label="Aktueller Zug" className="flex shrink-0 items-center justify-center gap-2 border-t border-white/10 pt-1 lg:hidden">
                     {[currentMovePairStart, currentMovePairStart + 1].filter((index) => index < moves.length).map((index) => {
@@ -796,24 +792,24 @@ export default function AnalysePage() {
               {!isDetailView && (
                 <div className="mx-auto mt-3 w-full max-w-[680px]">
                   <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-3">
-                    <label className="cursor-pointer text-xs text-neutral-400 hover:text-[#e7ca66]">
+                    <label className="cursor-pointer font-serif text-xs text-[#59452f] hover:text-[#38291b]">
                       PGN-Datei auswählen
                       <input type="file" accept=".pgn,application/x-chess-pgn,text/plain" onChange={handlePgnFile} className="sr-only" />
                     </label>
-                    <button type="button" onClick={() => setPgnExpanded((expanded) => !expanded)} className="text-xs text-neutral-400 hover:text-[#e7ca66]">PGN einfügen</button>
+                    <button type="button" onClick={() => setPgnExpanded((expanded) => !expanded)} className="font-serif text-xs text-[#59452f] hover:text-[#38291b]">PGN einfügen</button>
                   </div>
                   {pgnExpanded && (
                     <div className="mt-2">
                       <textarea value={pgnInput} onChange={(event) => setPgnInput(event.target.value)} placeholder="PGN einfügen" rows={3} aria-label="PGN einfügen" className="w-full resize-none rounded border border-white/10 bg-[#111316] px-3 py-2 font-mono text-xs text-white outline-none placeholder:text-neutral-600 focus:border-[#d4af37]" />
                       <div className="mt-2 flex items-center justify-between">
-                        {notice && <p role="status" className="text-xs text-neutral-400">{notice}</p>}
+                        {notice && <p role="status" className="text-xs text-[#59452f]">{notice}</p>}
                         <button type="button" onClick={() => loadPgn(pgnInput)} disabled={!pgnInput.trim()} className="ml-auto rounded bg-[#c4a341] px-3 py-2 text-xs font-semibold text-[#11100b] disabled:opacity-40">Partie laden</button>
                       </div>
                     </div>
                   )}
-                  {!pgnExpanded && notice && <p role="status" className="mt-2 text-xs text-neutral-400">{notice}</p>}
+                  {!pgnExpanded && notice && <p role="status" className="mt-2 text-xs text-[#59452f]">{notice}</p>}
                   <div className="mt-3 flex items-center justify-between gap-3">
-                    <button type="button" onClick={resetGame} className="text-xs text-neutral-500 hover:text-neutral-300">Neue Partie</button>
+                    <button type="button" onClick={resetGame} className="font-serif text-xs text-[#59452f] hover:text-[#38291b]">Neue Partie</button>
                     <button type="button" onClick={() => void openOverview()} disabled={moves.length === 0} className="rounded bg-[#c4a341] px-6 py-2.5 text-sm font-semibold text-[#11100b] hover:bg-[#ddc46a] disabled:cursor-not-allowed disabled:opacity-40">Weiter →</button>
                   </div>
                 </div>

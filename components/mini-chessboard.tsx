@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Chess } from "chess.js";
-import { ChessPieceIcon, TacticsChessPieceIcon } from "@/components/chess-piece";
+import { ChessPieceIcon } from "@/components/chess-piece";
 
 type Props = {
   fen: string;
@@ -72,9 +72,7 @@ export function MiniChessboard({
       ref={boardRef}
       role={onSquareClick ? "grid" : "img"}
       aria-label={label ?? "Schachbrett"}
-      className={variant === "tactics"
-        ? "tactics-chessboard grid aspect-square w-full grid-cols-8 overflow-hidden"
-        : "chessboard-frame grid aspect-square w-full grid-cols-8 overflow-hidden shadow-xl shadow-black/20"}
+      className="chessboard-frame chessboard-responsive-size grid aspect-square w-full grid-cols-8 overflow-hidden shadow-xl shadow-black/20"
     >
       {rows.flatMap((rank, row) => rank.map((piece, col) => {
         const rankNumber = orientation === "black" ? row + 1 : 8 - row;
@@ -82,22 +80,19 @@ export function MiniChessboard({
         const light = (row + col) % 2 === 0;
         const isTarget = targets.includes(square);
         const isLastMove = animationMove && (animationMove.from === square || animationMove.to === square);
-        const squareColor = variant === "tactics"
-          ? light ? "tactics-board-light " : "tactics-board-dark "
-          : light ? "chessboard-light " : "chessboard-dark ";
-        const lastMoveColor = isLastMove && variant === "tactics" ? "tactics-board-last " : "";
-        const className = `relative flex aspect-square items-center justify-center ${squareColor}${lastMoveColor}${selected === square ? "ring-4 ring-inset ring-[#d4af37] " : ""}${onSquareClick ? "cursor-pointer" : ""}`;
-        const PieceIcon = variant === "tactics" ? TacticsChessPieceIcon : ChessPieceIcon;
+        const squareColor = light ? "chessboard-light " : "chessboard-dark ";
+        const lastMoveColor = isLastMove ? "chessboard-last-move " : "";
+        const className = `relative flex aspect-square items-center justify-center ${squareColor}${lastMoveColor}${selected === square ? "ring-4 ring-inset ring-[#d2ad60] " : ""}${onSquareClick ? "cursor-pointer" : ""}`;
         const contents = (
           <>
             {piece && (
               <span data-chess-piece className="pointer-events-none relative flex h-full w-full items-center justify-center">
-                <PieceIcon color={piece.color} type={piece.type} />
+                <ChessPieceIcon color={piece.color} type={piece.type} />
               </span>
             )}
-            {isTarget && <span aria-hidden="true" className={`pointer-events-none absolute h-3 w-3 rounded-full ${variant === "tactics" ? "tactics-move-target" : piece ? "chessboard-capture-target" : "chessboard-move-target"}`} />}
-            {col === 0 && <span className={`absolute left-1 top-0.5 text-[9px] font-bold ${variant === "tactics" ? light ? "text-neutral-700" : "text-neutral-200" : light ? "text-[#8a7028]" : "text-[#f5f5f5]"}`}>{rankNumber}</span>}
-            {row === 7 && <span className={`absolute bottom-0 right-1 text-[9px] font-bold ${variant === "tactics" ? light ? "text-neutral-700" : "text-neutral-200" : light ? "text-[#8a7028]" : "text-[#f5f5f5]"}`}>{columns[col].toUpperCase()}</span>}
+            {isTarget && <span aria-hidden="true" className={`pointer-events-none absolute h-3 w-3 rounded-full ${piece ? "chessboard-capture-target" : "chessboard-move-target"}`} />}
+            {col === 0 && <span className={`chessboard-coordinate chessboard-coordinate--${light ? "light" : "dark"} absolute left-1 top-0.5`}>{rankNumber}</span>}
+            {row === 7 && <span className={`chessboard-coordinate chessboard-coordinate--${light ? "light" : "dark"} absolute bottom-0 right-1`}>{columns[col].toUpperCase()}</span>}
           </>
         );
 
