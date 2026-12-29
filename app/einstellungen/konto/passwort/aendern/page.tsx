@@ -68,7 +68,7 @@ export default function ChangePasswordFormPage() {
   return (
     <SettingsPageFrame title="Passwort ändern" backHref="/einstellungen/konto/passwort" backLabel="Passwort">
       <form onSubmit={(event) => void handleSubmit(event)} autoComplete="off" className="max-w-xl space-y-4">
-        <label className="block text-sm text-zinc-300">
+        <label className="block text-sm text-[#59452f]">
           Aktuelles Passwort
           <input
             className={settingsInputClassName}
@@ -79,7 +79,7 @@ export default function ChangePasswordFormPage() {
             required
           />
         </label>
-        <label className="block text-sm text-zinc-300">
+        <label className="block text-sm text-[#59452f]">
           Neues Passwort
           <input
             className={settingsInputClassName}
@@ -91,7 +91,7 @@ export default function ChangePasswordFormPage() {
             required
           />
         </label>
-        <label className="block text-sm text-zinc-300">
+        <label className="block text-sm text-[#59452f]">
           Neues Passwort wiederholen
           <input
             className={settingsInputClassName}
@@ -107,11 +107,11 @@ export default function ChangePasswordFormPage() {
           <button type="submit" className={settingsButtonClassName} disabled={busy}>
             {busy ? "Wird gespeichert …" : "Passwort speichern"}
           </button>
-          <Link href="/forgot-password?returnTo=password-settings" className="text-sm text-zinc-400 transition hover:text-zinc-200 md:ml-auto">
+          <Link href="/forgot-password?returnTo=password-settings" className="text-sm text-[#76521f] transition hover:text-[#38291b] md:ml-auto">
             Passwort vergessen
           </Link>
         </div>
-        {message && <p role="alert" className="text-sm text-rose-300">{message}</p>}
+        {message && <p role="alert" className="text-sm text-[#991b1b]">{message}</p>}
       </form>
     </SettingsPageFrame>
   );

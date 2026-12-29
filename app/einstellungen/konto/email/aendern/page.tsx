@@ -64,15 +64,15 @@ export default function ChangeEmailFormPage() {
   return (
     <SettingsPageFrame title="E-Mail ändern" backHref="/einstellungen/konto/email" backLabel="E-Mail-Adresse">
       <div className="max-w-xl">
-        <div className="flex items-center justify-between gap-4 border-b border-zinc-800 py-3 text-sm">
-          <span className="text-zinc-400">Aktuelle E-Mail-Adresse</span>
-          <span className="text-white">{loading ? "Wird geladen …" : email ? maskEmail(email) : "Nicht verfügbar"}</span>
+        <div className="flex items-center justify-between gap-4 border-b border-[#76521f]/30 py-3 text-sm">
+          <span className="text-[#59452f]">Aktuelle E-Mail-Adresse</span>
+          <span className="text-[#38291b]">{loading ? "Wird geladen …" : email ? maskEmail(email) : "Nicht verfügbar"}</span>
         </div>
-        <p className="mt-4 text-sm leading-6 text-zinc-400">
+        <p className="mt-4 text-sm leading-6 text-[#59452f]">
           Sie erhalten in Kürze eine E-Mail zur Bestätigung.
         </p>
         <form onSubmit={(event) => void handleSubmit(event)} className="mt-5 space-y-4">
-          <label className="block text-sm text-zinc-300">
+          <label className="block text-sm text-[#59452f]">
             Neue E-Mail-Adresse
             <input
               className={settingsInputClassName}
@@ -86,7 +86,7 @@ export default function ChangeEmailFormPage() {
           <button type="submit" className={settingsButtonClassName} disabled={busy || loading}>
             {busy ? "Wird gesendet …" : "E-Mail speichern"}
           </button>
-          {message && <p role="alert" className="text-sm text-rose-300">{message}</p>}
+          {message && <p role="alert" className="text-sm text-[#991b1b]">{message}</p>}
         </form>
       </div>
     </SettingsPageFrame>

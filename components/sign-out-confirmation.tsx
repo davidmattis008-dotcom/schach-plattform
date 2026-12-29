@@ -21,7 +21,7 @@ export function SignOutConfirmation() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex w-full items-center justify-between gap-5 border-b border-zinc-800 py-4 text-left text-white transition hover:border-zinc-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
+        className="flex w-full items-center justify-between gap-5 border-b border-[#76521f]/30 py-4 text-left text-[#38291b] transition hover:border-[#76521f]/65 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#76521f]"
       >
         <span className="block text-sm font-medium">Abmelden</span>
       </button>

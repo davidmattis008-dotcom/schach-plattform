@@ -39,8 +39,8 @@ export default function AccountSettingsPage() {
 
   return (
     <SettingsPageFrame title="Konto" backHref="/einstellungen" backLabel="Einstellungen">
-      {loading && <p role="status" className="py-4 text-sm text-zinc-400">Kontodaten werden geladen …</p>}
-      {errorMessage && <p role="alert" className="py-4 text-sm text-rose-300">{errorMessage}</p>}
+      {loading && <p role="status" className="py-4 text-sm text-[#59452f]">Kontodaten werden geladen …</p>}
+      {errorMessage && <p role="alert" className="py-4 text-sm text-[#991b1b]">{errorMessage}</p>}
       {!loading && !errorMessage && (
         <div>
           <SettingsRow
@@ -52,7 +52,7 @@ export default function AccountSettingsPage() {
             title="E-Mail-Adresse"
           />
           {!archiveAvailable && (
-            <p className="border-b border-zinc-800 py-3 text-xs text-amber-200">
+            <p className="border-b border-[#76521f]/30 py-3 text-xs text-[#76521f]">
               Archivstatus noch nicht verfügbar; möglicherweise fehlt die Supabase-Migration.
             </p>
           )}

@@ -37,11 +37,11 @@ export default function EmailSettingsPage() {
   return (
     <SettingsPageFrame title="E-Mail-Adresse" backHref="/einstellungen/konto" backLabel="Konto">
       <div className="max-w-xl">
-        <div className="flex items-center justify-between gap-4 border-b border-zinc-800 py-3 text-sm">
-          <span className="text-zinc-400">Aktuelle E-Mail-Adresse</span>
-          <span className="text-white">{loading ? "Wird geladen …" : email ? maskEmail(email) : "Nicht verfügbar"}</span>
+        <div className="flex items-center justify-between gap-4 border-b border-[#76521f]/30 py-3 text-sm">
+          <span className="text-[#59452f]">Aktuelle E-Mail-Adresse</span>
+          <span className="text-[#38291b]">{loading ? "Wird geladen …" : email ? maskEmail(email) : "Nicht verfügbar"}</span>
         </div>
-        {errorMessage && <p role="alert" className="mt-4 text-sm text-rose-300">{errorMessage}</p>}
+        {errorMessage && <p role="alert" className="mt-4 text-sm text-[#991b1b]">{errorMessage}</p>}
         <Link
           href="/einstellungen/konto/email/aendern"
           className={`${settingsQuietButtonClassName} mt-5 inline-flex items-center`}

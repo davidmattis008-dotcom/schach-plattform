@@ -84,6 +84,7 @@ export default function AnalysePage() {
   const [positionCache, setPositionCache] = useState<Map<string, PositionAnalysis>>(() => new Map());
   const [liveAnalysis, setLiveAnalysis] = useState<{ key: string; analysis: PositionAnalysis } | null>(null);
   const detailVisitedRef = useRef(false);
+  const selectedDesktopMoveRef = useRef<HTMLButtonElement | null>(null);
   const workerRef = useRef<Worker | null>(null);
   const engineReadyRef = useRef(false);
   const activeAnalysisRef = useRef<ActiveAnalysis | null>(null);
@@ -95,6 +96,10 @@ export default function AnalysePage() {
   const positionCacheRef = useRef(positionCache);
   const summaryRunRef = useRef(0);
   const summaryRunningRef = useRef(false);
+
+  useEffect(() => {
+    selectedDesktopMoveRef.current?.scrollIntoView({ block: "nearest" });
+  }, [moveIndex, view]);
 
   const currentFen = positions[moveIndex] ?? START_FEN;
   const previousFen = moveIndex > 0 ? positions[moveIndex - 1] : null;
@@ -723,6 +728,39 @@ export default function AnalysePage() {
 
               {isDetailView && (
                 <>
+                  <div className="hidden min-h-0 flex-col self-start rounded-lg border border-[#76521f]/45 bg-[#dfcca6] p-2 shadow-inner shadow-[#76521f]/10 lg:col-start-2 lg:row-start-3 lg:flex">
+                    <span className="mb-1 shrink-0 px-3 text-xs font-medium uppercase tracking-wide text-[#59452f] lg:text-base">Züge</span>
+                    <div role="list" aria-label="Partiezüge" className="max-h-[45dvh] overflow-y-auto overscroll-contain [scrollbar-color:#9a7c54_#dfcca6] [scrollbar-width:thin]">
+                      {Array.from({ length: Math.ceil(moves.length / 2) }, (_, moveRow) => {
+                        const moveNumber = moveRow + 1;
+                        const whiteIndex = moveRow * 2;
+                        const blackIndex = whiteIndex + 1;
+                        return (
+                          <div key={moveNumber} role="listitem" className="grid h-10 grid-cols-[2.5rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-1">
+                            <span className="pr-1 text-right text-sm text-[#76521f] lg:text-base">{moveNumber}.</span>
+                            {[whiteIndex, blackIndex].map((index) => {
+                              const san = moves[index];
+                              if (san === undefined) return <span key={index} aria-hidden="true" />;
+                              const selected = moveIndex === index + 1;
+                              return (
+                                <button
+                                  key={index}
+                                  ref={selected ? selectedDesktopMoveRef : null}
+                                  type="button"
+                                  aria-label={`Zug ${moveNumber}${index === whiteIndex ? " Weiß" : " Schwarz"}: ${san}`}
+                                  aria-current={selected ? "step" : undefined}
+                                  onClick={() => navigateToMove(index + 1)}
+                                  className={`flex h-full min-w-0 items-center rounded px-2 text-left font-mono text-base lg:text-lg ${selected ? "bg-[#76521f] text-[#fff8e9]" : "text-[#38291b] hover:bg-[#c9ad7d]/60"}`}
+                                >
+                                  <span className="truncate">{san}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
                   <div className="flex min-h-14 shrink-0 items-center justify-center gap-3 rounded-lg border border-[#76521f]/45 bg-[#dfcca6] p-2 shadow-inner shadow-[#76521f]/10 lg:col-start-2 lg:row-start-4 lg:gap-5 lg:p-3">
                     <button
                       type="button"

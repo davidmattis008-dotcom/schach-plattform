@@ -47,11 +47,11 @@ export default function DeleteAccountPage() {
 
   return (
     <SettingsPageFrame title="Konto löschen" backHref="/einstellungen/konto" backLabel="Konto">
-      <p className="max-w-xl text-sm leading-6 text-zinc-400">
+      <p className="max-w-xl text-sm leading-6 text-[#59452f]">
         Diese Aktion ist endgültig. Mit dem Konto verknüpfte Profildaten und gespeicherte Inhalte werden entfernt.
       </p>
       <form onSubmit={(event) => void handleSubmit(event)} autoComplete="off" className="mt-5 max-w-xl space-y-4">
-        <label className="block text-sm text-zinc-300">
+        <label className="block text-sm text-[#59452f]">
           Aktuelles Passwort
           <input
             className={settingsInputClassName}
@@ -62,7 +62,7 @@ export default function DeleteAccountPage() {
             required
           />
         </label>
-        <label className="block text-sm text-zinc-300">
+        <label className="block text-sm text-[#59452f]">
           Zur Bestätigung LÖSCHEN eingeben
           <input
             className={settingsInputClassName}
@@ -74,13 +74,13 @@ export default function DeleteAccountPage() {
         <div className="flex flex-wrap gap-3">
           <button
             type="submit"
-            className="rounded-lg border border-zinc-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-lg border border-zinc-600 bg-zinc-950 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-900 disabled:cursor-not-allowed disabled:opacity-50"
             disabled={busy || confirmation !== "LÖSCHEN"}
           >
             {busy ? "Konto wird gelöscht …" : "Endgültig löschen"}
           </button>
         </div>
-        {message && <p role="alert" className="text-sm text-rose-200">{message}</p>}
+        {message && <p role="alert" className="text-sm text-[#991b1b]">{message}</p>}
       </form>
     </SettingsPageFrame>
   );

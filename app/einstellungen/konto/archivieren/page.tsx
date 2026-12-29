@@ -75,16 +75,16 @@ export default function ArchiveAccountPage() {
       backHref="/einstellungen/konto"
       backLabel="Konto"
     >
-      <p className="max-w-xl text-sm leading-6 text-zinc-400">
+      <p className="max-w-xl text-sm leading-6 text-[#59452f]">
         {archived
           ? "Dein Profil wird wieder sichtbar und du kannst die übrigen Bereiche erneut nutzen."
           : "Dein Profil wird aus öffentlichen Ansichten ausgeblendet. Du kannst dein Konto später hier wieder reaktivieren."}
       </p>
-      {loading && <p role="status" className="mt-5 text-sm text-zinc-400">Kontostatus wird geladen …</p>}
+      {loading && <p role="status" className="mt-5 text-sm text-[#59452f]">Kontostatus wird geladen …</p>}
       {!loading && (
         <form onSubmit={(event) => void handleSubmit(event)} className="mt-5 max-w-xl space-y-4">
           {!archived && (
-            <label className="block text-sm text-zinc-300">
+            <label className="block text-sm text-[#59452f]">
               Zur Bestätigung ARCHIVIEREN eingeben
               <input
                 className="mt-2 w-full rounded-lg border border-zinc-700 bg-black px-3 py-2.5 text-sm text-white outline-none focus:border-amber-300"
@@ -101,7 +101,7 @@ export default function ArchiveAccountPage() {
           >
             {busy ? "Wird gespeichert …" : archived ? "Konto reaktivieren" : "Konto archivieren"}
           </button>
-          {message && <p role="alert" className="text-sm text-amber-200">{message}</p>}
+          {message && <p role="alert" className="text-sm text-[#76521f]">{message}</p>}
         </form>
       )}
     </SettingsPageFrame>
