@@ -39,10 +39,10 @@ function getAnalysisKey(fen: string, depth: number) {
 }
 
 function qualityStyle(move: AnalyzedMove) {
-  if (move.quality === "blunder") return "text-red-300";
-  if (move.quality === "mistake") return "text-orange-200";
-  if (move.quality === "inaccuracy") return "text-amber-200";
-  return "text-[#e7ca66]";
+  if (move.quality === "blunder") return "text-red-800";
+  if (move.quality === "mistake") return "text-orange-800";
+  if (move.quality === "inaccuracy") return "text-amber-800";
+  return "text-[#76521f]";
 }
 
 function EvaluationBar({ score, sideToMove, compact = false }: { score: EngineLine["score"] | null; sideToMove: "w" | "b"; compact?: boolean }) {
@@ -52,7 +52,7 @@ function EvaluationBar({ score, sideToMove, compact = false }: { score: EngineLi
     : Math.max(4, Math.min(96, 50 + whiteCentipawns / 20));
   return (
     <div role="img" aria-label={`Bewertung zugunsten Weiß: ${Math.round(whiteShare)} Prozent`}>
-      <div className={`flex justify-between text-neutral-500 ${compact ? "mb-0.5 text-[9px] lg:mb-1 lg:text-[10px]" : "mb-1 text-[10px]"}`}>
+      <div className={`flex justify-between text-[#59452f] ${compact ? "mb-0.5 text-[9px] lg:mb-1 lg:text-[10px]" : "mb-1 text-[10px]"}`}>
         <span>Schwarz</span>
         <span>Weiß</span>
       </div>
@@ -577,8 +577,8 @@ export default function AnalysePage() {
 
   return (
     <main className={isDetailView
-      ? "min-h-[calc(100dvh-5rem)] overflow-x-hidden overflow-y-auto bg-[#090b0e] px-2 pb-20 pt-2 text-[#38291b] sm:px-4 lg:h-[calc(100dvh-4rem)] lg:min-h-0 lg:overflow-hidden lg:pb-4"
-      : "min-h-screen bg-[#090b0e] px-3 pb-28 pt-4 text-[#38291b] sm:px-5 sm:pt-6 md:pb-8"}>
+      ? "min-h-[calc(100dvh-5rem)] overflow-x-hidden overflow-y-auto px-2 pb-20 pt-2 text-[#38291b] sm:px-4 lg:h-[calc(100dvh-4rem)] lg:min-h-0 lg:overflow-hidden lg:pb-4"
+      : "min-h-screen px-3 pb-28 pt-4 text-[#38291b] sm:px-5 sm:pt-6 md:pb-8"}>
       <div className={isDetailView ? "mx-auto flex min-h-[calc(100dvh-10.5rem)] w-full max-w-6xl flex-col lg:h-full lg:min-h-0" : "mx-auto max-w-6xl"}>
         {promotionPending && (
           <div className="fixed inset-0 z-50 grid place-items-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="analysis-promotion-title">
@@ -642,18 +642,17 @@ export default function AnalysePage() {
           <div className={isDetailView ? "flex flex-col lg:min-h-0 lg:flex-1" : "mx-auto w-full max-w-[680px]"}>
             <section aria-label={isDetailView ? "Zug-für-Zug-Analyse" : "Partieeingabe"} className={isDetailView ? "flex flex-col gap-y-2 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.42fr)] lg:grid-rows-[auto_auto_auto_minmax(0,1fr)] lg:gap-x-6 lg:gap-y-3" : ""}>
               {isDetailView && (
-                <div className="relative mx-auto mb-1 flex h-[7.5rem] w-full shrink-0 flex-col justify-center rounded-xl border border-[#d4af37]/45 bg-[#15171a] px-4 py-3 sm:h-32 lg:col-span-2 lg:row-start-1 lg:mb-0 lg:h-36 lg:px-6 lg:py-4">
+                <div className="parchment-paper relative mx-auto flex min-h-[7.5rem] w-full shrink-0 flex-col justify-center rounded-xl border px-4 py-3 shadow-md shadow-black/15 sm:min-h-32 lg:col-span-2 lg:row-start-1 lg:mb-1 lg:min-h-36 lg:px-6 lg:py-4">
                   {selectedMove ? (
                     <>
                       <div className="flex items-baseline justify-between gap-3">
                         <span className={`text-base font-semibold sm:text-lg lg:text-xl ${qualityStyle(selectedMove)}`}>{getMoveQualityLabel(selectedMove)}</span>
                       </div>
-                      <p className="mt-2 line-clamp-2 text-base leading-6 text-white sm:text-lg sm:leading-7 lg:text-xl lg:leading-8">{selectedMove.explanation}</p>
+                      <p className="mt-2 line-clamp-2 text-base leading-6 text-[#38291b] sm:text-lg sm:leading-7 lg:text-xl lg:leading-8">{selectedMove.explanation}</p>
                     </>
                   ) : (
-                    <p className="text-base leading-6 text-neutral-300 sm:text-lg">{moveIndex === 0 ? "Startstellung" : "Engine-Analyse läuft …"}</p>
+                    <p className="text-base leading-6 text-[#59452f] sm:text-lg">{moveIndex === 0 ? "Startstellung" : "Engine-Analyse läuft …"}</p>
                   )}
-                  <span aria-hidden="true" className="absolute -bottom-1 left-5 h-2 w-2 rotate-45 border-b border-r border-[#d4af37]/30 bg-[#15171a]" />
                 </div>
               )}
 
@@ -734,7 +733,7 @@ export default function AnalysePage() {
                     <button type="button" onClick={() => navigateToMove(moveIndex - 1)} disabled={moveIndex === 0} className="rounded px-2 py-2 text-sm text-[#59452f] hover:text-[#38291b] disabled:opacity-40 sm:px-3 sm:text-base">← Zug zurück</button>
                     <button type="button" onClick={() => navigateToMove(moveIndex + 1)} disabled={moveIndex >= moves.length} className="rounded px-2 py-2 text-sm text-[#59452f] hover:text-[#38291b] disabled:opacity-40 sm:px-3 sm:text-base">Zug weiter →</button>
                   </div>
-                  <div role="list" aria-label="Aktueller Zug" className="flex shrink-0 items-center justify-center gap-2 border-t border-white/10 pt-1 lg:hidden">
+                  <div role="list" aria-label="Aktueller Zug" className="flex shrink-0 items-center justify-center gap-2 border-t border-[#9a7c54]/40 pt-1 lg:hidden">
                     {[currentMovePairStart, currentMovePairStart + 1].filter((index) => index < moves.length).map((index) => {
                       const san = moves[index];
                       const selected = moveIndex === index + 1;
@@ -745,7 +744,7 @@ export default function AnalysePage() {
                             aria-label={`Zug ${index + 1}: ${san}`}
                             aria-current={selected ? "step" : undefined}
                             onClick={() => navigateToMove(index + 1)}
-                            className={`rounded px-3 py-1 font-mono text-sm md:px-5 md:py-2 md:text-lg ${selected ? "bg-[#d4af37]/15 text-[#f0d978]" : "text-neutral-300 hover:bg-white/5"}`}
+                            className={`rounded px-3 py-1 font-mono text-sm md:px-5 md:py-2 md:text-lg ${selected ? "bg-[#76521f] text-[#fff8e9]" : "text-[#38291b] hover:bg-[#c9ad7d]/60"}`}
                           >
                             {san}
                           </button>
@@ -753,16 +752,16 @@ export default function AnalysePage() {
                       );
                     })}
                   </div>
-                  <div className="hidden min-h-0 flex-col self-start rounded-lg border border-white/10 bg-[#0f1114] p-2 lg:col-start-2 lg:row-start-4 lg:flex">
-                    <span className="mb-1 shrink-0 px-3 text-xs font-medium uppercase tracking-wide text-neutral-500">Züge</span>
-                    <div role="list" aria-label="Partiezüge" className="min-h-0 max-h-[13.75rem] overflow-y-auto overscroll-contain [scrollbar-color:#555a62_#101317] [scrollbar-width:thin]">
+                  <div className="hidden min-h-0 flex-col self-start rounded-lg border border-[#76521f]/45 bg-[#dfcca6] p-2 shadow-inner shadow-[#76521f]/10 lg:col-start-2 lg:row-start-4 lg:flex">
+                    <span className="mb-1 shrink-0 px-3 text-xs font-medium uppercase tracking-wide text-[#59452f]">Züge</span>
+                    <div role="list" aria-label="Partiezüge" className="min-h-0 max-h-[13.75rem] overflow-y-auto overscroll-contain [scrollbar-color:#9a7c54_#dfcca6] [scrollbar-width:thin]">
                       {Array.from({ length: Math.ceil(moves.length / 2) }, (_, moveRow) => {
                         const moveNumber = moveRow + 1;
                         const whiteIndex = moveRow * 2;
                         const blackIndex = whiteIndex + 1;
                         return (
                           <div key={moveNumber} role="listitem" className="grid h-11 grid-cols-[2.5rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-1">
-                            <span className="pr-1 text-right text-sm text-neutral-500">{moveNumber}.</span>
+                            <span className="pr-1 text-right text-sm text-[#76521f]">{moveNumber}.</span>
                             {[whiteIndex, blackIndex].map((index) => {
                               const san = moves[index];
                               if (san === undefined) return <span key={index} aria-hidden="true" />;
@@ -775,7 +774,7 @@ export default function AnalysePage() {
                                   aria-label={`Zug ${moveNumber}${index === whiteIndex ? " Weiß" : " Schwarz"}: ${san}`}
                                   aria-current={selected ? "step" : undefined}
                                   onClick={() => navigateToMove(index + 1)}
-                                  className={`flex h-full min-w-0 items-center rounded px-2 text-left font-mono text-base ${selected ? "bg-[#d4af37]/15 text-[#f0d978]" : "text-neutral-300 hover:bg-white/5"}`}
+                                  className={`flex h-full min-w-0 items-center rounded px-2 text-left font-mono text-base ${selected ? "bg-[#76521f] text-[#fff8e9]" : "text-[#38291b] hover:bg-[#c9ad7d]/60"}`}
                                 >
                                   <span className="truncate">{san}</span>
                                 </button>
