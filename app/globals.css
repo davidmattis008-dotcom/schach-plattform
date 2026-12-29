@@ -2340,13 +2340,20 @@ input[type="date"], input[type="time"], input[type="datetime-local"] { accent-co
 
 @media (min-width: 768px) {
   .analysis-detail-board {
-    width: min(42rem, calc(100dvh - 25rem));
-    height: min(42rem, calc(100dvh - 25rem));
+    width: min(42rem, calc(100dvh - 16rem), calc((100vw - 20rem) * 0.8));
+    height: min(42rem, calc(100dvh - 16rem), calc((100vw - 20rem) * 0.8));
   }
 
   .analysis-start-board {
-    width: min(42rem, calc(100dvh - 27rem));
-    height: min(42rem, calc(100dvh - 27rem));
+    width: min(42rem, calc(100dvh - 20rem), calc(100vw - 20rem));
+    height: min(42rem, calc(100dvh - 20rem), calc(100vw - 20rem));
+  }
+}
+
+@media (min-width: 1024px) {
+  .analysis-detail-board {
+    width: min(42rem, calc(100dvh - 16rem), calc(100vw - 39.5rem));
+    height: min(42rem, calc(100dvh - 16rem), calc(100vw - 39.5rem));
   }
 }
 .chessboard-coordinate {
