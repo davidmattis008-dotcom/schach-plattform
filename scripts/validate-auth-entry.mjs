@@ -38,7 +38,7 @@ assert.match(login, /role="alert"/);
 assert.doesNotMatch(registration, /Wähle zuerst deinen CHESSCAGE-Benutzernamen|Andere Anmeldemöglichkeiten/);
 for (const page of [login, registration]) {
   assert.match(page, /max-w-sm/);
-  assert.match(page, /bg-\[#090b0e\]\/80/);
+  assert.match(page, /parchment-paper/);
 }
 assert.match(authMethods, /Mit E-Mail fortfahren/);
 assert.match(registration, /register-email/);

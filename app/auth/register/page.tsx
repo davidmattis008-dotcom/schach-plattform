@@ -54,11 +54,11 @@ export default function RegisterPage() {
           <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 rounded-lg object-cover" />
           Zu CHESSCAGE
         </Link>
-        <section className="rounded-2xl border border-white/10 bg-[#090b0e]/80 p-5 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-6">
+        <section className="parchment-paper rounded-2xl border p-5 shadow-2xl shadow-black/25 sm:p-6">
           <h1 className="text-2xl font-semibold tracking-tight">Account erstellen</h1>
           <form onSubmit={handleRegister} className="mt-5 space-y-4">
             <div>
-              <label htmlFor="register-email" className="mb-2 block text-sm font-medium text-slate-200">E-Mail</label>
+              <label htmlFor="register-email" className="mb-2 block text-sm font-medium text-[#493722]">E-Mail</label>
               <input
                 id="register-email"
                 type="email"
@@ -66,12 +66,12 @@ export default function RegisterPage() {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 required
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-[#d4af37]"
+                className="w-full rounded-lg border border-[#9a7c54] bg-[#f7efd9] px-4 py-3 text-[#38291b] outline-none transition placeholder:text-[#806b50] focus:border-[#76521f]"
                 placeholder="deine@email.de"
               />
             </div>
             <div>
-              <label htmlFor="register-password" className="mb-2 block text-sm font-medium text-slate-200">Passwort</label>
+              <label htmlFor="register-password" className="mb-2 block text-sm font-medium text-[#493722]">Passwort</label>
               <input
                 id="register-password"
                 type="password"
@@ -80,7 +80,7 @@ export default function RegisterPage() {
                 onChange={(event) => setPassword(event.target.value)}
                 required
                 minLength={6}
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-[#d4af37]"
+                className="w-full rounded-lg border border-[#9a7c54] bg-[#f7efd9] px-4 py-3 text-[#38291b] outline-none transition placeholder:text-[#806b50] focus:border-[#76521f]"
                 placeholder="Mindestens 6 Zeichen"
               />
             </div>
@@ -88,10 +88,10 @@ export default function RegisterPage() {
               {loading ? "Erstelle Account..." : "Account erstellen"}
             </button>
           </form>
-          <div className="my-5 border-t border-slate-800" />
+          <div className="my-5 border-t border-[#745227]/25" />
           <AuthMethodButtons showEmailAction={false} setMessage={setMessage} />
-          <p className="mt-5 border-t border-slate-800 pt-4 text-sm text-slate-400">
-            Schon registriert? <Link href="/login" className="font-medium text-slate-200 underline underline-offset-4 hover:text-[#e5c451]">Einloggen</Link>
+          <p className="mt-5 border-t border-[#745227]/25 pt-4 text-sm text-[#6b5438]">
+            Schon registriert? <Link href="/login" className="font-medium text-[#493722] underline underline-offset-4 hover:text-[#76521f]">Einloggen</Link>
           </p>
           {message && <p role="status" className="mt-6 rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm text-slate-300">{message}</p>}
         </section>

@@ -55,7 +55,7 @@ export function AuthMethodButtons({ onEmailClick, showEmailAction = true, setMes
           type="button"
           disabled={googlePending}
           onClick={onEmailClick}
-          className={`${buttonClass} border border-white/15 bg-white/[0.06] text-white hover:bg-white/[0.11]`}
+          className={`${buttonClass} border border-[#9a7c54] bg-[#f4e8cc] text-[#38291b] hover:bg-[#edddb9]`}
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
             <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.8" />
