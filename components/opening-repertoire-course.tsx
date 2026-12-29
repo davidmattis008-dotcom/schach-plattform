@@ -37,11 +37,11 @@ function OpeningVariantCard({
     <button
       type="button"
       onClick={onSelect}
-      className="rounded-xl border border-slate-800 bg-slate-900/60 p-3 text-left transition hover:border-amber-300/50 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+      className="rounded-xl border border-[#8c6841] bg-[#f6e8ca] p-3 text-left transition hover:border-[#5e3b1c] hover:bg-[#efddb8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e3b1c]"
     >
-      <MiniChessboard fen={fen} label={`${opening.name}: ${variant.name}`} />
-      <span className="mt-2 block truncate text-sm font-semibold text-white">{variant.name}</span>
-      <span className="mt-1 block truncate text-xs text-slate-400">
+      <MiniChessboard fen={fen} label={`${opening.name}: ${variant.name}`} responsiveSize={false} />
+      <span className="mt-2 block truncate text-sm font-semibold text-[#342315]">{variant.name}</span>
+      <span className="mt-1 block truncate text-xs text-[#634a2e]">
         {opening.name}{variant.eco ? ` · ${variant.eco}` : ""}
       </span>
     </button>
@@ -305,9 +305,9 @@ export function OpeningRepertoireCourse() {
   return (
     <main className="min-h-screen bg-slate-950 px-3 py-4 text-slate-100 sm:px-6 sm:py-6">
       <div className="mx-auto max-w-6xl">
-        <Link href="/lernen" className="text-sm text-slate-400 underline underline-offset-4 hover:text-white">← Lernpfad</Link>
+        <Link href="/lernen" className="text-sm text-[#60482e] underline underline-offset-4 hover:text-[#321e0c]">← Lernpfad</Link>
         <header className="mt-4">
-          <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Eröffnungen</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-[#342315] sm:text-3xl">Eröffnungen</h1>
         </header>
 
         {view === "catalog" ? (
@@ -328,13 +328,13 @@ export function OpeningRepertoireCourse() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Eröffnung oder Variante suchen"
-                className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/30"
+                className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/30"
               />
               <button type="submit" className="rounded-lg bg-amber-300 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-200">Suchen</button>
             </form>
-            <p className="mt-3 text-xs text-slate-400">Kuratierte Einstiege stehen zuerst, danach benannte ECO-Varianten. Eine verlässliche Rangliste nach Beliebtheit oder Spielstärke ist in den Daten nicht enthalten.</p>
+            <p className="mt-3 text-xs text-[#60482e]">Kuratierte Einstiege stehen zuerst, danach benannte ECO-Varianten. Eine verlässliche Rangliste nach Beliebtheit oder Spielstärke ist in den Daten nicht enthalten.</p>
             <section aria-label="Eröffnungsmagazin" className="mt-4">
-              <h2 className="mb-3 text-lg font-semibold text-white">{submittedSearch ? `Suchergebnisse (${filteredVariants.length})` : "Eröffnungsmagazin"}</h2>
+              <h2 className="mb-3 text-lg font-semibold text-[#342315]">{submittedSearch ? `Suchergebnisse (${filteredVariants.length})` : "Eröffnungsmagazin"}</h2>
               {visibleVariants.length ? (
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                   {visibleVariants.map(({ opening, variant }) => (
@@ -346,13 +346,13 @@ export function OpeningRepertoireCourse() {
                     />
                   ))}
                 </div>
-              ) : <p className="rounded-lg border border-slate-800 bg-slate-900/50 p-4 text-sm text-slate-400">Keine passende Eröffnung gefunden.</p>}
-              {filteredVariants.length > visibleVariants.length && <button type="button" onClick={() => setVisibleVariantCount((count) => count + 48)} className="mt-4 w-full rounded-lg border border-slate-700 px-3 py-2 text-sm text-amber-200 hover:bg-slate-900">Weitere Varianten anzeigen ({filteredVariants.length - visibleVariants.length})</button>}
+              ) : <p className="rounded-lg border border-[#8c6841] bg-[#f6e8ca] p-4 text-sm text-[#60482e]">Keine passende Eröffnung gefunden.</p>}
+              {filteredVariants.length > visibleVariants.length && <button type="button" onClick={() => setVisibleVariantCount((count) => count + 48)} className="mt-4 w-full rounded-lg border border-[#8c6841] px-3 py-2 text-sm text-[#503419] hover:bg-[#efddb8]">Weitere Varianten anzeigen ({filteredVariants.length - visibleVariants.length})</button>}
             </section>
           </>
         ) : (
           <section aria-label="Ausgewählte Eröffnung lernen" className="mt-3">
-            <button type="button" onClick={() => setView("catalog")} className="mb-3 text-sm text-amber-200 underline underline-offset-4 hover:text-amber-100">← Zur Eröffnungsübersicht</button>
+            <button type="button" onClick={() => setView("catalog")} className="mb-3 text-sm text-[#503419] underline underline-offset-4 hover:text-[#321e0c]">← Zur Eröffnungsübersicht</button>
             {!ready ? <p role="status" className="text-sm text-slate-400">Dein Lernfortschritt wird geladen …</p> : (
               <>
                 <div className="mb-2 flex flex-wrap items-end gap-2 rounded-lg border border-slate-800 bg-slate-900/50 p-2">
@@ -378,10 +378,10 @@ export function OpeningRepertoireCourse() {
           </section>
         )}
 
-        <section aria-label="Eröffnungsfortschritt" className="mt-3 rounded-lg border border-slate-800 bg-slate-900/50 p-3">
+        <section aria-label="Eröffnungsfortschritt" className="mt-3 rounded-lg border border-[#8c6841] bg-[#f6e8ca] p-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-slate-300"><strong className="text-white">{completedCount}/{totalVariants * 2}</strong> gelernt</p>
-            <span className="text-sm font-semibold tabular-nums text-amber-200">{ready ? Math.round(completedCount / (totalVariants * 2) * 100) : 0}%</span>
+            <p className="text-sm text-[#60482e]"><strong className="text-[#342315]">{completedCount}/{totalVariants * 2}</strong> gelernt</p>
+            <span className="text-sm font-semibold tabular-nums text-[#503419]">{ready ? Math.round(completedCount / (totalVariants * 2) * 100) : 0}%</span>
           </div>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-neutral-800" role="progressbar" aria-label="Eröffnungsvarianten und Farben gelernt" aria-valuemin={0} aria-valuemax={totalVariants * 2} aria-valuenow={completedCount}>
             <div className="h-full bg-amber-300 transition-[width]" style={{ width: `${completedCount / (totalVariants * 2) * 100}%` }} />

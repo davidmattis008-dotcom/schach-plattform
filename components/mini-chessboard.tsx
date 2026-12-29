@@ -10,6 +10,7 @@ type Props = {
   targets?: string[];
   orientation?: "white" | "black";
   variant?: "standard" | "tactics";
+  responsiveSize?: boolean;
   animationMove?: { from: string; to: string; id: number } | null;
 };
 
@@ -23,6 +24,7 @@ export function MiniChessboard({
   targets = [],
   orientation = "white",
   variant = "standard",
+  responsiveSize = true,
   animationMove = null,
 }: Props) {
   const boardRef = useRef<HTMLDivElement>(null);
@@ -72,7 +74,7 @@ export function MiniChessboard({
       ref={boardRef}
       role={onSquareClick ? "grid" : "img"}
       aria-label={label ?? "Schachbrett"}
-      className="chessboard-frame chessboard-responsive-size grid aspect-square w-full grid-cols-8 overflow-hidden shadow-xl shadow-black/20"
+      className={`chessboard-frame ${responsiveSize ? "chessboard-responsive-size" : ""} grid aspect-square w-full grid-cols-8 overflow-hidden shadow-xl shadow-black/20`}
     >
       {rows.flatMap((rank, row) => rank.map((piece, col) => {
         const rankNumber = orientation === "black" ? row + 1 : 8 - row;
