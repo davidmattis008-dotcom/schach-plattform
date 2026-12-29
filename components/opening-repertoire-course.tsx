@@ -13,7 +13,40 @@ type Mode = "learn" | "replay" | null;
 type LearnerColor = "w" | "b";
 const openingDatabase = openingDatabaseData as Opening[];
 const allOpenings = [...openingRepertoire, ...openingDatabase];
+const catalogVariants = allOpenings.flatMap((opening) => opening.variants.map((variant) => ({ opening, variant })));
 const openingProgressKey = (variantId: string, color: LearnerColor) => `${variantId}:${color}`;
+
+function positionAfter(moves: string[]) {
+  const game = new Chess();
+  for (const move of moves) game.move(move);
+  return game.fen();
+}
+
+function OpeningVariantCard({
+  opening,
+  variant,
+  onSelect,
+}: {
+  opening: Opening;
+  variant: OpeningVariant;
+  onSelect: () => void;
+}) {
+  const fen = useMemo(() => positionAfter(variant.moves), [variant.moves]);
+
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      className="rounded-xl border border-slate-800 bg-slate-900/60 p-3 text-left transition hover:border-amber-300/50 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+    >
+      <MiniChessboard fen={fen} label={`${opening.name}: ${variant.name}`} />
+      <span className="mt-2 block truncate text-sm font-semibold text-white">{variant.name}</span>
+      <span className="mt-1 block truncate text-xs text-slate-400">
+        {opening.name}{variant.eco ? ` · ${variant.eco}` : ""}
+      </span>
+    </button>
+  );
+}
 
 function describeMove(game: Chess, move: ReturnType<Chess["move"]>) {
   const side = move.color === "w" ? "Weiß" : "Schwarz";
@@ -186,26 +219,29 @@ function OpeningWorkspace({
 
 export function OpeningRepertoireCourse() {
   const [search, setSearch] = useState("");
+  const [submittedSearch, setSubmittedSearch] = useState("");
   const [openingId, setOpeningId] = useState(openingRepertoire[0].id);
   const [variantId, setVariantId] = useState(openingRepertoire[0].variants[0].id);
   const [learnerColor, setLearnerColor] = useState<LearnerColor>("w");
-  const [visibleOpeningCount, setVisibleOpeningCount] = useState(20);
+  const [visibleVariantCount, setVisibleVariantCount] = useState(48);
   const [completed, setCompleted] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
-  const query = search.trim().toLocaleLowerCase("de");
-  const filteredOpenings = useMemo(() => allOpenings.filter((opening) => (
+  const [view, setView] = useState<"catalog" | "learn">("catalog");
+  const query = submittedSearch.toLocaleLowerCase("de");
+  const filteredVariants = useMemo(() => catalogVariants.filter(({ opening, variant }) => (
     !query || [
       opening.name,
       opening.side,
       opening.idea,
-      ...opening.variants.flatMap((variant) => [variant.name, variant.description, variant.eco ?? ""]),
+      variant.name,
+      variant.description,
+      variant.eco ?? "",
     ].some((text) => text.toLocaleLowerCase("de").includes(query))
   )), [query]);
+  const visibleVariants = filteredVariants.slice(0, visibleVariantCount);
   const selectedOpening = allOpenings.find((opening) => opening.id === openingId) ?? openingRepertoire[0];
   const selectedVariant = selectedOpening.variants.find((variant) => variant.id === variantId) ?? selectedOpening.variants[0];
   const totalVariants = allOpenings.reduce((total, opening) => total + opening.variants.length, 0);
-  const visibleOpenings = query ? filteredOpenings.slice(0, visibleOpeningCount) : [];
-  const hasMoreOpenings = query.length > 0 && filteredOpenings.length > visibleOpenings.length;
   const selectedDone = completed.includes(openingProgressKey(selectedVariant.id, learnerColor));
 
   useEffect(() => {
@@ -248,10 +284,11 @@ export function OpeningRepertoireCourse() {
     }
   }, [completed, ready]);
 
-  function selectOpening(opening: Opening) {
+  function openVariant(opening: Opening, variant: OpeningVariant) {
     setOpeningId(opening.id);
-    setVariantId(opening.variants[0].id);
+    setVariantId(variant.id);
     setLearnerColor(opening.side === "Schwarz" ? "b" : "w");
+    setView("learn");
   }
 
   function selectVariant(opening: Opening, variant: OpeningVariant) {
@@ -273,29 +310,73 @@ export function OpeningRepertoireCourse() {
           <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Eröffnungen</h1>
         </header>
 
-        <section aria-label="Eröffnungen durchsuchen" className="relative mt-3">
-          <label htmlFor="opening-search" className="sr-only">Eröffnungen und Varianten suchen</label>
-          <input
-            id="opening-search"
-            type="search"
-            value={search}
-            onChange={(event) => { setSearch(event.target.value); setVisibleOpeningCount(20); }}
-            placeholder="Eröffnung suchen"
-            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/30"
-          />
-          {query && <div className="absolute z-20 mt-2 max-h-80 w-full overflow-y-auto rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-2xl" aria-label="Suchergebnisse">
-            {visibleOpenings.length ? visibleOpenings.map((opening) => (
-              <button key={opening.id} type="button" onClick={() => { selectOpening(opening); setSearch(""); }} className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left hover:bg-slate-800 focus-visible:bg-slate-800 focus-visible:outline-none">
-                <span className="min-w-0">
-                  <span className="block truncate text-sm font-medium text-white">{opening.name}</span>
-                  <span className="mt-0.5 block truncate text-xs text-slate-400">{opening.idea}</span>
-                </span>
-                <span className="shrink-0 text-xs text-amber-200">{opening.variants.length} Varianten</span>
-              </button>
-            )) : <p className="px-3 py-4 text-sm text-slate-400">Keine passende Eröffnung gefunden.</p>}
-            {hasMoreOpenings && <button type="button" onClick={() => setVisibleOpeningCount((count) => count + 20)} className="w-full border-t border-slate-800 px-3 py-3 text-sm text-amber-200 hover:bg-slate-800">Weitere Treffer anzeigen ({filteredOpenings.length - visibleOpenings.length})</button>}
-          </div>}
-        </section>
+        {view === "catalog" ? (
+          <>
+            <form
+              aria-label="Eröffnungen durchsuchen"
+              onSubmit={(event) => {
+                event.preventDefault();
+                setSubmittedSearch(search.trim());
+                setVisibleVariantCount(48);
+              }}
+              className="mt-3 flex gap-2"
+            >
+              <label htmlFor="opening-search" className="sr-only">Eröffnungen und Varianten suchen</label>
+              <input
+                id="opening-search"
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Eröffnung oder Variante suchen"
+                className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/30"
+              />
+              <button type="submit" className="rounded-lg bg-amber-300 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-200">Suchen</button>
+            </form>
+            <p className="mt-3 text-xs text-slate-400">Kuratierte Einstiege stehen zuerst, danach benannte ECO-Varianten. Eine verlässliche Rangliste nach Beliebtheit oder Spielstärke ist in den Daten nicht enthalten.</p>
+            <section aria-label="Eröffnungsmagazin" className="mt-4">
+              <h2 className="mb-3 text-lg font-semibold text-white">{submittedSearch ? `Suchergebnisse (${filteredVariants.length})` : "Eröffnungsmagazin"}</h2>
+              {visibleVariants.length ? (
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                  {visibleVariants.map(({ opening, variant }) => (
+                    <OpeningVariantCard
+                      key={variant.id}
+                      opening={opening}
+                      variant={variant}
+                      onSelect={() => openVariant(opening, variant)}
+                    />
+                  ))}
+                </div>
+              ) : <p className="rounded-lg border border-slate-800 bg-slate-900/50 p-4 text-sm text-slate-400">Keine passende Eröffnung gefunden.</p>}
+              {filteredVariants.length > visibleVariants.length && <button type="button" onClick={() => setVisibleVariantCount((count) => count + 48)} className="mt-4 w-full rounded-lg border border-slate-700 px-3 py-2 text-sm text-amber-200 hover:bg-slate-900">Weitere Varianten anzeigen ({filteredVariants.length - visibleVariants.length})</button>}
+            </section>
+          </>
+        ) : (
+          <section aria-label="Ausgewählte Eröffnung lernen" className="mt-3">
+            <button type="button" onClick={() => setView("catalog")} className="mb-3 text-sm text-amber-200 underline underline-offset-4 hover:text-amber-100">← Zur Eröffnungsübersicht</button>
+            {!ready ? <p role="status" className="text-sm text-slate-400">Dein Lernfortschritt wird geladen …</p> : (
+              <>
+                <div className="mb-2 flex flex-wrap items-end gap-2 rounded-lg border border-slate-800 bg-slate-900/50 p-2">
+                  <label className="min-w-0 flex-1 text-xs text-slate-300">{selectedOpening.name}
+                    <select value={selectedVariant.id} onChange={(event) => selectVariant(selectedOpening, selectedOpening.variants.find((variant) => variant.id === event.target.value) ?? selectedVariant)} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white">
+                      {selectedOpening.variants.map((variant) => <option key={variant.id} value={variant.id}>{variant.eco ? `${variant.eco} · ` : ""}{variant.name}</option>)}
+                    </select>
+                  </label>
+                  <div className="flex gap-2">
+                    {(["w", "b"] as const).map((color) => <button key={color} type="button" onClick={() => setLearnerColor(color)} aria-pressed={learnerColor === color} className={`rounded-lg border px-3 py-2 text-sm ${learnerColor === color ? "border-amber-300/50 bg-amber-300/10 text-amber-100" : "border-slate-700 text-slate-400"}`}>{color === "w" ? "Weiß" : "Schwarz"}</button>)}
+                  </div>
+                </div>
+                <OpeningWorkspace
+                  key={`${selectedVariant.id}:${learnerColor}`}
+                  opening={selectedOpening}
+                  variant={selectedVariant}
+                  learnerColor={learnerColor}
+                  completed={selectedDone}
+                  onComplete={() => markCompleted(openingProgressKey(selectedVariant.id, learnerColor))}
+                />
+              </>
+            )}
+          </section>
+        )}
 
         <section aria-label="Eröffnungsfortschritt" className="mt-3 rounded-lg border border-slate-800 bg-slate-900/50 p-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -307,32 +388,6 @@ export function OpeningRepertoireCourse() {
           </div>
         </section>
 
-        <section aria-label="Ausgewählte Eröffnung lernen" className="mt-3">
-          {!ready ? <p role="status" className="text-sm text-slate-400">Dein Lernfortschritt wird geladen …</p> : (
-            <>
-              <div className="mb-2 flex flex-wrap items-end gap-2 rounded-lg border border-slate-800 bg-slate-900/50 p-2">
-                <label className="min-w-0 flex-1 text-xs text-slate-300">{selectedOpening.name}
-                  <select value={selectedVariant.id} onChange={(event) => selectVariant(selectedOpening, selectedOpening.variants.find((variant) => variant.id === event.target.value) ?? selectedVariant)} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white">
-                    {selectedOpening.variants.map((variant) => <option key={variant.id} value={variant.id}>{variant.eco ? `${variant.eco} · ` : ""}{variant.name}</option>)}
-                  </select>
-                </label>
-                <div>
-                  <div className="flex gap-2">
-                    {(["w", "b"] as const).map((color) => <button key={color} type="button" onClick={() => setLearnerColor(color)} aria-pressed={learnerColor === color} className={`rounded-lg border px-3 py-2 text-sm ${learnerColor === color ? "border-amber-300/50 bg-amber-300/10 text-amber-100" : "border-slate-700 text-slate-400"}`}>{color === "w" ? "Weiß" : "Schwarz"}</button>)}
-                  </div>
-                </div>
-              </div>
-              <OpeningWorkspace
-                key={`${selectedVariant.id}:${learnerColor}`}
-                opening={selectedOpening}
-                variant={selectedVariant}
-                learnerColor={learnerColor}
-                completed={selectedDone}
-                onComplete={() => markCompleted(openingProgressKey(selectedVariant.id, learnerColor))}
-              />
-            </>
-          )}
-        </section>
       </div>
     </main>
   );
