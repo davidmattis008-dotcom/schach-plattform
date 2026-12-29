@@ -135,7 +135,10 @@ export function estimatePlayerRatings(
   const playerMoves = moves.filter((move) => move.color === color);
   const averageLoss = playerMoves.length === 0
     ? 0
-    : playerMoves.reduce((total, move) => total + Math.max(0, Math.min(move.centipawnLoss, 1000)), 0) / playerMoves.length;
+    : playerMoves.reduce(
+      (total, move) => total + Math.max(0, Math.min(move.centipawnLoss, 1000)),
+      0,
+    ) / playerMoves.length;
   const sampleWeight = playerMoves.length / (playerMoves.length + 24);
   const shrinkEstimate = (prior: number, baseline: number, slope: number) => {
     const engineEstimate = Math.max(400, Math.min(2800, baseline - slope * Math.log1p(averageLoss / 25)));
@@ -143,8 +146,8 @@ export function estimatePlayerRatings(
   };
 
   return {
-    dwz: shrinkEstimate(1200, 2400, 300),
-    fideElo: shrinkEstimate(1250, 2450, 310),
+    dwz: shrinkEstimate(1200, 2400, 600),
+    fideElo: shrinkEstimate(1250, 2450, 620),
     confidence: playerMoves.length < 20 ? "Sehr unsicher" : "Unsicher",
   };
 }
