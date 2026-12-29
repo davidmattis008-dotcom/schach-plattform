@@ -5,8 +5,8 @@ type SettingsIcon = "sound" | "notifications";
 
 function PlannedSettingsRow({ icon, title }: { icon: SettingsIcon; title: string }) {
   return (
-    <div aria-disabled="true" className="flex cursor-default items-center gap-3 border-b border-zinc-800 py-4">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5 shrink-0 text-white">
+    <div aria-disabled="true" className="flex cursor-default items-center gap-3 border-b border-[#76521f]/30 py-4">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5 shrink-0 text-[#76521f]">
         {icon === "sound" ? (
           <>
             <path d="M3 9v6h4l6 4V5L7 9H3Z" fill="currentColor" />
@@ -20,7 +20,7 @@ function PlannedSettingsRow({ icon, title }: { icon: SettingsIcon; title: string
           </>
         )}
       </svg>
-      <span className="flex-1 text-sm font-medium text-white">{title}</span>
+      <span className="flex-1 text-sm font-medium text-[#38291b]">{title}</span>
     </div>
   );
 }
@@ -30,13 +30,13 @@ export default function SettingsPage() {
     <SettingsPageFrame title="Einstellungen" backHref="/" backLabel="Zur Startseite" showBack={false}>
       <Link
         href="/einstellungen/konto"
-        className="flex items-center gap-3 border-b border-zinc-800 py-4 text-sm font-medium text-white transition hover:border-zinc-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
+        className="flex items-center gap-3 border-b border-[#76521f]/30 py-4 text-sm font-medium text-[#38291b] transition hover:border-[#76521f]/65 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#76521f]"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-          <path d="M7 10V7a5 5 0 0 1 10 0v3" stroke="#cbd5e1" strokeWidth="2" strokeLinecap="round" />
-          <rect x="4" y="10" width="16" height="12" rx="2.5" fill="#fcd34d" />
-          <circle cx="12" cy="15" r="1.5" fill="#713f12" />
-          <path d="M12 16.5v2" stroke="#713f12" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M7 10V7a5 5 0 0 1 10 0v3" stroke="#76521f" strokeWidth="2" strokeLinecap="round" />
+          <rect x="4" y="10" width="16" height="12" rx="2.5" fill="#a8792d" />
+          <circle cx="12" cy="15" r="1.5" fill="#fff8e9" />
+          <path d="M12 16.5v2" stroke="#fff8e9" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
         Konto
       </Link>

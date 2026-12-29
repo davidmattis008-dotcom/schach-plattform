@@ -152,31 +152,31 @@ export function PlayerProfileView({ requestedUsername }: { requestedUsername?: s
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 px-4 py-8 text-white sm:px-8 sm:py-12">
+    <main className="min-h-screen bg-transparent px-4 py-8 text-[#38291b] sm:px-8 sm:py-12">
       <div className="mx-auto max-w-3xl">
         <header className="flex items-center justify-between gap-4">
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Profil</h1>
           {profile && !loading && viewerId && viewerId !== profile.id && relationshipStatus === "friend" && (
-            <button type="button" onClick={() => void removeFriend()} disabled={removingFriend} className="text-xs text-neutral-400 transition-colors hover:text-neutral-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-neutral-400 disabled:opacity-50">
+            <button type="button" onClick={() => void removeFriend()} disabled={removingFriend} className="text-xs text-[#76521f] transition-colors hover:text-[#38291b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#76521f] disabled:opacity-50">
               {removingFriend ? "Wird entfernt …" : "Freund entfernen"}
             </button>
           )}
         </header>
 
-        {loading && <p role="status" className="mt-7 text-sm text-neutral-400">Profil wird geladen …</p>}
+        {loading && <p role="status" className="mt-7 text-sm text-[#59452f]">Profil wird geladen …</p>}
         {profile && !loading && (
           <section className="mt-7">
             <ProfileEditor profile={profile} editable={viewerId === profile.id && !requestedUsername} onProfileSaved={handleOwnProfileSaved} />
             {viewerId && viewerId !== profile.id && (
               <>
                 {relationshipStatus !== "friend" && <div className="mt-6 flex flex-wrap items-center gap-3">
-                  {relationshipStatus === "checking" && <span role="status" className="text-sm text-slate-400">Freundschaftsstatus wird geprüft …</span>}
+                  {relationshipStatus === "checking" && <span role="status" className="text-sm text-[#59452f]">Freundschaftsstatus wird geprüft …</span>}
                   {relationshipStatus === "none" && <button type="button" onClick={() => void addFriend()} disabled={addingFriend} className="rounded-lg border border-white/15 bg-neutral-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700 disabled:opacity-50">{addingFriend ? "Wird gesendet …" : "Als Freund hinzufügen"}</button>}
-                  {relationshipStatus === "outgoing" && <span className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300">Anfrage ausstehend</span>}
-                  {relationshipStatus === "incoming" && <span className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300">Freundschaftsanfrage erhalten</span>}
-                  {relationshipStatus === "unavailable" && <span role="status" className="text-sm text-slate-400">Freundschaftsstatus konnte nicht geladen werden.</span>}
+                  {relationshipStatus === "outgoing" && <span className="rounded-lg border border-[#76521f]/40 px-4 py-2 text-sm text-[#59452f]">Anfrage ausstehend</span>}
+                  {relationshipStatus === "incoming" && <span className="rounded-lg border border-[#76521f]/40 px-4 py-2 text-sm text-[#59452f]">Freundschaftsanfrage erhalten</span>}
+                  {relationshipStatus === "unavailable" && <span role="status" className="text-sm text-[#59452f]">Freundschaftsstatus konnte nicht geladen werden.</span>}
                 </div>}
-                {friendMessage && <p role="status" className="mt-3 text-sm text-slate-300">{friendMessage}</p>}
+                {friendMessage && <p role="status" className="mt-3 text-sm text-[#59452f]">{friendMessage}</p>}
               </>
             )}
           </section>
@@ -184,7 +184,7 @@ export function PlayerProfileView({ requestedUsername }: { requestedUsername?: s
 
         {message && !loading && !profile && (
           <div className="mt-7">
-            <p className="text-sm text-slate-300">{message}</p>
+            <p className="text-sm text-[#59452f]">{message}</p>
             {message.includes("Benutzernamen") && <Link href="/profile/setup" className="mt-3 inline-flex rounded-lg border border-white/15 bg-neutral-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700">Profil einrichten</Link>}
           </div>
         )}

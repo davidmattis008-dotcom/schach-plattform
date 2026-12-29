@@ -6,7 +6,7 @@ export const settingsInputClassName =
 export const settingsButtonClassName =
   "rounded-lg bg-amber-300 px-4 py-2.5 text-sm font-semibold text-black transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-50";
 export const settingsQuietButtonClassName =
-  "rounded-lg border border-zinc-700 px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-900 disabled:cursor-not-allowed disabled:opacity-50";
+  "rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm font-medium text-zinc-100 transition hover:border-zinc-500 hover:bg-zinc-900 disabled:cursor-not-allowed disabled:opacity-50";
 
 export function SettingsPageFrame({
   title,
@@ -22,15 +22,15 @@ export function SettingsPageFrame({
   children: ReactNode;
 }) {
   return (
-    <main className="min-h-screen bg-black px-5 py-8 pb-24 text-zinc-100 sm:px-8">
+    <main className="min-h-screen bg-transparent px-5 py-8 pb-24 text-[#38291b] sm:px-8">
       <div className="mx-auto max-w-2xl">
         {showBack && (
-          <Link href={backHref} className="inline-flex items-center gap-2 text-sm text-zinc-400 transition hover:text-white">
+          <Link href={backHref} className="inline-flex items-center gap-2 text-sm text-[#76521f] transition hover:text-[#38291b]">
             <span aria-hidden="true">←</span>
             {backLabel}
           </Link>
         )}
-        <h1 className={`${showBack ? "mt-7" : ""} text-3xl font-semibold tracking-tight text-white`}>{title}</h1>
+        <h1 className={`${showBack ? "mt-7" : ""} text-3xl font-semibold tracking-tight text-[#38291b]`}>{title}</h1>
         <div className="mt-6">{children}</div>
       </div>
     </main>
@@ -49,11 +49,11 @@ export function SettingsRow({
   return (
     <Link
       href={href}
-      className="flex items-center justify-between gap-5 border-b border-zinc-800 py-4 transition hover:border-zinc-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
+      className="flex items-center justify-between gap-5 border-b border-[#76521f]/30 py-4 transition hover:border-[#76521f]/65 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#76521f]"
     >
       <span className="min-w-0">
-        <span className="block text-sm font-medium text-white">{title}</span>
-        {description && <span className="mt-1 block text-sm text-zinc-400">{description}</span>}
+        <span className="block text-sm font-medium text-[#38291b]">{title}</span>
+        {description && <span className="mt-1 block text-sm text-[#59452f]">{description}</span>}
       </span>
     </Link>
   );

@@ -349,7 +349,7 @@ export function ProfileEditor({ profile, editable, onProfileSaved }: ProfileEdit
 
   return (
     <>
-      <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]" aria-label="Profilangaben">
+      <ul className="divide-y divide-[#76521f]/20 border-y border-[#76521f]/30" aria-label="Profilangaben">
         {fields.map(({ key, label }, index) => {
           const row = (
             <>
@@ -362,25 +362,25 @@ export function ProfileEditor({ profile, editable, onProfileSaved }: ProfileEdit
                 />
               )}
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium text-neutral-100">{label}</span>
-                <span className="mt-1 block line-clamp-2 break-words text-sm text-neutral-400">
+                <span className="block text-sm font-medium text-[#38291b]">{label}</span>
+                <span className="mt-1 block line-clamp-2 break-words text-sm text-[#59452f]">
                   {fieldSummary(profile, key)}
                 </span>
               </span>
-              {editable && <span aria-hidden="true" className="text-xl text-neutral-500 transition group-hover:translate-x-1 group-hover:text-amber-200">›</span>}
+              {editable && <span aria-hidden="true" className="text-xl text-[#76521f] transition group-hover:translate-x-1 group-hover:text-[#38291b]">›</span>}
             </>
           );
 
           return (
             <li key={key} className="dashboard-enter" style={{ animationDelay: `${index * 35}ms` }}>
               {editable
-                ? <button type="button" onClick={() => openField(key)} className="group flex w-full items-center gap-4 px-3 py-4 text-left transition-colors hover:bg-white/[0.035] focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300/70">{row}</button>
+                ? <button type="button" onClick={() => openField(key)} className="group flex w-full items-center gap-4 px-3 py-4 text-left transition-colors hover:bg-[#76521f]/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#76521f]">{row}</button>
                 : <div className="flex items-center gap-4 px-3 py-4">{row}</div>}
             </li>
           );
         })}
       </ul>
-      {message && !activeField && <p role="status" className="mt-3 text-sm text-neutral-300">{message}</p>}
+      {message && !activeField && <p role="status" className="mt-3 text-sm text-[#59452f]">{message}</p>}
 
       {editable && (
         <dialog
