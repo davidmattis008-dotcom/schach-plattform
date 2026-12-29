@@ -29,7 +29,6 @@ const mobileIslands = [
 
 export function LearningPathWorld() {
   const [selectedIsland, setSelectedIsland] = useState<number | null>(null);
-  const [castleSlideVersion, setCastleSlideVersion] = useState(0);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -102,8 +101,8 @@ export function LearningPathWorld() {
 
         {selectedIsland !== null && (
           <picture
-            key={`${selectedIsland}-${castleSlideVersion}`}
-            className={`learning-world-screen__zoom${isCastleSelected ? " learning-world-screen__zoom--castle" : ""}${isCastleSelected && castleSlideVersion ? " is-sliding" : ""}`}
+            key={selectedIsland}
+            className={`learning-world-screen__zoom${isCastleSelected ? " learning-world-screen__zoom--castle" : ""}`}
             style={zoomStyle}
           >
             <source
@@ -149,7 +148,6 @@ export function LearningPathWorld() {
                   } as CSSProperties
                 }
                 onClick={() => {
-                  setCastleSlideVersion(0);
                   setSelectedIsland((current) => current === index ? null : index);
                 }}
               />
@@ -166,17 +164,6 @@ export function LearningPathWorld() {
           </svg>
         </span>
         <div className="learning-world-screen__closed">Geschlossen</div>
-        {isCastleSelected && (
-          <button
-            type="button"
-            data-learning-world-control
-            className="learning-world-screen__enter learning-world-screen__enter--castle"
-            aria-label="Betreten der geschlossenen Schlossinsel"
-            onClick={() => setCastleSlideVersion((version) => version + 1)}
-          >
-            Betreten
-          </button>
-        )}
         <span className="learning-world-screen__rules-number">1</span>
         <span className="learning-world-screen__rules">Regeln</span>
         {selectedIsland !== null && !isCastleSelected && (

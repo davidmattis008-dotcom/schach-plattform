@@ -1643,23 +1643,23 @@ body:has(.learning-world-screen) {
   width: clamp(2rem, 3vw, 2.7rem);
   aspect-ratio: 1;
   place-items: center;
-  border: 2px solid rgb(226 242 250 / 90%);
+  border: 2px solid #fff0a6;
   border-radius: 50%;
-  background: linear-gradient(145deg, #5b6065, #41474c);
-  box-shadow: 0 4px 10px rgb(0 0 0 / 38%), inset 0 1px 3px rgb(255 255 255 / 13%);
+  background: linear-gradient(145deg, #f6d56d, #a96b17);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 45%), inset 0 1px 3px rgb(255 255 255 / 40%);
 }
 
 .learning-world-screen__castle-lock svg {
   width: 52%;
-  color: #f8fafc;
+  color: #fff8d6;
 }
 
 .learning-world-screen__closed {
   top: 19%;
   left: 50%;
-  border: 1px solid rgb(255 255 255 / 55%);
+  border: 1px solid #ffe08a;
   border-radius: 999px;
-  background: rgb(30 41 59 / 78%);
+  background: linear-gradient(145deg, rgb(142 86 21 / 95%), rgb(82 45 12 / 94%));
   padding: .35rem .85rem;
   font-size: clamp(.85rem, 1.5vw, 1.15rem);
   font-weight: 800;
@@ -2320,24 +2320,33 @@ input[type="date"], input[type="time"], input[type="datetime-local"] { accent-co
 
 @media (max-width: 767px) {
   .analysis-detail-main {
-    height: calc(100dvh - 9rem - env(safe-area-inset-bottom, 0px));
-    min-height: 0;
+    min-height: calc(100dvh - 9rem - env(safe-area-inset-bottom, 0px));
   }
 
   .analysis-detail-shell {
-    height: 100%;
-    min-height: 0;
+    min-height: 100%;
   }
 
   .analysis-detail-section {
     flex: 1 1 auto;
-    min-height: 0;
     gap: 0.25rem;
   }
 
   .analysis-detail-board {
-    width: min(calc(100vw - 3rem), max(14rem, calc(100dvh - 34rem)));
-    height: min(calc(100vw - 3rem), max(14rem, calc(100dvh - 34rem)));
+    width: min(calc(100vw - 1.25rem), 36rem, calc(100dvh - 23rem));
+    height: min(calc(100vw - 1.25rem), 36rem, calc(100dvh - 23rem));
+  }
+}
+
+@media (min-width: 768px) {
+  .analysis-detail-board {
+    width: min(42rem, calc(100dvh - 25rem));
+    height: min(42rem, calc(100dvh - 25rem));
+  }
+
+  .analysis-start-board {
+    width: min(42rem, calc(100dvh - 27rem));
+    height: min(42rem, calc(100dvh - 27rem));
   }
 }
 .chessboard-coordinate {

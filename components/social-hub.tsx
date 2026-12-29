@@ -284,16 +284,16 @@ export function SocialHub() {
                   ];
                   return (
                     <li key={friend.id}>
-                      <Link href={`/profile/${encodeURIComponent(friend.username)}`} className="parchment-paper friend-list-card group -mx-2 flex items-center gap-3 rounded-xl px-2 py-3 text-neutral-900 transition-colors hover:bg-[#dfcca6]">
+                      <Link href={`/profile/${encodeURIComponent(friend.username)}`} className="parchment-paper friend-list-card group -mx-2 flex h-24 items-center gap-3 rounded-xl px-2 py-3 text-neutral-900 transition-colors hover:bg-[#dfcca6]">
                         <ProfileAvatarImage userId={friend.id} avatarUrl={friend.avatar_url ?? null} alt="" className="h-11 w-11 shrink-0 rounded-full border border-neutral-500 bg-neutral-900 object-cover" />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-semibold text-neutral-900 transition-colors group-hover:text-black">{friend.username}</span>
-                          <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-neutral-800">
-                            {profileDetails.map((detail) => <span key={detail.key} aria-label={"label" in detail ? detail.label : undefined} title={"label" in detail ? detail.label : undefined}>{detail.value}</span>)}
+                          <span className="mt-1 grid min-w-0 grid-cols-2 gap-x-2 gap-y-0.5 text-[11px] font-semibold text-neutral-800">
+                            {profileDetails.map((detail) => <span key={detail.key} className="truncate" aria-label={"label" in detail ? detail.label : undefined} title={"label" in detail ? detail.label : undefined}>{detail.value}</span>)}
                           </span>
                           <span className="mt-1 flex items-center gap-1.5 text-[11px] text-neutral-600">
                             <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${isOnline ? "bg-emerald-400" : "bg-neutral-600"}`} />
-                            <span>{lastSeen}</span>
+                            <span className="truncate">{lastSeen}</span>
                           </span>
                         </span>
                         <span aria-hidden="true" className="text-lg text-neutral-600 transition-transform group-hover:translate-x-1 group-hover:text-neutral-900">›</span>
