@@ -332,6 +332,16 @@ export default function TacticsPage() {
   return (
     <main className="min-h-screen bg-transparent px-3 pb-28 pt-5 text-[#38291b] sm:px-7 md:px-8 md:pb-10 md:pt-8">
       <div className="mx-auto max-w-4xl">
+        <Link
+          href="/taktik/mattsetzen"
+          className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-slate-700 bg-slate-900/60 px-4 py-3 text-left transition hover:border-amber-300/40 hover:bg-slate-900"
+        >
+          <span>
+            <span className="block font-semibold text-white">Mattsetzen trainieren</span>
+            <span className="mt-1 block text-sm text-slate-400">Wähle Spielphase, Mattlänge und Schwierigkeit.</span>
+          </span>
+          <span aria-hidden="true" className="text-lg text-amber-200">→</span>
+        </Link>
         <header className="mb-5 text-center">
           <h1 aria-live="polite" className="font-serif text-lg font-semibold tracking-tight text-[#38291b] sm:text-xl">
             {message || "Finde den besten Zug."}
