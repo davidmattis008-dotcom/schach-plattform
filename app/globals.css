@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light;
-  --background: #d9c49a;
-  --foreground: #38291b;
-  --ink: #38291b;
-  --paper: #ead9b5;
-  --app-background-image: url("/medieval-parchment.jpg");
-  --gold: #a8792d;
-  --gold-light: #d2ad60;
-  --gold-dark: #76521f;
+  color-scheme: dark;
+  --background: #000;
+  --foreground: #f5f5f7;
+  --ink: #f5f5f7;
+  --paper: #111315;
+  --app-background-image: none;
+  --gold: #c7c7cc;
+  --gold-light: #f5f5f7;
+  --gold-dark: #71717a;
   --paper-texture:
     radial-gradient(ellipse at 18% 12%, rgb(255 250 231 / 48%), transparent 42%),
     radial-gradient(ellipse at 86% 78%, rgb(128 89 47 / 8%), transparent 45%),
@@ -21,18 +21,18 @@
   --surface-2: #171b20;
   --surface-3: #20252b;
   --line: rgb(255 255 255 / 9%);
-  --line-strong: rgb(212 175 55 / 24%);
-  --brand-50: #fff7db;
-  --brand-100: #f9edbd;
-  --brand-200: #eed987;
-  --brand-300: #e6ca69;
-  --brand-400: #d4af37;
-  --brand-500: #b88e26;
-  --brand-600: #97701b;
-  --brand-700: #705415;
-  --brand-800: #4a3912;
-  --brand-900: #2a210c;
-  --brand-950: #171207;
+  --line-strong: rgb(255 255 255 / 20%);
+  --brand-50: #fafafa;
+  --brand-100: #f4f4f5;
+  --brand-200: #e4e4e7;
+  --brand-300: #d4d4d8;
+  --brand-400: #a1a1aa;
+  --brand-500: #71717a;
+  --brand-600: #52525b;
+  --brand-700: #35393f;
+  --brand-800: #24282e;
+  --brand-900: #121519;
+  --brand-950: #090b0e;
   --color-amber-50: var(--brand-50);
   --color-amber-100: var(--brand-100);
   --color-amber-200: var(--brand-200);
@@ -55,28 +55,28 @@
   --color-emerald-800: var(--brand-800);
   --color-emerald-900: var(--brand-900);
   --color-emerald-950: var(--brand-950);
-  --color-red-50: #fef2f2;
-  --color-red-100: #fee2e2;
-  --color-red-200: #fecaca;
-  --color-red-300: #fca5a5;
-  --color-red-400: #f87171;
-  --color-red-500: #ef4444;
-  --color-red-600: #dc2626;
-  --color-red-700: #b91c1c;
-  --color-red-800: #991b1b;
-  --color-red-900: #7f1d1d;
-  --color-red-950: #450a0a;
-  --color-rose-50: #fff1f2;
-  --color-rose-100: #ffe4e6;
-  --color-rose-200: #fecdd3;
-  --color-rose-300: #fda4af;
-  --color-rose-400: #fb7185;
-  --color-rose-500: #f43f5e;
-  --color-rose-600: #e11d48;
-  --color-rose-700: #be123c;
-  --color-rose-800: #9f1239;
-  --color-rose-900: #881337;
-  --color-rose-950: #4c0519;
+  --color-red-50: #fafafa;
+  --color-red-100: #f4f4f5;
+  --color-red-200: #e4e4e7;
+  --color-red-300: #d4d4d8;
+  --color-red-400: #a1a1aa;
+  --color-red-500: #71717a;
+  --color-red-600: #52525b;
+  --color-red-700: #35393f;
+  --color-red-800: #24282e;
+  --color-red-900: #121519;
+  --color-red-950: #090b0e;
+  --color-rose-50: #fafafa;
+  --color-rose-100: #f4f4f5;
+  --color-rose-200: #e4e4e7;
+  --color-rose-300: #d4d4d8;
+  --color-rose-400: #a1a1aa;
+  --color-rose-500: #71717a;
+  --color-rose-600: #52525b;
+  --color-rose-700: #35393f;
+  --color-rose-800: #24282e;
+  --color-rose-900: #121519;
+  --color-rose-950: #090b0e;
   --color-sky-50: var(--brand-50);
   --color-sky-100: var(--brand-100);
   --color-sky-200: var(--brand-200);
@@ -145,22 +145,22 @@
 
   body {
     min-height: 100%;
-    background-color: var(--background);
-    background-image: var(--app-background-image);
+    background-color: #000;
+    background-image: none;
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
-    color: var(--foreground);
-    font-family: Georgia, "Times New Roman", serif;
+    color: #f5f5f7;
+    font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-feature-settings: "ss01" on;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
 
   body.profile-setup-background {
-    background-color: var(--background);
-    background-image: var(--app-background-image);
+    background-color: #000;
+    background-image: none;
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -185,7 +185,7 @@
   }
 
   :where(input, select, textarea)::placeholder {
-    color: #737780;
+    color: #a1a1aa;
   }
 
   :where(input, select, textarea):focus-visible {
@@ -2266,32 +2266,79 @@ input[type="date"], input[type="time"], input[type="datetime-local"] { accent-co
 }
 
 .app-content > main:not(.auth-page) h1 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .auth-page {
   background: transparent !important;
-  color: var(--ink) !important;
+  color: var(--foreground) !important;
 }
 
 .parchment-paper {
-  border-color: rgb(116 82 39 / 38%) !important;
+  border-color: var(--line) !important;
   background-color: var(--paper) !important;
-  background-image:
-    radial-gradient(ellipse at 15% 12%, rgb(255 252 239 / 55%), transparent 46%),
-    linear-gradient(118deg, transparent 0 35%, rgb(111 76 41 / 9%) 35.2%, rgb(255 251 235 / 35%) 35.7%, transparent 36.5%),
-    linear-gradient(164deg, transparent 0 72%, rgb(111 76 41 / 7%) 72.2%, rgb(255 251 235 / 30%) 72.7%, transparent 73.4%),
-    repeating-linear-gradient(3deg, rgb(92 65 36 / 2%) 0 1px, transparent 1px 5px) !important;
-  color: var(--ink);
+  background-image: none !important;
+  color: var(--foreground) !important;
 }
 
 .parchment-paper.group:hover {
-  background-color: #dfcca6 !important;
+  background-color: var(--surface-2) !important;
 }
 
 .friend-list-card {
-  border: 1px solid rgb(116 82 39 / 38%) !important;
-  background-color: #e4d1aa !important;
+  border: 1px solid var(--line) !important;
+  background-color: var(--surface-1) !important;
+}
+
+.app-content [class*="text-[#"],
+.app-content [class*="text-neutral-900"],
+.app-content [class*="text-neutral-800"],
+.app-content [class*="text-neutral-700"],
+.app-content [class*="text-neutral-600"] {
+  color: #f5f5f7 !important;
+}
+
+.app-content [class*="bg-[#"] {
+  background-color: var(--surface-1) !important;
+  background-image: none !important;
+}
+
+.app-content [class~="bg-[#d4af37]"],
+.app-content [class~="bg-[#e5c451]"],
+.app-content [class~="bg-[#e7c95c]"],
+.app-content [class~="bg-[#a8792d]"] {
+  background-color: #e4e4e7 !important;
+  color: #090b0e !important;
+}
+
+.app-content [class*="border-[#"] {
+  border-color: var(--line) !important;
+}
+
+.app-content [class*="hover:text-black"]:hover {
+  color: #f5f5f7 !important;
+}
+
+.app-content [class~="bg-white"],
+.app-content [class~="bg-neutral-50"],
+.app-content [class~="bg-neutral-100"],
+.app-content [class~="bg-slate-50"],
+.app-content [class~="bg-slate-100"],
+.app-content [class~="bg-stone-50"],
+.app-content [class~="bg-gray-50"] {
+  background-color: var(--surface-1) !important;
+}
+
+.app-content [class~="bg-[#fffdf6]"] {
+  background-color: #fff !important;
+}
+
+.app-content a[href^="mailto:"] {
+  color: #d4af37 !important;
+}
+
+.dashboard-card :is(svg, img) {
+  filter: grayscale(1);
 }
 
 .bg-black { background-color: var(--surface-0) !important; }
@@ -2305,18 +2352,18 @@ input[type="date"], input[type="time"], input[type="datetime-local"] { accent-co
 
 .chessboard-frame {
   isolation: isolate;
-  border: clamp(5px, 1vw, 8px) solid #5b3e22;
+  border: clamp(5px, 1vw, 8px) solid #55585e;
   border-radius: 0.9rem;
-  background-color: #5b3e22;
-  box-shadow: 0 18px 48px rgb(44 29 15 / 40%), 0 0 0 1px rgb(210 173 96 / 70%);
+  background-color: #55585e;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 55%), 0 0 0 1px rgb(255 255 255 / 20%);
 }
 .chessboard-responsive-size {
   width: min(calc(100vw - 3rem), 42rem, calc(100dvh - 15rem));
   height: min(calc(100vw - 3rem), 42rem, calc(100dvh - 15rem));
 }
-.chessboard-light { background-color: #e8ddc6; }
+.chessboard-light { background-color: #d8d8da; }
 .chessboard-dark { background-color: #3e4144; }
-.chessboard-last-move { box-shadow: inset 0 0 0 999px rgb(210 173 96 / 32%); }
+.chessboard-last-move { box-shadow: inset 0 0 0 999px rgb(255 255 255 / 24%); }
 
 @media (max-width: 767px) {
   .analysis-detail-main {
